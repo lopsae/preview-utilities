@@ -65,10 +65,6 @@ struct DebugGeometryModifierSnapshots {
             .debugGeometry(.cornerRadii)
         }
 
-        // FIXME: Test radii + paddings.
-        // FIXME: Test radii + safeAreaInsets.
-        // FIXME: Test radii + offsets.
-
         Snapshots.assertView("allGeometry", size: [400, 240]) {
             TestViews.quinaryGraySquare()
             .debugGeometry(.allGeometry)
@@ -560,7 +556,55 @@ struct DebugGeometryModifierSnapshots {
     }
 
 
-    // FIXME: Test container radii.
+    // FIXME: Remove trailing coma from corner radii.
+
+    @Test func cornerRadii() {
+        Snapshots.assertView("all", size: [260, 200]) {
+            TestViews.quinaryGraySquare()
+            .debugGeometry(.cornerRadii)
+            .containerShape(.roundedRect(radii: [10, 20, 30, 40]))
+            .safeAreaPadding(.horizontal, 20)
+        }
+
+        Snapshots.assertView("each", layout: .vStack, spacing: 20) {
+            let length: CGFloat = 60
+            let radius: CGFloat = 20
+
+            HStack(spacing: 20) {
+                TestViews.quinaryGraySquare(length: length)
+                .debugGeometry()
+                .containerShape(.roundedRect(radii: .init(topLeading: radius)))
+
+                TestViews.quinaryGraySquare(length: length)
+                .debugGeometry()
+                .containerShape(.roundedRect(radii: .init(topTrailing: radius)))
+            }
+            HStack(spacing: 20) {
+                TestViews.quinaryGraySquare(length: length)
+                .debugGeometry()
+                .containerShape(.roundedRect(radii: .init(bottomLeading: radius)))
+
+                TestViews.quinaryGraySquare(length: length)
+                .debugGeometry()
+                .containerShape(.roundedRect(radii: .init(bottomTrailing: radius)))
+            }
+        }
+
+
+        Snapshots.assertView("container", size: [260, 200]) {
+            VStack(spacing: 20) {
+                TestViews.quinaryGrayRect(size: [120, 40])
+                .debugGeometry(.cornerRadii)
+                .multiply(3)
+            }
+            .border(.orange.secondary, width: 2)
+            .containerShape(.roundedRect(leading: 15, trailing: 30))
+        }
+
+        // FIXME: Test radii + paddings.
+        // FIXME: Test radii + safeAreaInsets.
+        // FIXME: Test radii + offsets.
+    }
 
 }
 
@@ -581,6 +625,42 @@ private extension RoundedRectangularShape where Self == UnevenRoundedRectangle {
 
     static func roundedRect(even: CGFloat, odd: CGFloat) -> Self {
         .init(even: even, odd: odd)
+    }
+
+    static func roundedRect(leading: CGFloat, trailing: CGFloat) -> Self {
+        .init(leading: leading, trailing: trailing)
+    }
+
+    static func roundedRect(radii: RectangleCornerRadii) -> Self {
+        .init(cornerRadii: radii)
+    }
+
+}
+
+
+extension RectangleCornerRadii: @retroactive ExpressibleByArrayLiteral {
+
+    /// Creates an instance from a four-element array literal.
+    ///
+    /// The array elements are used in order for the `topLeading`, `bottomLeading`,
+    /// `bottomTrailing` and `topTrailing` edges.
+    ///
+    /// - Parameter elements: A four-element array literal containing the corner radii values.
+    ///
+    /// - Note:
+    /// The array literal **must** contain four elements; otherwise the call will trigger a
+    /// precondition failure.
+    init(arrayLiteral elements: CGFloat...) {
+        precondition(
+            elements.count == 4,
+            "RectangleCornerRadii expressed as an array literal must have exactly 4 elements: \(elements)"
+        )
+        self.init(
+            topLeading:     elements[0],
+            bottomLeading:  elements[1],
+            bottomTrailing: elements[2],
+            topTrailing:    elements[3]
+        )
     }
 
 }
