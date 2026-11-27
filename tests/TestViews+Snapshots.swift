@@ -33,6 +33,17 @@ struct TestViewsSnapshots {
         Snapshots.assertView("sized") {
             TestViews.quinaryGrayRect(size: [20, 120])
         }
+
+        Snapshots.assertView("framed") {
+            VStack(spacing: 10) {
+                TestViews.quinaryGrayRect(.empty)
+                TestViews.quinaryGrayRect(.expandingWidth)
+                TestViews.quinaryGrayRect(.height(40))
+                TestViews.quinaryGrayRect(.height(40), .expandingWidth)
+            }
+            .frame(width: 160)
+            .border(.gray.tertiary, width: 2)
+        }
     }
 
 

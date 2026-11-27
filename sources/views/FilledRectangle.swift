@@ -49,6 +49,7 @@ public struct FilledRectangle<Style: ShapeStyle> : View {
 
 
 /// Experimental structure to represent the possible frame constraints.
+/// See also `Framing` in `TestViews` for a parallel implementation.
 private struct FrameSize {
 
     enum Length {
