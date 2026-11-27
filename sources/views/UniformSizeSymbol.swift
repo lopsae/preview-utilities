@@ -179,7 +179,7 @@ extension Image {
         "guidepoint.horizontal",
         "guidepoint.vertical",
         "minus",
-        "photo.badge.shield.exclamationmark",
+        "heart.badge.bolt",
         "clock.badge.airplane"
     ]
 

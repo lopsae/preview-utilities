@@ -194,7 +194,7 @@ private struct PreviewContent {
     HStack {
         HiddenParentOverlay(alignment: alignment) {
             Image(systemName: "circle")
-                .font(.title2)
+            .font(.title2)
         } overlaid: {
             Image(systemName: "person.crop.square.on.square.angled")
             .font(.largeTitle)
@@ -211,7 +211,7 @@ private struct PreviewContent {
             Image(systemName: "circle")
             .font(.title2)
         } overlaid: {
-            Image(systemName: "envelope.badge.shield.half.filled")
+            Image(systemName: "heart.badge.bolt")
             .font(.largeTitle)
             .opacity(0.2)
             .floatingCaption(.colorStyle(.indigo.opacity(0.3)))
@@ -226,7 +226,7 @@ private struct PreviewContent {
             Image(systemName: "circle")
             .font(.title2)
         } overlaid: {
-            Image(systemName: "photo.badge.shield.exclamationmark")
+            Image(systemName: "clock.badge.airplane")
             .font(.largeTitle)
             .opacity(0.2)
             .floatingCaption(.colorStyle(.indigo.opacity(0.3)))

@@ -239,7 +239,7 @@ private struct PreviewContent {
             .buttonStyle(.borderedProminent)
             .labelStyle(.iconOnly)
 
-        Button("Photo", constrainedSystemImage: "photo.badge.shield.exclamationmark", action: {})
+        Button("Heart", constrainedSystemImage: "heart.badge.bolt", action: {})
             .buttonStyle(.borderedProminent)
             .labelStyle(.iconOnly)
 
@@ -278,7 +278,7 @@ private struct PreviewContent {
                 .buttonStyle(.borderedProminent)
                 .labelStyle(.iconOnly)
 
-            Button("Photo", systemImage: "photo.badge.shield.exclamationmark", action: {})
+            Button("Heart", systemImage: "heart.badge.bolt", action: {})
                 .buttonStyle(.borderedProminent)
                 .labelStyle(.iconOnly)
         }
@@ -507,7 +507,7 @@ private struct PreviewContent {
         VStack {
             Text.caption("Constrained")
             Group {
-                let imageName = "photo.badge.shield.exclamationmark"
+                let imageName = "heart.badge.bolt"
                 Button("Align", constrainedSystemImage: imageName, action: {})
                     .buttonStyle(.borderedProminent)
                     .debugAlignmentGuide(vertical: .firstTextBaseline)
@@ -525,7 +525,7 @@ private struct PreviewContent {
         VStack {
             Text.caption("Constrained")
             Group {
-                let imageName = "envelope.badge.shield.half.filled"
+                let imageName = "clock.badge.airplane"
                 Button("Align", constrainedSystemImage: imageName, action: {})
                     .buttonStyle(.borderedProminent)
                     .debugAlignmentGuide(vertical: .firstTextBaseline)
@@ -567,12 +567,12 @@ private struct PreviewContent {
         VStack {
             Text.caption("Constrained")
             Group {
-                let imageName = "photo.badge.shield.exclamationmark"
-                Button("Off", constrainedSystemImage: imageName, action: {})
+                let imageName = "guidepoint.vertical"
+                Button("Vert", constrainedSystemImage: imageName, action: {})
                     .buttonStyle(.borderedProminent)
-                Button("Off", constrainedSystemImage: imageName, visibleConstraint: true, action: {})
+                Button("Vert", constrainedSystemImage: imageName, visibleConstraint: true, action: {})
                     .buttonStyle(.borderedProminent)
-                Button("Off", systemImage: imageName, action: {})
+                Button("Vert", systemImage: imageName, action: {})
                     .buttonStyle(.borderedProminent)
             }
             .font(.title)
