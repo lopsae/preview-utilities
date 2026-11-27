@@ -603,15 +603,15 @@ struct DebugGeometryModifierSnapshots {
         Snapshots.assertView("paddings", size: [260, 360]) {
             let height: CGFloat = 60
             VStack(spacing: 20) {
-                TestViews.quinaryGrayRect(size: [.infinity, height])
+                TestViews.quinaryGrayRect(.expandingWidth, .height(height))
                 .debugGeometry(.cornerRadii)
                 .padding(.horizontal, 10)
 
-                TestViews.quinaryGrayRect(size: [.infinity, height])
+                TestViews.quinaryGrayRect(.expandingWidth, .height(height))
                 .debugGeometry(.cornerRadii)
                 .padding(.horizontal, 10)
 
-                TestViews.quinaryGrayRect(size: [.infinity, height])
+                TestViews.quinaryGrayRect(.expandingWidth, .height(height))
                 .debugGeometry(.cornerRadii)
                 .padding(.not(.top), 10)
             }
@@ -629,16 +629,16 @@ struct DebugGeometryModifierSnapshots {
         Snapshots.assertView("negativePaddings", size: [260, 360]) {
             let height: CGFloat = 60
             VStack(spacing: 20) {
-                TestViews.quinaryGrayRect(size: [.infinity, height])
+                TestViews.quinaryGrayRect(.expandingWidth, .height(height))
                 .debugGeometry(.cornerRadii)
                 .padding(.horizontal, 10)
                 .padding(.top, -10)
 
-                TestViews.quinaryGrayRect(size: [.infinity, height])
+                TestViews.quinaryGrayRect(.expandingWidth, .height(height))
                 .debugGeometry(.cornerRadii)
                 .padding(.horizontal, -10)
 
-                TestViews.quinaryGrayRect(size: [.infinity, height+20])
+                TestViews.quinaryGrayRect(.expandingWidth, .height(height+20))
                 .debugGeometry(.cornerRadii)
                 .padding(.not(.top), -10)
             }
