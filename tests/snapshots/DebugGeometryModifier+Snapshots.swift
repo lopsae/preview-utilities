@@ -600,19 +600,18 @@ struct DebugGeometryModifierSnapshots {
             .containerShape(.roundedRect(leading: 15, trailing: 30))
         }
 
-        // FIXME: Test radii + paddings.
-
         Snapshots.assertView("paddings", size: [260, 360]) {
+            let height: CGFloat = 60
             VStack(spacing: 20) {
-                TestViews.quinaryGrayRect(size: [100, 60])
+                TestViews.quinaryGrayRect(size: [.infinity, height])
                 .debugGeometry(.cornerRadii)
                 .padding(.horizontal, 10)
 
-                TestViews.quinaryGrayRect(size: [100, 60])
+                TestViews.quinaryGrayRect(size: [.infinity, height])
                 .debugGeometry(.cornerRadii)
                 .padding(.horizontal, 10)
 
-                TestViews.quinaryGrayRect(size: [100, 60])
+                TestViews.quinaryGrayRect(size: [.infinity, height])
                 .debugGeometry(.cornerRadii)
                 .padding(.not(.top), 10)
             }
@@ -624,32 +623,35 @@ struct DebugGeometryModifierSnapshots {
                 .bordersWidth(2)
             )
             .containerShape(.roundedRect(leading: 20, trailing: 40))
+            .frame(width: 120)
         }
 
-//        Snapshots.assertView("negativePaddings") {
-//            VStack(spacing: 20) {
-//                TestViews.quinaryGrayRect(size: [100, 20])
-//                .debugGeometry()
-//                .padding(.top, -10)
-//
-//                TestViews.quinaryGrayRect()
-//                .debugGeometry()
-//                .padding(.leading, -10)
-//                .padding(.trailing, 10)
-//
-//                TestViews.quinaryGrayRect()
-//                .debugGeometry()
-//                .padding(.trailing, -10)
-//                .padding(.leading, 10)
-//
-//                TestViews.quinaryGrayRect(size: [140, 20])
-//                .debugGeometry()
-//                .padding(.not(.top), -10)
-//            }
-//            .border(.orange.secondary, width: 2)
-//            .safeAreaPadding(20)
-//            .border(.gray.quinary, width: 1)
-//        }
+        Snapshots.assertView("negativePaddings", size: [260, 360]) {
+            let height: CGFloat = 60
+            VStack(spacing: 20) {
+                TestViews.quinaryGrayRect(size: [.infinity, height])
+                .debugGeometry(.cornerRadii)
+                .padding(.horizontal, 10)
+                .padding(.top, -10)
+
+                TestViews.quinaryGrayRect(size: [.infinity, height])
+                .debugGeometry(.cornerRadii)
+                .padding(.horizontal, -10)
+
+                TestViews.quinaryGrayRect(size: [.infinity, height+20])
+                .debugGeometry(.cornerRadii)
+                .padding(.not(.top), -10)
+            }
+            .debugGeometry(
+                .cornerRadii,
+                .alignment(.outerBottomLeading),
+                .innerBorderStyle(.orange.secondary),
+                .outerBorderStyle(.gray.quaternary),
+                .bordersWidth(2)
+            )
+            .containerShape(.roundedRect(leading: 20, trailing: 40))
+            .frame(width: 120)
+        }
 
         // FIXME: Test radii + safeAreaInsets.
         // FIXME: Test radii + offsets.
