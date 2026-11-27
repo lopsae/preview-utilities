@@ -469,7 +469,6 @@ struct DebugGeometryModifierSnapshots {
             }
         }
 
-
         Snapshots.assertView("container") {
             VStack(spacing: 20) {
                 TestViews.quinaryGrayRect()
@@ -591,9 +590,9 @@ struct DebugGeometryModifierSnapshots {
         }
 
 
-        Snapshots.assertView("container", size: [260, 200]) {
+        Snapshots.assertView("container", size: [260, 300]) {
             VStack(spacing: 20) {
-                TestViews.quinaryGrayRect(size: [120, 40])
+                TestViews.quinaryGrayRect(size: [120, 60])
                 .debugGeometry(.cornerRadii)
                 .multiply(3)
             }
@@ -602,6 +601,56 @@ struct DebugGeometryModifierSnapshots {
         }
 
         // FIXME: Test radii + paddings.
+
+        Snapshots.assertView("paddings", size: [260, 360]) {
+            VStack(spacing: 20) {
+                TestViews.quinaryGrayRect(size: [100, 60])
+                .debugGeometry(.cornerRadii)
+                .padding(.horizontal, 10)
+
+                TestViews.quinaryGrayRect(size: [100, 60])
+                .debugGeometry(.cornerRadii)
+                .padding(.horizontal, 10)
+
+                TestViews.quinaryGrayRect(size: [100, 60])
+                .debugGeometry(.cornerRadii)
+                .padding(.not(.top), 10)
+            }
+            .debugGeometry(
+                .cornerRadii,
+                .alignment(.outerBottomLeading),
+                .innerBorderStyle(.orange.secondary),
+                .outerBorderStyle(.gray.quaternary),
+                .bordersWidth(2)
+            )
+            .containerShape(.roundedRect(leading: 20, trailing: 40))
+        }
+
+//        Snapshots.assertView("negativePaddings") {
+//            VStack(spacing: 20) {
+//                TestViews.quinaryGrayRect(size: [100, 20])
+//                .debugGeometry()
+//                .padding(.top, -10)
+//
+//                TestViews.quinaryGrayRect()
+//                .debugGeometry()
+//                .padding(.leading, -10)
+//                .padding(.trailing, 10)
+//
+//                TestViews.quinaryGrayRect()
+//                .debugGeometry()
+//                .padding(.trailing, -10)
+//                .padding(.leading, 10)
+//
+//                TestViews.quinaryGrayRect(size: [140, 20])
+//                .debugGeometry()
+//                .padding(.not(.top), -10)
+//            }
+//            .border(.orange.secondary, width: 2)
+//            .safeAreaPadding(20)
+//            .border(.gray.quinary, width: 1)
+//        }
+
         // FIXME: Test radii + safeAreaInsets.
         // FIXME: Test radii + offsets.
     }
