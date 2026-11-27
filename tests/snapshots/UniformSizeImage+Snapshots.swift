@@ -112,7 +112,7 @@ struct UniformSizeImageSnapshots {
             .caption2: "ladybug",
             .caption:  "guidepoint.horizontal",
             .footnote: "guidepoint.vertical",
-            .body:     "photo.badge.shield.exclamationmark",
+            .body:     "heart.badge.bolt",
             .title2:   "clock.badge.airplane",
             .title:    "circle",
         ]
@@ -151,7 +151,7 @@ struct UniformSizeImageSnapshots {
             "ladybug",
             "guidepoint.horizontal",
             "guidepoint.vertical",
-            "photo.badge.shield.exclamationmark", // FIXME: in iOS 27 this symbol has a top-trailing badge.
+            "heart.badge.bolt",
             "clock.badge.airplane",
             "circle",
         ]
