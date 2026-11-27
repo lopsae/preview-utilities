@@ -161,8 +161,7 @@ struct DebugGeometryModifierSnapshots {
         }
 
         Snapshots.assertView("small") {
-            // FIXME: Add 2.
-            VStack(items: [CGFloat.zero, 0.5, 1], spacing: 20) { borderWidth in
+            VStack(items: [CGFloat.zero, 0.5, 1, 2], spacing: 20) { borderWidth in
                 TestViews.quinaryGrayRect()
                 .debugGeometry(.bordersWidth(borderWidth), .caption("`\(oneFractional: borderWidth)`"))
             }
