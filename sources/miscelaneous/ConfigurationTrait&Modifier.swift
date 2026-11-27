@@ -5,15 +5,15 @@
 
 
 /// Customization that can be applied to an instance of type `Configuration`.
-///  
-/// Traits encapsulate a modification that can be applied to a configuration instance. A collection of
+///
+/// Traits encapsulate modifications that can be applied to a configuration instance. A sequence of
 /// traits can be used to initialize and configure a new instance, or can be applied to an existing
 /// one to modify its state.
-///  
-/// When multiple traits are applied in an instance, the application is done in order, with a each
-/// trait updating the resulting instance of previously applied traits. If multiple traits modify
-/// the same configuration properties, the last one applied may overwrite former traits.
-///  
+///
+/// Multiple traits are applied to an instance in order, with each trait updating the configuration
+/// state resulting of previously applied traits. If multiple traits modify the same configuration
+/// properties, the last one applied may overwrite former traits.
+///
 /// Traits are usually defined as static members of `ConfigurationTrait` constrained to a given
 /// `Configuration` type:
 ///
