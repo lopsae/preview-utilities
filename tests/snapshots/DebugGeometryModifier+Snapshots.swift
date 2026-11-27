@@ -53,14 +53,13 @@ struct DebugGeometryModifierSnapshots {
             .safeAreaPadding([20, 15])
 
             TestViews.quinaryGrayRect(size: [120, 40])
-            .debugGeometry(.safeAreaInsets)
+            .debugGeometry(.safeAreas)
         }
 
         Snapshots.assertView("cornerRadii", size: [240, 200], spacing: 40) {
-            let container = UnevenRoundedRectangle(even: 5, odd: 10)
             TestViews.quinaryGrayRect(size: [120, 40])
             .debugGeometry(.cornerRadii)
-            .containerShape(container)
+            .containerShape(.roundedRect(even: 5, odd: 10))
 
             TestViews.quinaryGrayRect(size: [120, 40])
             .debugGeometry(.cornerRadii)
@@ -447,33 +446,35 @@ struct DebugGeometryModifierSnapshots {
 
     @Test func safeAreaInsets() {
         Snapshots.assertView("all") {
-            let edgeInsets = EdgeInsets(top: 10, leading: 20, bottom: 30, trailing: 40)
             TestViews.quinaryGraySquare()
             .debugGeometry(.safeAreaInsets)
-            .safeAreaPadding(edgeInsets)
+            .safeAreaPadding([10, 20, 30, 40])
         }
 
         Snapshots.assertView("each", layout: .hStack, spacing: 20) {
+            let length: CGFloat = 40
+            let padding: CGFloat = 20
+
             VStack(spacing: 20) {
-                TestViews.quinaryGraySquare(length: 40)
+                TestViews.quinaryGraySquare(length: length)
                 .debugGeometry()
-                .safeAreaPadding(.top, 20)
-                TestViews.quinaryGraySquare(length: 40)
+                .safeAreaPadding(.top, padding)
+                TestViews.quinaryGraySquare(length: length)
                 .debugGeometry()
-                .safeAreaPadding(.leading, 20)
+                .safeAreaPadding(.leading, padding)
             }
             VStack(spacing: 20) {
-                TestViews.quinaryGraySquare(length: 40)
+                TestViews.quinaryGraySquare(length: length)
                 .debugGeometry()
-                .safeAreaPadding(.trailing, 20)
-                TestViews.quinaryGraySquare(length: 40)
+                .safeAreaPadding(.trailing, padding)
+                TestViews.quinaryGraySquare(length: length)
                 .debugGeometry()
-                .safeAreaPadding(.bottom, 20)
+                .safeAreaPadding(.bottom, padding)
             }
         }
 
 
-        Snapshots.assertView("container", layout: .hStack, spacing: 20) {
+        Snapshots.assertView("container") {
             VStack(spacing: 20) {
                 TestViews.quinaryGrayRect()
                 .debugGeometry()
@@ -484,7 +485,7 @@ struct DebugGeometryModifierSnapshots {
             .border(.gray.quinary, width: 1)
         }
 
-        Snapshots.assertView("negativePads", layout: .hStack, spacing: 20) {
+        Snapshots.assertView("negativePads") {
             VStack(spacing: 20) {
                 TestViews.quinaryGrayRect(size: [100, 20])
                 .debugGeometry()
@@ -509,7 +510,7 @@ struct DebugGeometryModifierSnapshots {
             .border(.gray.quinary, width: 1)
         }
 
-        Snapshots.assertView("offsets", layout: .hStack, spacing: 20) {
+        Snapshots.assertView("offsets") {
             VStack(spacing: 20) {
                 TestViews.quinaryGrayRect()
                 .debugGeometry()
@@ -533,7 +534,7 @@ struct DebugGeometryModifierSnapshots {
         }
 
 
-        Snapshots.assertView("innerSafeAreas", layout: .hStack, spacing: 20) {
+        Snapshots.assertView("innerSafeAreas") {
             VStack(spacing: 20) {
                 TestViews.quinaryGrayRect(size: [120, 10])
                 .debugGeometry()
