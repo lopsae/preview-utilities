@@ -130,44 +130,50 @@ struct RoundedPositionLayout: Layout {
 }
 
 
-// FIXME: Merge both Raddi previews.
 // MARK: OddRaddi
 
-#Preview("OddRadii", traits: .headerFooter) {
-    @Previewable @State var offset: CGFloat = .zero
+#Preview("OddRadii", traits: .paddingSpacing, .headerFooter) {
+    @Previewable @State var offset: CGFloat = 2.5
+
+    PreviewCaption("""
+        `RoundedPositionLayout` was initially implemented to figure out odd `cornerRadii` reported
+        by `debugGeometry`.
+        """)
+    .paragraph("""
+        SwiftUI seems to make adjustments to `cornerRadii` the view is placed in fractional
+        positions. With the rounded position, `cornerRadii` always reports the exact container
+        values.
+        """)
 
     Slider.captioned(
-        "Offset", value: $offset, in: 0...2,
+        "Offset", value: $offset, in: 0...5,
         currentValueFormat: .twoFractionals,
         boundsValueFormat: .arithmeticRoundedInteger
     )
 
-    FilledRectangle(.orange)
+    let containedView = FilledRectangle(.orange.tertiary)
     .debugGeometry(.cornerRadii, .origin)
     .containerShape(RoundedRectangle(cornerRadius: 20))
     .frame(squareOf: 100)
+
+    containedView
     .padding(.top, offset)
-}
-
-
-// MARK: OddRaddi Fixed
-
-#Preview("OddRadii Fixed", traits: .headerFooter) {
-    @Previewable @State var offset: CGFloat = .zero
-
-    Slider.captioned(
-        "Offset", value: $offset, in: 0...2,
-        currentValueFormat: .twoFractionals,
-        boundsValueFormat: .arithmeticRoundedInteger
-    )
-
-    RoundedPositionLayout {
-        FilledRectangle(.orange)
-        .debugGeometry(.cornerRadii, .origin)
-        .containerShape(RoundedRectangle(cornerRadius: 20))
-        .frame(squareOf: 100)
+    .expandingWidthFrame(height: 140)
+    .background {
+        Rectangle()
+        .stroke(.gray.tertiary, style: .dividerDash())
+        .floatingCaption("Normal", alignment: .bottomTrailing, .captionStyle(.gray))
     }
+
+    RoundedPositionLayout { containedView }
     .padding(.top, offset)
+    .expandingWidthFrame(height: 140)
+    .background {
+        Rectangle()
+        .stroke(.gray.tertiary, style: .dividerDash())
+        .floatingCaption("RoundedPositionLayout", alignment: .bottomTrailing, .captionStyle(.mint))
+    }
+
 }
 
 
