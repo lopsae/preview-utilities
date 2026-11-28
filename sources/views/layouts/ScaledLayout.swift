@@ -44,6 +44,10 @@ private struct ScaledLayout: Layout {
     }
 }
 
+
+// MARK: View Extension
+
+
 extension View {
 
     /// Scales the view and makes it occupy its scaled size in layout.
@@ -79,6 +83,7 @@ extension View {
 
 
 // MARK: Text
+
 #Preview("Text", traits: .fixedHeaderFooter) {
     @Previewable @State var fixedWidth: CGFloat = 400
 
