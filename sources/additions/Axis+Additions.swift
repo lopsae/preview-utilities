@@ -26,3 +26,12 @@ extension Axis {
     }
 
 }
+
+
+extension Axis.Set {
+
+    /// The set containing both the horizontal and vertical axes.
+    nonisolated
+    static let all: Self = [.horizontal, .vertical]
+
+}
