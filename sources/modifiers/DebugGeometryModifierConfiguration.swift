@@ -246,6 +246,7 @@ extension DebugGeometryModifier.Configuration {
             .modifier(VisibilityModifier(isVisible: isVisible))
         }
 
+        /// FIXME: rename to hide.
         /// Hides the geometry overlay borders.
         public static let noBorders: Trait = .mutate { configuration in
             configuration.innerBorderVisibility = .hidden
@@ -271,6 +272,13 @@ extension DebugGeometryModifier.Configuration {
         }
 
         // FIXME: Document, add to Trait list.
+        // FIXME: Add snapshot.
+        // FIXME: Add to configuration preview.
+        public static let hideInnerBorder: Trait = .mutate { configuration in
+            configuration.innerBorderVisibility = .hidden
+        }
+
+        // FIXME: Document, add to Trait list.
         public static func innerBorderWidth(_ width: CGFloat) -> Trait {
             .mutate { $0.innerBorderWidth = width }
         }
@@ -278,6 +286,13 @@ extension DebugGeometryModifier.Configuration {
         // FIXME: Document, add to Trait list.
         public static func innerBorderStyle(_ style: some ShapeStyle) -> Trait {
             .mutate { $0.innerBorderStyle = AnyShapeStyle(style) }
+        }
+
+        // FIXME: Document, add to Trait list.
+        // FIXME: Add snapshot.
+        // FIXME: Add to configuration preview.
+        public static let hideOuterBorder: Trait = .mutate { configuration in
+            configuration.outerBorderVisibility = .hidden
         }
 
         // FIXME: Document, add to Trait list.
@@ -290,6 +305,7 @@ extension DebugGeometryModifier.Configuration {
             .mutate { $0.outerBorderStyle = AnyShapeStyle(style) }
         }
 
+        /// FIXME: rename to hide.
         // FIXME: Document, add to Trait list.
         public static let noSafeAreas: Trait = .mutate { configuration in
             configuration.safeAreasVisibility = .hidden
