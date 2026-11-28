@@ -26,10 +26,10 @@ struct RoundedPositionLayout: Layout {
 
     /// Proposal for the subviews, reduced by the reserved length.
     private func contentProposal(_ proposal: ProposedViewSize) -> ProposedViewSize {
-        ProposedViewSize(
-            width: proposal.width.map { max($0 - Self.reservedLength, .zero) },
-            height: proposal.height.map { max($0 - Self.reservedLength, .zero) }
-        )
+        proposal.mappingComponents { length in
+            let adjusted = length - Self.reservedLength
+            return adjusted.clamped(to: .zero...)
+        }
     }
 
 
@@ -88,7 +88,8 @@ struct RoundedPositionLayout: Layout {
     )
 
     testText
-    .padding([.leading, .top], offset)
+    .padding(.top, offset)
+    .padding(.leading, offset*2)
     .expandingWidthFrame(height: 150)
     .background {
         Rectangle()
@@ -98,7 +99,8 @@ struct RoundedPositionLayout: Layout {
     }
 
     RoundedPositionLayout { testText }
-    .padding([.leading, .top], offset)
+    .padding(.top, offset)
+    .padding(.leading, offset*2)
     .expandingWidthFrame(height: 150)
     .background {
         Rectangle()
@@ -180,6 +182,22 @@ private extension LayoutSubviews {
             let subviewSize = subview.sizeThatFits(proposal)
             size.envelop(subviewSize)
         }
+    }
+
+}
+
+
+private extension ProposedViewSize {
+
+    nonisolated
+    func mappingComponents<E>(
+        _ transform: (CGFloat) throws(E) -> CGFloat
+    )  throws(E) -> Self
+    where E: Error {
+        .init(
+            width: try width.map(transform),
+            height: try height.map(transform)
+        )
     }
 
 }
