@@ -15,15 +15,16 @@ import SwiftUI
 ///
 /// The layout reserves one point in each dimension over the enveloping size of all subviews, to
 /// allow for the position rounding. Subviews are proposed a size reduced by that reserved length.
+/// The content is affected in a manner similar to a padding of `0.5` on all edges.
 nonisolated
 struct RoundedPositionLayout: Layout {
 
     /// Length reserved along each dimension to allow a shift of up to half a point in either
     /// direction.
-    private static let reservedLength: CGFloat = 1
+    private static let reservedLength: CGFloat = .one
 
 
-    /// Proposal for the subviews, reduced by the reserved length on each defined dimension.
+    /// Proposal for the subviews, reduced by the reserved length.
     private func contentProposal(_ proposal: ProposedViewSize) -> ProposedViewSize {
         ProposedViewSize(
             width: proposal.width.map { max($0 - Self.reservedLength, .zero) },
@@ -38,17 +39,11 @@ struct RoundedPositionLayout: Layout {
         cache: inout ()
     ) -> CGSize {
         let contentProposal = contentProposal(proposal)
-        var containerSize: CGSize = .zero
-        for subview in subviews {
-            let size = subview.sizeThatFits(contentProposal)
-            containerSize.envelop(size)
-        }
-        return containerSize.adding(width: Self.reservedLength, height: Self.reservedLength)
+        let envelopingSize = subviews.envelopingSize(for: contentProposal)
+        return envelopingSize.adding(width: Self.reservedLength, height: Self.reservedLength)
     }
 
 
-    /// Each subview is centered within `bounds` and then its top leading corner is rounded to the
-    /// closest integer position.
     func placeSubviews(
         in bounds: CGRect,
         proposal: ProposedViewSize,
@@ -61,10 +56,8 @@ struct RoundedPositionLayout: Layout {
 
         for subview in subviews {
             let size = subview.sizeThatFits(contentProposal)
-            let origin = CGPoint(
-                x: (bounds.minX + (bounds.width - size.width) / 2).rounded(),
-                y: (bounds.minY + (bounds.height - size.height) / 2).rounded()
-            )
+            let centeredRect = bounds.center(size: size)
+            let origin = centeredRect.minPoint.rounded()
             subview.place(at: origin, anchor: .topLeading, proposal: contentProposal)
         }
     }
@@ -75,71 +68,67 @@ struct RoundedPositionLayout: Layout {
 // MARK: - Previews
 
 
-/// Displays the global origin of the modified view, to compare positions with and without the
-/// layout.
-private struct OriginCaption: ViewModifier {
-
-    @State private var origin: CGPoint = .zero
-
-    func body(content: Content) -> some View {
-        content
-        .onGeometryChange(for: CGPoint.self) { geometry in
-            geometry.frame(in: .global).origin
-        } action: { newOrigin in
-            origin = newOrigin
-        }
-        .overlay(alignment: .bottom) {
-            Text("x: \(twoFractionals: origin.x), y: \(twoFractionals: origin.y)")
-            .font(.caption.monospaced())
-            .foregroundStyle(.secondary)
-            .fixedSize()
-            .alignmentGuide(.bottom) { $0[.top] - 4 }
-        }
-    }
-
-}
-
-
-#Preview("Default", traits: .spacing(40), .fixedHeaderFooter) {
-    @Previewable @State var offset: CGFloat = 0.3
+#Preview("Default", traits: .paddingSpacing, .fixedHeaderFooter) {
+    @Previewable @State var offset: CGFloat = 2.5
 
     Slider.captioned(
-        "Offset", value: $offset, in: 0...2,
+        "Offset", value: $offset, in: 0...5,
         currentValueFormat: .twoFractionals,
         boundsValueFormat: .arithmeticRoundedInteger
     )
 
     VisibleSpacer()
 
-    let text = Text("Rounded Position")
-    .font(.title.pointSize(17.3))
+    let testText = Text("Testing\nPosition")
+    .font(.title)
+    .debugGeometry(
+        .origin, .alignment(.outerBottomTrailing),
+        .hideOuterBorder, .innerBorderWidth(2),
+        .innerBorderStyle(.mint.secondary)
+    )
 
-    text
-    .modifier(OriginCaption())
+    testText
     .padding([.leading, .top], offset)
-    .floatingCaption("Raw", alignment: .outerTrailing, .colorStyle(.mint), .size)
+    .expandingWidthFrame(height: 150)
+    .background {
+        Rectangle()
+        .stroke(.gray.tertiary, style: .dividerDash())
+        .floatingCaption("Normal", alignment: .topTrailing, .captionStyle(.gray))
 
-    RoundedPositionLayout {
-        text
-        .modifier(OriginCaption())
     }
+
+    RoundedPositionLayout { testText }
     .padding([.leading, .top], offset)
-    .floatingCaption("Layout", alignment: .outerTrailing, .colorStyle(.blue), .size)
+    .expandingWidthFrame(height: 150)
+    .background {
+        Rectangle()
+        .stroke(.gray.tertiary, style: .dividerDash())
+        .floatingCaption("Layout", alignment: .topTrailing, .captionStyle(.mint))
+    }
+
 
     VisibleSpacer()
 }
 
 
-#Preview("Size") {
+#Preview("Sizes", traits: .spacing(100)) {
     RoundedPositionLayout {
         FilledRectangle(.gray.tertiary)
-        .floatingCaption("Subview", alignment: .outerBottomTrailing, .colorStyle(.gray), .size)
+        .floatingCaption("Expanding Subview", alignment: .outerBottomTrailing, .colorStyle(.gray), .size)
     }
-    .frame(squareOf: 200)
-    .floatingCaption("Layout", alignment: .outerTopLeading, .colorStyle(.mint), .size)
+    .frame(squareOf: 100)
+    .floatingCaption("Fixed Layout", alignment: .outerTopLeading, .colorStyle(.mint), .size)
+
+
+    RoundedPositionLayout {
+        FilledRectangle(.gray.tertiary, size: .square(of: 100))
+        .floatingCaption("Fixed Subview", alignment: .outerBottomTrailing, .colorStyle(.gray), .size)
+    }
+    .floatingCaption("Unconstrained Layout", alignment: .outerTopLeading, .colorStyle(.mint), .size)
 }
 
 
+// FIXME: Merge both Raddi previews.
 // MARK: OddRaddi
 
 #Preview("OddRadii", traits: .headerFooter) {
@@ -177,4 +166,31 @@ private struct OriginCaption: ViewModifier {
         .frame(squareOf: 100)
     }
     .padding(.top, offset)
+}
+
+
+// MARK: - Experimental
+
+
+private extension LayoutSubviews {
+
+    nonisolated
+    func envelopingSize(for proposal: ProposedViewSize) -> CGSize {
+        reduce(into: .zero) { size, subview in
+            let subviewSize = subview.sizeThatFits(proposal)
+            size.envelop(subviewSize)
+        }
+    }
+
+}
+
+
+// FIXME: Move to GeometryAdditions.
+extension CGPoint {
+
+    nonisolated
+    func rounded(_ rule: FloatingPointRoundingRule = .toNearestOrAwayFromZero) -> Self {
+        .init(x: x.rounded(rule), y: y.rounded(rule))
+    }
+
 }
