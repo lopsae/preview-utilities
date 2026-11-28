@@ -14,8 +14,12 @@ import SwiftUI
 /// Subviews are proposed the same size received by the layout and placed at their own size,
 /// centered within the layout bounds. Only the reported size is rounded, so any fractional
 /// remainder becomes space evenly distributed around the subviews.
+///
+/// Initially implemented to figure out an issue with odd `cornerRadii` reported by the
+/// `debugGeometry`  modifier, but this layout did not solved the issue. See the `OddRadii` preview
+/// here and in `RoundedPositionLayout`.
 nonisolated
-struct CeilingSizeLayout: Layout {
+private struct CeilingSizeLayout: Layout {
 
     /// Axes along which the reported size is rounded up.
     ///
@@ -65,7 +69,7 @@ extension View {
 
     /// Wraps the view in a layout that occupies its size rounded up to the next integer along the
     /// given axes.
-    func ceilingSizeLayout(_ axes: Axis.Set) -> some View {
+    fileprivate func ceilingSizeLayout(_ axes: Axis.Set) -> some View {
         CeilingSizeLayout(axes) {
             self
         }
@@ -85,17 +89,33 @@ extension View {
     text
     .floatingCaption("Raw", alignment: .outerTrailing, .colorStyle(.mint), .size)
 
-    CeilingSizeLayout(.horizontal) {
-        text
-    }.floatingCaption("Horizontal", alignment: .outerTrailing, .colorStyle(.mint), .size)
+    text
+    .ceilingSizeLayout(.horizontal)
+    .floatingCaption("Horizontal", alignment: .outerTrailing, .colorStyle(.mint), .size)
 
-    CeilingSizeLayout(.vertical) {
-        text
-    }.floatingCaption("Vertical", alignment: .outerTrailing, .colorStyle(.mint), .size)
+    text
+    .ceilingSizeLayout(.vertical)
+    .floatingCaption("Vertical", alignment: .outerTrailing, .colorStyle(.mint), .size)
 
-    CeilingSizeLayout(.all) {
-        text
-    }.floatingCaption("Both", alignment: .outerTrailing, .colorStyle(.mint), .size)
+    text
+    .ceilingSizeLayout(.all)
+    .floatingCaption("Both", alignment: .outerTrailing, .colorStyle(.mint), .size)
 
     VisibleSpacer()
+}
+
+
+// MARK: OddRaddi
+
+// Does not solve the OddRadii issue, see the _OddRadii_ preview in `RoundedPositionLayout` for a
+// working solution.
+#Preview("OddRadii") {
+    Text("Text")
+    .ceilingSizeLayout(.vertical)
+    .floatingCaption(alignment: .outerTrailing, .height)
+
+    FilledRectangle(.orange)
+    .debugGeometry(.cornerRadii, .origin)
+    .containerShape(RoundedRectangle(cornerRadius: 20))
+    .frame(squareOf: 100)
 }
