@@ -525,17 +525,17 @@ private struct PreviewContent {
         trait: DebugGeometryModifier.Configuration.Trait,
         enabled: Bool
     )] = [
-        ("Hidden",       .hidden,             false),
-        ("Caption",      .caption("Caption"), false),
-        ("Hairline",     .hairline,           false),
-        ("Width",        .width,              true),
-        ("Height",       .height,             false),
-        ("Origin",       .origin,             false),
-        ("SafeAreas",    .safeAreas,          false),
-        ("CornerRadii",  .cornerRadii,        true),
-        ("All Geometry", .allGeometry,        false),
+        ("Hidden",         .hidden,                  false),
+        ("Caption",        .caption("Caption"),      false),
+        ("Hairline",       .hairline,                false),
+        ("Width",          .width,                   true),
+        ("Height",         .height,                  false),
+        ("Origin",         .origin,                  false),
+        ("SafeAreas",      .safeAreas,               false),
+        ("CornerRadii",    .cornerRadii,             true),
+        ("All Geometry",   .allGeometry,             false),
         ("Ignore Corners", .ignoreConcentricCorners, false),
-        ("Outer Align.", .outerAlignment,     false)
+        ("Outer Align.",   .outerAlignment,          false)
     ]
 
     let traits = traitOptions.compactMap { traitTuple in
@@ -683,13 +683,14 @@ private struct PreviewContent {
             currentValueFormat: .fractionLength(2),
             boundsValueFormat: .arithmeticRoundedInteger)
     }
+    .sliderThumbVisibility(.hidden)
 
     DashedDivider()
 
     VisibleSpacer()
 
     PreviewContent.star(.pink.tertiary)
-    .frame(squareOf: 150)
+    .frame(squareOf: 140)
     .debugGeometry(traits: traits)
     .containerShape(useContainerShape ? .roundedRect(even: 37, odd: 25) : .zeroCornerRect)
     .safeAreaPadding(.horizontal, 40)
