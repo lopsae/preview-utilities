@@ -180,19 +180,6 @@ struct RoundedPositionLayout: Layout {
 // MARK: - Experimental
 
 
-private extension LayoutSubviews {
-
-    nonisolated
-    func envelopingSize(for proposal: ProposedViewSize) -> CGSize {
-        reduce(into: .zero) { size, subview in
-            let subviewSize = subview.sizeThatFits(proposal)
-            size.envelop(subviewSize)
-        }
-    }
-
-}
-
-
 private extension ProposedViewSize {
 
     nonisolated
