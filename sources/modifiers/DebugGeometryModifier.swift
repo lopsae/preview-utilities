@@ -593,7 +593,7 @@ private struct PreviewContent {
     @Previewable @State var outerBorderWidth: Double = 4
     @Previewable @State var useContainerShape: Bool = true
 
-    @Previewable @State var traitOptions: [(
+    @Previewable @State var styleTraitOptions: [(
         label: LocalizedStringKey,
         trait: DebugGeometryModifier.Configuration.Trait,
         enabled: Bool
@@ -601,6 +601,16 @@ private struct PreviewContent {
         ("Inner Style",     .innerBorderStyle(.green), false),
         ("Outer Style",     .outerBorderStyle(.brown), false),
         ("SafeAreas Style", .safeAreasStyle(.indigo),  false),
+    ]
+
+    @Previewable @State var visibilityTraitOptions: [(
+        id: Int,
+        label: LocalizedStringKey,
+        trait: DebugGeometryModifier.Configuration.Trait,
+        enabled: Bool
+    )] = [
+        (20, "Hide Inner", .hideInnerBorder, false),
+        (21, "Hide Outer", .hideOuterBorder, false),
     ]
 
     let defaultTraits: [DebugGeometryModifier.Configuration.Trait] = [
@@ -614,12 +624,18 @@ private struct PreviewContent {
     let makeTraits: () -> [DebugGeometryModifier.Configuration.Trait] = {
         var traits: [DebugGeometryModifier.Configuration.Trait] = defaultTraits
 
-        let optionalTraits = traitOptions.compactMap { traitTuple in
+        let styleTraits = styleTraitOptions.compactMap { traitTuple in
             return traitTuple.enabled
                 ? traitTuple.trait
                 : nil
         }
-        traits.append(contentsOf: optionalTraits)
+        let visibilityTraits = visibilityTraitOptions.compactMap { traitTuple in
+            return traitTuple.enabled
+                ? traitTuple.trait
+                : nil
+        }
+        traits.append(contentsOf: styleTraits)
+        traits.append(contentsOf: visibilityTraits)
         return traits
     }
 
@@ -633,8 +649,20 @@ private struct PreviewContent {
             alignment: .leading,
             spacing: 4.0
         ) {
-            ForEach(traitOptions.indexed(), id: \.index) { index, optionTuple in
-                Toggle(optionTuple.label, isOn: $traitOptions[index].enabled)
+            ForEach($styleTraitOptions.indexed(), id: \.index) { index, $optionTuple in
+                Toggle(optionTuple.label, isOn: $optionTuple.enabled)
+            }
+
+            Section {
+                // All Views in the grid share the ids. If this group uses index as id, the
+                // collision with the above prevents these toggles from displaying.
+                // FUTURE: this grid of trait options could be a UI component for generic Traits.
+                ForEach(visibilityTraitOptions.indexed(), id: \.element.id) { index, optionTuple in
+                    Toggle(optionTuple.label, isOn: $visibilityTraitOptions[index].enabled)
+                }
+            } header: {
+                DashedDivider()
+                .padding(.vertical, 4)
             }
 
             Section {
