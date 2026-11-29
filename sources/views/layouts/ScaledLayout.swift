@@ -20,10 +20,7 @@ private struct ScaledLayout: Layout {
 
     // Proposal for the subviews, in unscaled coordinate space.
     private func unscaled(_ proposal: ProposedViewSize) -> ProposedViewSize {
-        ProposedViewSize(
-            width: proposal.width.map { $0 / scale },
-            height: proposal.height.map { $0 / scale }
-        )
+        proposal.mappingComponents { $0 / scale }
     }
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
