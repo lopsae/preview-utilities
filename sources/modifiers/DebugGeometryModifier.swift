@@ -773,59 +773,6 @@ private struct PreviewContent {
 }
 
 
-// FIXME: Likely remove.
-// MARK: SafeAreas
-#Preview("SafeAreas", traits: .headerFooter(.showDividers), PreviewContent.layout) {
-    PreviewContent.star
-        .debugGeometry(.allGeometry, .outerAlignment)
-        .safeAreaPadding([20, 30, 40, 50])
-        .border(.gray.tertiary)
-        .padding(.vertical)
-}
-
-
-// MARK: ColorSchemes
-
-#Preview("ColorSchemes", traits: .headerFooter(.showDividers), PreviewContent.layout) {
-    let content = HStack {
-        PreviewContent.star
-        Text("Preview Text").font(.title)
-    }
-    .frame(height: 100)
-    .debugGeometry(.caption("Caption text"), .size, .alignment(.outerBottom))
-    .safeAreaPadding(.horizontal(40))
-    .padding(.horizontal)
-    .padding(.vertical, 50)
-    .background(.background)
-
-    content
-    .colorScheme(.light)
-
-    content
-    .colorScheme(.dark)
-}
-
-
-#Preview("Interactive", traits: .headerFooter, PreviewContent.layout) {
-    @Previewable @State var counter: Int = 0
-
-    Text("Counter: \(counter)")
-        .monospaced()
-
-    ZStack(alignment: .topLeading) {
-        PreviewContent.star
-
-        Button("Increment", systemImage: "ladybug") {
-            counter += 1
-        }
-        .buttonStyle(.popCapsule)
-        .labelStyle(.uniformIcon)
-        .padding()
-    }
-    .debugGeometry(.allGeometry)
-}
-
-
 // MARK: OffsetRadii
 
 #Preview("OffsetRadii", traits: .fixedHeaderFooter) {
@@ -894,6 +841,48 @@ private struct PreviewContent {
     }
 
     VisibleSpacer()
+}
+
+
+// MARK: ColorSchemes
+
+#Preview("ColorSchemes", traits: .headerFooter(.showDividers), PreviewContent.layout) {
+    let content = HStack {
+        PreviewContent.star
+        Text("Preview Text").font(.title)
+    }
+    .frame(height: 100)
+    .debugGeometry(.caption("Caption text"), .size, .alignment(.outerBottom))
+    .safeAreaPadding(.horizontal(40))
+    .padding(.horizontal)
+    .padding(.vertical, 50)
+    .background(.background)
+
+    content
+    .colorScheme(.light)
+
+    content
+    .colorScheme(.dark)
+}
+
+
+#Preview("Interactive", traits: .headerFooter, PreviewContent.layout) {
+    @Previewable @State var counter: Int = 0
+
+    Text("Counter: \(counter)")
+        .monospaced()
+
+    ZStack(alignment: .topLeading) {
+        PreviewContent.star
+
+        Button("Increment", systemImage: "ladybug") {
+            counter += 1
+        }
+        .buttonStyle(.popCapsule)
+        .labelStyle(.uniformIcon)
+        .padding()
+    }
+    .debugGeometry(.allGeometry)
 }
 
 
