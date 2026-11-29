@@ -702,7 +702,20 @@ struct DebugGeometryModifierSnapshots {
             .containerShape(.roundedRect(radii: [12, 15, 27, 29]))
         }
 
-        // FIXME: Test radii + safeAreaInsets.
+        Snapshots.assertView("safeAreas", size: [260, 260]) {
+            TestViews.quinaryGrayRect(.expanding)
+            .debugGeometry(.cornerRadii)
+            .safeAreaPadding([20, 10])
+            .debugGeometry(
+                .cornerRadii,
+                .alignment(.outerBottomLeading),
+                .innerBorderStyle(.orange.secondary),
+                .outerBorderStyle(.gray.quaternary),
+                .bordersWidth(2)
+            )
+            .containerShape(.roundedRect(radii: [32, 35, 47, 49]))
+            .frame(size: [180, 100])
+        }
     }
 
 }

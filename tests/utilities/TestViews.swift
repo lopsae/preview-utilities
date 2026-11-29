@@ -44,6 +44,10 @@ enum TestViews {
 extension ConfigurationTrait<TestViews.GrayRectConfiguration> {
 
     static let empty: Self = .traits([])
+    static let expanding: Self = .mutate { configuration in
+        configuration.framing.width  = .expanding
+        configuration.framing.height = .expanding
+    }
     static let expandingWidth: Self = .mutate { $0.framing.width = .expanding }
     static func height(_ newHeight: CGFloat) -> Self {
         .mutate { $0.framing.height = .fixed(newHeight) }
