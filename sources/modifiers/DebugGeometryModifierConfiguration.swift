@@ -278,7 +278,6 @@ extension DebugGeometryModifier.Configuration {
         }
 
         // FIXME: Document, add to Trait list.
-        // FIXME: Add snapshot.
         // FIXME: Add to configuration preview.
         public static let hideInnerBorder: Trait = .mutate { configuration in
             configuration.innerBorderVisibility = .hidden
@@ -295,7 +294,6 @@ extension DebugGeometryModifier.Configuration {
         }
 
         // FIXME: Document, add to Trait list.
-        // FIXME: Add snapshot.
         // FIXME: Add to configuration preview.
         public static let hideOuterBorder: Trait = .mutate { configuration in
             configuration.outerBorderVisibility = .hidden

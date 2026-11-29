@@ -24,6 +24,8 @@ enum TestViews {
         .frame(size: size)
     }
 
+    static var quinaryGrayRect: some View { quinaryGrayRect() }
+
     @ViewBuilder
     static func quinaryGrayRect(_ traits: ConfigurationTrait<GrayRectConfiguration>...) -> some View {
         let configuration: GrayRectConfiguration = .init(traits: traits)
@@ -31,6 +33,15 @@ enum TestViews {
         .fill(.gray.quinary)
         .frame(framing: configuration.framing)
     }
+
+    static func quinaryGrayRect(height: CGFloat) -> some View {
+        quinaryGrayRect(.height(height))
+    }
+
+}
+
+
+extension TestViews {
 
     struct GrayRectConfiguration: TraitInitializable {
         fileprivate var framing: Framing = .init(width: 120, height: 20)
@@ -40,7 +51,6 @@ enum TestViews {
 }
 
 
-//extension ConfigurationTrait where Configuration == TestViews.GrayRectConfiguration {
 extension ConfigurationTrait<TestViews.GrayRectConfiguration> {
 
     static let empty: Self = .traits([])

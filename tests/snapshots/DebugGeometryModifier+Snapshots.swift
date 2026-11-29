@@ -77,36 +77,54 @@ struct DebugGeometryModifierSnapshots {
 
     @Test func visibility() {
         Snapshots.assertView("hidden", spacing: 20) {
-            TestViews.quinaryGrayRect(size: [120, 40])
-            .debugGeometry(.caption("`~hidden`"), .size)
-            .safeAreaPadding(.horizontal, 20)
-            TestViews.quinaryGrayRect(size: [120, 40])
-            .debugGeometry(.caption("`hidden`"), .size, .hidden)
-            .safeAreaPadding(.horizontal, 20)
+            Group {
+                TestViews.quinaryGrayRect(height: 40)
+                .debugGeometry(.caption("default"), .size)
+                TestViews.quinaryGrayRect(height: 40)
+                .debugGeometry(.caption("`hidden`"), .size, .hidden)
+            }.safeAreaPadding(.horizontal, 20)
         }
 
         Snapshots.assertView("visible", spacing: 20) {
-            TestViews.quinaryGrayRect(size: [120, 40])
-            .debugGeometry(.caption("`visible(true)`"), .size, .visible(true))
-            .safeAreaPadding(.horizontal, 20)
-            TestViews.quinaryGrayRect(size: [120, 40])
-            .debugGeometry(.caption("`visible(false)`"), .size, .visible(false))
-            .safeAreaPadding(.horizontal, 20)
+            Group {
+                TestViews.quinaryGrayRect(size: [120, 40])
+                .debugGeometry(.caption("`visible(true)`"), .size, .visible(true))
+                TestViews.quinaryGrayRect(size: [120, 40])
+                .debugGeometry(.caption("`visible(false)`"), .size, .visible(false))
+            }.safeAreaPadding(.horizontal, 20)
         }
 
         Snapshots.assertView("noBorders") {
-            TestViews.quinaryGrayRect()
+            TestViews.quinaryGrayRect
             .debugGeometry(.noBorders, .caption("`noBorders`"))
             .safeAreaPadding(.horizontal, 20)
         }
 
+        Snapshots.assertView("hideInnerBorder", spacing: 20) {
+            Group {
+                TestViews.quinaryGrayRect(height: 30)
+                .debugGeometry(.caption("default"))
+                TestViews.quinaryGrayRect(height: 30)
+                .debugGeometry(.caption("`hideInnerBorder`"), .hideInnerBorder)
+            }.safeAreaPadding(.horizontal, 20)
+        }
+
+        Snapshots.assertView("hideOuterBorder", spacing: 20) {
+            Group {
+                TestViews.quinaryGrayRect(height: 30)
+                .debugGeometry(.caption("default"))
+                TestViews.quinaryGrayRect(height: 30)
+                .debugGeometry(.caption("`hideOuterBorder`"), .hideOuterBorder)
+            }.safeAreaPadding(.horizontal, 20)
+        }
+
         Snapshots.assertView("noSafeAreas", spacing: 10) {
             Group {
-                TestViews.quinaryGrayRect()
+                TestViews.quinaryGrayRect
                 .debugGeometry(.caption("`noSafeAreas`"), .noSafeAreas)
-                TestViews.quinaryGrayRect()
+                TestViews.quinaryGrayRect
                 .debugGeometry(.caption("precedence"), .noSafeAreas, .safeAreasStyle(.orange))
-                TestViews.quinaryGrayRect()
+                TestViews.quinaryGrayRect
                 .debugGeometry(.caption("styled"), .safeAreasStyle(.orange))
             }
             .safeAreaPadding(10)
