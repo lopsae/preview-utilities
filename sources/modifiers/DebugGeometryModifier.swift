@@ -877,24 +877,28 @@ private struct PreviewContent {
 // MARK: OffsetRadii
 
 #Preview("OffsetRadii", traits: .fixedHeaderFooter) {
-    @Previewable @State var horizontalOffset: CGFloat = 0
-    @Previewable @State var verticalOffset: CGFloat = 0
+    @Previewable @State var horizontalOffset: CGFloat = .zero
+    @Previewable @State var verticalOffset: CGFloat = .zero
+    @Previewable @State var heightSplit: CGFloat = .zero
 
     Slider.captioned(
         "Horizontal Offset", value: $horizontalOffset, in: -50...50,
         currentValueFormat: .twoFractionals,
-        boundsValueFormat: .arithmeticRoundedInteger
-    )
+        boundsValueFormat: .arithmeticRoundedInteger)
     Slider.captioned(
         "Vertical Offset", value: $verticalOffset, in: -50...50,
         currentValueFormat: .twoFractionals,
-        boundsValueFormat: .arithmeticRoundedInteger
-    )
+        boundsValueFormat: .arithmeticRoundedInteger)
+    Slider.captioned(
+        "Height Split", value: $heightSplit, in: -70...70,
+        currentValueFormat: .twoFractionals,
+        boundsValueFormat: .arithmeticRoundedInteger)
 
     HStack {
         Button("Reset") {
-            horizontalOffset = 0
-            verticalOffset = 0
+            horizontalOffset = .zero
+            verticalOffset =   .zero
+            heightSplit =      .zero
         }
     }
     .buttonStyle(.bordered)
@@ -904,14 +908,29 @@ private struct PreviewContent {
     VisibleSpacer()
 
     RoundedPositionLayout {
-        FilledRectangle(.gray.tertiary, size: .square(of: 200))
-        .debugGeometry(
-            .cornerRadii,
-            .bordersWidth(2),
-            .innerBorderStyle(.orange)
-        )
-        .offset(x: horizontalOffset, y: verticalOffset)
-        .frame(squareOf: 220)
+        let width: CGFloat = 200
+        let baseHeight: CGFloat = 80
+
+        VStack(spacing: 10) {
+            FilledRectangle(.gray.tertiary, size: [width, baseHeight + heightSplit])
+            .debugGeometry(
+                .height,
+                .cornerRadii,
+                .bordersWidth(2),
+                .innerBorderStyle(.orange)
+            )
+            .offset(x: horizontalOffset, y: verticalOffset)
+
+            FilledRectangle(.gray.tertiary, size: [width, baseHeight - heightSplit])
+            .debugGeometry(
+                .height,
+                .cornerRadii,
+                .bordersWidth(2),
+                .innerBorderStyle(.orange)
+            )
+            .offset(x: horizontalOffset, y: verticalOffset)
+        }
+        .padding(10)
         .debugGeometry(
             .cornerRadii,
             .alignment(.outerBottomLeading),
@@ -919,7 +938,7 @@ private struct PreviewContent {
             .innerBorderStyle(.yellow),
             .innerBorderStyle(.gray.secondary)
         )
-        .containerShape(UnevenRoundedRectangle(even: 40, odd: 60))
+        .containerShape(.roundedRect(radii: [12, 15, 27, 29]))
     }
 
     VisibleSpacer()
