@@ -100,13 +100,12 @@ private struct PreviewContent {
             "Wide", color: .brown, size: .init(width: wideWidth, height: 100),
             traits: .alignment(.topLeading)
         )
-        .rotationEffect(.turn(1/4))
         CaptionRectangle(
             "Tall", color: .yellow, size: .init(width: 100, height: tallHeight),
             traits: .alignment(.topTrailing)
         )
-        .rotationEffect(.turn(1/4))
     }
+    .rotationEffect(.turn(1/4))
     .debugGeometry(.size, .alignment(.outerBottom))
     .maxSizeFrame()
 }
@@ -125,32 +124,42 @@ private struct PreviewContent {
     Slider.captioned(
         "Fixed Width",
         value: $fixedWidth,
-        in: 0...400,
+        in: 0...200,
         currentValueFormat: .fractionLength(2),
         boundsValueFormat: .arithmeticRoundedInteger)
     Slider.captioned(
-        "Fixed Heigth",
+        "Fixed Height",
         value: $fixedHeight,
-        in: 0...400,
+        in: 0...200,
         currentValueFormat: .fractionLength(2),
         boundsValueFormat: .arithmeticRoundedInteger)
+
+    DashedDivider()
+
+    VisibleSpacer()
 
     let textString = Strings.loremIpsum(words: wordCount.rounded().asInt)
     TransposeLayout {
         Text(verbatim: textString)
     }
     .debugGeometry(.size, .alignment(.outerBottom))
-    .maxSizeFrame()
+    .frame(size: [fixedWidth, fixedHeight])
+    .border(.gray.tertiary, width: 2)
+    .expandingWidthFrame(height: 200)
 
     DashedDivider()
     Text.caption("Transposed Text")
 
     TransposeLayout {
         Text(verbatim: textString)
-        .rotationEffect(.turn(1/4))
     }
+    .rotationEffect(.turn(1/4))
     .debugGeometry(.size, .alignment(.outerBottom))
-    .maxSizeFrame()
+    .frame(size: [fixedWidth, fixedHeight])
+    .border(.gray.tertiary, width: 2)
+    .expandingWidthFrame(height: 200)
+
+    VisibleSpacer()
 }
 
 
@@ -181,10 +190,8 @@ private struct PreviewContent {
     DashedDivider()
     Text.caption("Transposed Views")
 
-    TransposeLayout {
-        view
-        .rotationEffect(.turn(1/4))
-    }
+    TransposeLayout { view }
+    .rotationEffect(.turn(1/4))
     .debugGeometry(.size, .alignment(.outerBottom))
     .maxSizeFrame()
 }
