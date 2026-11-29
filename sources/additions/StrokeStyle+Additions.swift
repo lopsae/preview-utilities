@@ -19,7 +19,7 @@ extension StrokeStyle {
     ///   - width: The line width of the stroke style.
     ///   - cap: The endpoint style.
     /// - Returns: A `DashedDivider` stroke style.
-    static public func dividerDash(width: CGFloat = 1, cap: CGLineCap = .round) -> Self {
+    public static func dividerDash(width: CGFloat = 1, cap: CGLineCap = .round) -> Self {
         .dashed(width: width, dash: 5, space: 6, cap: cap)
     }
 
@@ -45,7 +45,7 @@ extension StrokeStyle {
     ///   - space: The length of the space, in line-widths
     ///   - cap: The endpoint style.
     /// - Returns: A dashed stroke style with the given measures.
-    static public func dashed(
+    public static func dashed(
         width: CGFloat = 1,
         dash: CGFloat,
         space: CGFloat,
