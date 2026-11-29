@@ -526,6 +526,7 @@ private struct PreviewContent {
 
 
 // MARK: Configuration
+
 #Preview("Configuration", traits: .fixedHeaderFooter, PreviewContent.layout) {
     @Previewable @State var useSmallContent: Bool = false
     @Previewable @State var useContainerShape: Bool = true
@@ -596,6 +597,7 @@ private struct PreviewContent {
 
 
 // MARK: Styles
+
 #Preview("Styles", traits: .fixedHeaderFooter, PreviewContent.layout) {
     @Previewable @State var alignment: FloatingAlignment = .top
     @Previewable @State var innerBorderWidth: Double = 4
@@ -676,6 +678,7 @@ private struct PreviewContent {
 
 
 // MARK: Alignments
+
 #Preview("Alignments", traits: .fixedHeaderFooter, PreviewContent.layout) {
     @Previewable @State var alignment: FloatingAlignment = .outerTop
     @Previewable @State var bordersWidth: Double = 5
@@ -718,6 +721,7 @@ private struct PreviewContent {
 
 // FIXME: Add capsule container shape, to test small sizes.
 // MARK: ZeroSize
+
 #Preview("ZeroSize", traits: .fixedHeader, PreviewContent.layout) {
     @Previewable @State var bordersWidth: Double = 5
     @Previewable @State var widthIndex: Double = .zero
@@ -777,6 +781,7 @@ private struct PreviewContent {
 
 // FIXME: Cleanup or delete.
 // MARK: Corners
+
 #Preview("Corners", traits: PreviewContent.layout) {
     @Previewable @State var printOnce: PrintOnce = .previewStarted
 
@@ -828,6 +833,7 @@ private struct PreviewContent {
 
 
 // MARK: ColorSchemes
+
 #Preview("ColorSchemes", traits: .headerFooter(.showDividers), PreviewContent.layout) {
     let content = HStack {
         PreviewContent.star
@@ -867,6 +873,8 @@ private struct PreviewContent {
     .debugGeometry(.allGeometry)
 }
 
+
+// MARK: OffsetRadii
 
 #Preview("OffsetRadii", traits: .fixedHeaderFooter) {
     @Previewable @State var horizontalOffset: CGFloat = 0
@@ -919,6 +927,7 @@ private struct PreviewContent {
 
 
 // MARK: GroupedAlignments
+
 #Preview("GroupedAlignments", traits: PreviewContent.layout) {
     ForEach(FloatingAlignment.HorizontalAlignment.allCases) { horizontalAlignment in
         DashedDivider()
@@ -946,6 +955,7 @@ private struct PreviewContent {
 
 
 // MARK: CaptionAlignments
+
 #Preview("CaptionAlignments", traits: .headerFooter, PreviewContent.layout) {
     @Previewable @State var bordersWidth: Double = 5
 
