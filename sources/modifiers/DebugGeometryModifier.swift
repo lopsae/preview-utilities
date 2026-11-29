@@ -188,7 +188,7 @@ public struct DebugGeometryModifier: ViewModifier {
 
     @ViewBuilder
     private func outerStrokeRect(geometry: GeometryProxy) -> some View {
-        let correctedSize = correctZeroSize(geometry.size)
+        let boundedSize = boundedZeroSize(geometry.size)
         let boundedBorderWidth = configuration.outerBorderWidth.clamped(to: Self.minBordersWidth...)
         let shapeStyle = configuration.outerBorderStyle ?? defaultOuterStrokeShapeStyle
 
@@ -202,7 +202,7 @@ public struct DebugGeometryModifier: ViewModifier {
         // close to zero, that same size will be adopted by this view through the overlay, and
         // nothing in the view will draw, including paths larger that the view. This frame prevents
         // the size of this view from reaching the minimum known size for getting drawn.
-        .frame(size: correctedSize)
+        .frame(size: boundedSize)
     }
 
 
@@ -238,7 +238,7 @@ public struct DebugGeometryModifier: ViewModifier {
 
     @ViewBuilder
     private func originReticuleRects(geometry: GeometryProxy) -> some View {
-        let correctedSize = correctZeroSize(geometry.size)
+        let boundedSize = boundedZeroSize(geometry.size)
         // FIXME: Add to documentation that the reticule depends only on the outerBorderWidth.
         // TODO: Add to tests reticule size with different border widths and visibilities.
         let strokeWidth: CGFloat = .one
@@ -252,7 +252,7 @@ public struct DebugGeometryModifier: ViewModifier {
         let strokeStyle = StrokeStyle(lineWidth: strokeWidth, lineCap: .butt)
         Paths.crosshair(at: adjustedOrigin, length: reticuleLength)
         .stroke(.red, style: strokeStyle)
-        .frame(size: correctedSize)
+        .frame(size: boundedSize)
     }
 
 
@@ -342,7 +342,8 @@ public struct DebugGeometryModifier: ViewModifier {
     /// + `0.39` when preview in an iPad Pro 11-inch M4.
     ///
     /// Given the inconsistency, the minimal value of `0.5` was chosen as a safe value.
-    private func correctZeroSize(_ size: CGSize) -> CGSize {
+    private func boundedZeroSize(_ size: CGSize) -> CGSize {
+        // TODO: when all elements are drawn through paths, this can return 1 as a safe minimum size.
         let minimumLength: Double = 0.5
         return size.mappingComponents { $0.clamped(to: minimumLength...) }
     }
@@ -777,59 +778,6 @@ private struct PreviewContent {
 }
 
 
-// FIXME: Cleanup or delete.
-// MARK: Corners
-
-#Preview("Corners", traits: PreviewContent.layout) {
-    @Previewable @State var printOnce: PrintOnce = .previewStarted
-
-    printOnce.print()
-
-    ZStack {
-        ConcentricRectangle(minimumConcentricRadius: .zero)
-            .fill(.orange)
-
-        let container = UnevenRoundedRectangle(even: 20, odd: 50)
-
-        VStack {
-            ZStack {
-                ConcentricRectangle(minimumConcentricRadius: .zero)
-                .fill(.purple)
-
-                GeometryReader { geometry in
-                    VStack {
-                        Text("GeometryProxy")
-                        switch geometry.backport.concentricCornerRadii {
-                        case .available(.some(let cornerRadii)):
-                            Text(cornerRadii, format: .concentricRadiiDebugString)
-                            .monospaced()
-                        case .available(.none):
-                            Text("nil corner-radii")
-                            .monospaced()
-                        case .unavailable:
-                            Text("unavailable corner-radii")
-                            .monospaced()
-                        }
-                    }
-                    .font(.caption)
-                    .fixedSize()
-                }
-            }
-            .containerShape(container)
-            .frame(squareOf: 200)
-
-            ConcentricRectangle()
-            .fill(.purple.quinary)
-            .debugGeometry(.concentricCornerRadii)
-            .containerShape(container)
-            .frame(squareOf: 200)
-        }
-    }
-    .padding(8)
-    .ignoresSafeArea()
-}
-
-
 // MARK: ColorSchemes
 
 #Preview("ColorSchemes", traits: .headerFooter(.showDividers), PreviewContent.layout) {
@@ -940,34 +888,6 @@ private struct PreviewContent {
     }
 
     VisibleSpacer()
-}
-
-
-// MARK: GroupedAlignments
-
-#Preview("GroupedAlignments", traits: PreviewContent.layout) {
-    ForEach(FloatingAlignment.HorizontalAlignment.allCases) { horizontalAlignment in
-        DashedDivider()
-        Text(horizontalAlignment.displayName, format: .capitalize)
-
-        PreviewContent.star(.pink.gradient.secondary)
-        .frame(size: [80, 130])
-        .overlay {
-            let alignments = FloatingAlignment.allCases(withHorizontal: horizontalAlignment)
-            ForEach(alignments.enumerated(), id: \.element) { offset, alignment in
-                ClearRectangle()
-                .debugGeometry(
-                    offset == .zero ? .empty : .clearStyles,
-                    .caption(verbatim: alignment.hyphenatedName),
-                    .alignment(alignment),
-                    .width
-                )
-            }
-        }
-        .safeAreaPadding(20)
-        .padding(.vertical, 16)
-    }
-    DashedDivider()
 }
 
 
