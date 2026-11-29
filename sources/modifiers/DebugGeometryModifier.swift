@@ -868,6 +868,56 @@ private struct PreviewContent {
 }
 
 
+#Preview("OffsetRadii", traits: .fixedHeaderFooter) {
+    @Previewable @State var horizontalOffset: CGFloat = 0
+    @Previewable @State var verticalOffset: CGFloat = 0
+
+    Slider.captioned(
+        "Horizontal Offset", value: $horizontalOffset, in: -50...50,
+        currentValueFormat: .twoFractionals,
+        boundsValueFormat: .arithmeticRoundedInteger
+    )
+    Slider.captioned(
+        "Vertical Offset", value: $verticalOffset, in: -50...50,
+        currentValueFormat: .twoFractionals,
+        boundsValueFormat: .arithmeticRoundedInteger
+    )
+
+    HStack {
+        Button("Reset") {
+            horizontalOffset = 0
+            verticalOffset = 0
+        }
+    }
+    .buttonStyle(.bordered)
+
+    DashedDivider()
+
+    VisibleSpacer()
+
+    RoundedPositionLayout {
+        FilledRectangle(.gray.tertiary, size: .square(of: 200))
+        .debugGeometry(
+            .cornerRadii,
+            .bordersWidth(2),
+            .innerBorderStyle(.orange)
+        )
+        .offset(x: horizontalOffset, y: verticalOffset)
+        .frame(squareOf: 220)
+        .debugGeometry(
+            .cornerRadii,
+            .alignment(.outerBottomLeading),
+            .bordersWidth(2),
+            .innerBorderStyle(.yellow),
+            .innerBorderStyle(.gray.secondary)
+        )
+        .containerShape(UnevenRoundedRectangle(even: 40, odd: 60))
+    }
+
+    VisibleSpacer()
+}
+
+
 // MARK: GroupedAlignments
 #Preview("GroupedAlignments", traits: PreviewContent.layout) {
     ForEach(FloatingAlignment.HorizontalAlignment.allCases) { horizontalAlignment in
