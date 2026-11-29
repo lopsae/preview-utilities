@@ -54,9 +54,7 @@ private struct CeilingSizeLayout: Layout {
         subviews: Subviews,
         cache: inout ()
     ) {
-        for subview in subviews {
-            subview.place(at: bounds.centerPoint, anchor: .center, proposal: proposal)
-        }
+        subviews.placeAll(at: bounds.centerPoint, anchor: .center, proposal: proposal)
     }
 
 }

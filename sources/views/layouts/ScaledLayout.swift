@@ -31,10 +31,7 @@ private struct ScaledLayout: Layout {
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         let unscaledProposal = unscaled(proposal)
-        let center = bounds.centerPoint
-        for subview in subviews {
-            subview.place(at: center, anchor: .center, proposal: unscaledProposal)
-        }
+        subviews.placeAll(at: bounds.centerPoint, anchor: .center, proposal: unscaledProposal)
     }
 }
 

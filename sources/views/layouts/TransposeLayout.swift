@@ -37,14 +37,8 @@ struct TransposeLayout: Layout {
         subviews: Subviews,
         cache: inout ()
     ) {
-        // Place the child centered in the bounds with a transposed proposal.
         let transposedProposal = ProposedViewSize(bounds.size.transposed)
-        for subview in subviews {
-            subview.place(
-                at: bounds.centerPoint,
-                anchor: .center,
-                proposal: transposedProposal)
-        }
+        subviews.placeAll(at: bounds.centerPoint, anchor: .center, proposal: transposedProposal)
     }
 
 }
