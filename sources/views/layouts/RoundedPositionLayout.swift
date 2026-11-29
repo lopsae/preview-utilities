@@ -180,22 +180,6 @@ struct RoundedPositionLayout: Layout {
 // MARK: - Experimental
 
 
-private extension ProposedViewSize {
-
-    nonisolated
-    func mappingComponents<E>(
-        _ transform: (CGFloat) throws(E) -> CGFloat
-    )  throws(E) -> Self
-    where E: Error {
-        .init(
-            width: try width.map(transform),
-            height: try height.map(transform)
-        )
-    }
-
-}
-
-
 // FIXME: Move to GeometryAdditions.
 extension CGPoint {
 
