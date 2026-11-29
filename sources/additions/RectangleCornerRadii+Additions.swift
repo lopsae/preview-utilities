@@ -33,15 +33,23 @@ extension RectangleCornerRadii: @retroactive ExpressibleByArrayLiteral {
         )
     }
 
+
+    @inlinable nonisolated
+    init(all value: CGFloat) {
+        self.init(
+            topLeading:     value,
+            bottomLeading:  value,
+            bottomTrailing: value,
+            topTrailing:    value
+        )
+    }
+
 }
 
 
 extension RectangleCornerRadii {
 
     nonisolated
-    static let zero: Self = .init(
-        topLeading: .zero, bottomLeading: .zero,
-        bottomTrailing: .zero, topTrailing: .zero
-    )
+    static let zero: Self = .init(all: .zero)
 
 }

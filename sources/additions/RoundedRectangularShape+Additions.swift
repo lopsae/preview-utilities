@@ -11,6 +11,10 @@ public import SwiftUI
 
 extension RoundedRectangularShape where Self == UnevenRoundedRectangle {
 
+    public static var zeroCornerRect: Self { .zero }
+
+    public static func roundedRect(radius: CGFloat) -> Self { .init(radius: radius) }
+
     public static func roundedRect(even: CGFloat, odd: CGFloat) -> Self {
         .init(even: even, odd: odd)
     }

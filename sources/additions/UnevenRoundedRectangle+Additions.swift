@@ -10,7 +10,22 @@ public import SwiftUI
 extension UnevenRoundedRectangle {
 
     nonisolated
-    static let zero: Self = .init(cornerRadii: .zero)
+    static let zero: Self = .init(radius: .zero)
+
+
+    @inlinable nonisolated
+    public init(
+        radius: CGFloat,
+        style: RoundedCornerStyle = .continuous
+    ) {
+        self.init(
+            topLeadingRadius:     radius,
+            bottomLeadingRadius:  radius,
+            bottomTrailingRadius: radius,
+            topTrailingRadius:    radius,
+            style: style
+        )
+    }
 
 
     @inlinable nonisolated

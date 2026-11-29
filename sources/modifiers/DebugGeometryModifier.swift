@@ -221,8 +221,9 @@ public struct DebugGeometryModifier: ViewModifier {
             lineWidth: correctedLineWidth, lineCap: .butt,
             dash: [boundedBorderWidth * 3, boundedBorderWidth * 2]
         )
-        // FIXME: Add support to ignore concentricCornerRadii.
-        if let cornerRadii = geometry.backport.concentricCornerRadii.unwrappedValue,
+
+        if configuration.innerBorderFollowsConcentricCorners,
+           let cornerRadii = geometry.backport.concentricCornerRadii.unwrappedValue,
            cornerRadii != .zero
         {
             UnevenRoundedRectangle(cornerRadii: cornerRadii)
@@ -270,6 +271,10 @@ public struct DebugGeometryModifier: ViewModifier {
             ) { alignments in
                 // Spacing is derived from the contained Text elements, which so far works well.
                 VStack(alignment: alignments.content.horizontal) {
+                    // TODO: Recheck if for origin, global or local is needed. Seems like global
+                    // is the only useful one, since local would always be zero.
+                    // TODO: Recheck if for size, global or local is needed. When effects like scale
+                    // are applied, the size is using the global size, which is also scaled.
                     let globalFrame = geometry.frame(in: .global)
                     let twoFractionals: FloatingPointFormatStyle<Double> = .twoFractionals
 
@@ -480,20 +485,6 @@ extension View {
 }
 
 
-private extension View {
-
-    @ContentBuilder
-    func optionalContainerShape(_ shape: some RoundedRectangularShape?) -> some View {
-        if let shape {
-            self.containerShape(shape)
-        } else {
-            self
-        }
-    }
-
-}
-
-
 // MARK: - PreviewContent
 
 
@@ -527,7 +518,7 @@ private struct PreviewContent {
 // MARK: Configuration
 
 #Preview("Configuration", traits: .fixedHeaderFooter, PreviewContent.layout) {
-    @Previewable @State var useSmallContent: Bool = false
+    @Previewable @State var useLargeContent: Bool = true
     @Previewable @State var useContainerShape: Bool = true
     @Previewable @State var traitOptions: [(
         label: LocalizedStringKey,
@@ -543,6 +534,7 @@ private struct PreviewContent {
         ("SafeAreas",    .safeAreas,          false),
         ("CornerRadii",  .cornerRadii,        true),
         ("All Geometry", .allGeometry,        false),
+        ("Ignore Corners", .ignoreConcentricCorners, false),
         ("Outer Align.", .outerAlignment,     false)
     ]
 
@@ -561,11 +553,9 @@ private struct PreviewContent {
             Toggle(optionTuple.label, isOn: $traitOptions[index].enabled)
         }
 
-        // FIXME: add toggle for wrapping in container shape.
-
         Section {
-            Toggle("Small Content", isOn: $useSmallContent)
-            Toggle("ContainerShape", isOn: $useContainerShape)
+            Toggle("Large Content", isOn: $useLargeContent)
+            Toggle("Container Shape", isOn: $useContainerShape)
         } header: {
             DashedDivider()
             .padding(.vertical, 4)
@@ -575,21 +565,21 @@ private struct PreviewContent {
 
     DashedDivider()
 
-    if useSmallContent {
+    if useLargeContent {
+        let roundedRect = UnevenRoundedRectangle(top: 38, bottom: 12)
+        PreviewContent.star(.pink.secondary)
+            .debugGeometry(traits: traits)
+            .containerShape(useContainerShape ? .roundedRect(even: 37, odd: 25) : .zeroCornerRect)
+            .safeAreaPadding(.init(horizontal: 50, vertical: 80))
+    } else {
         VisibleSpacer()
         Text("Preview text")
             .foregroundStyle(.quaternary)
             .monospaced()
             .debugGeometry(traits: traits)
-            .optionalContainerShape(useContainerShape ? Capsule() : nil)
+            .containerShape(useContainerShape ? .roundedRect(radius: 20): .zeroCornerRect)
             .safeAreaPadding(20)
         VisibleSpacer()
-    } else {
-        let roundedRect = UnevenRoundedRectangle(top: 38, bottom: 12)
-        PreviewContent.star
-            .debugGeometry(traits: traits)
-            .optionalContainerShape(useContainerShape ? roundedRect : nil)
-            .safeAreaPadding(.init(horizontal: 50, vertical: 80))
     }
 
 }
@@ -601,6 +591,7 @@ private struct PreviewContent {
     @Previewable @State var alignment: FloatingAlignment = .top
     @Previewable @State var innerBorderWidth: Double = 4
     @Previewable @State var outerBorderWidth: Double = 4
+    @Previewable @State var useContainerShape: Bool = true
 
     @Previewable @State var traitOptions: [(
         label: LocalizedStringKey,
@@ -610,7 +601,6 @@ private struct PreviewContent {
         ("Inner Style",     .innerBorderStyle(.green), false),
         ("Outer Style",     .outerBorderStyle(.brown), false),
         ("SafeAreas Style", .safeAreasStyle(.indigo),  false),
-        // FIXME: Add option to ignore corner radii.
     ]
 
     let defaultTraits: [DebugGeometryModifier.Configuration.Trait] = [
@@ -646,20 +636,24 @@ private struct PreviewContent {
             ForEach(traitOptions.indexed(), id: \.index) { index, optionTuple in
                 Toggle(optionTuple.label, isOn: $traitOptions[index].enabled)
             }
-            // FIXME: Add option to toggle round container.
+
+            Section {
+                Toggle("Container Shape", isOn: $useContainerShape)
+            } header: {
+                DashedDivider()
+                .padding(.vertical, 4)
+            }
         }
         .toggleStyle(.roundCheckmark)
 
         Slider.captioned(
             "Inner Border Width", value: $innerBorderWidth, in: 0...30,
             currentValueFormat: .fractionLength(2),
-            boundsValueFormat: .arithmeticRoundedInteger
-        )
+            boundsValueFormat: .arithmeticRoundedInteger)
         Slider.captioned(
             "Outer Border Width", value: $outerBorderWidth, in: 0...30,
             currentValueFormat: .fractionLength(2),
-            boundsValueFormat: .arithmeticRoundedInteger
-        )
+            boundsValueFormat: .arithmeticRoundedInteger)
     }
 
     DashedDivider()
@@ -669,6 +663,7 @@ private struct PreviewContent {
     PreviewContent.star(.pink.tertiary)
     .frame(squareOf: 150)
     .debugGeometry(traits: traits)
+    .containerShape(useContainerShape ? .roundedRect(even: 37, odd: 25) : .zeroCornerRect)
     .safeAreaPadding(.horizontal, 40)
     .zIndex(.one)
 
@@ -718,10 +713,10 @@ private struct PreviewContent {
 }
 
 
-// FIXME: Add capsule container shape, to test small sizes.
 // MARK: ZeroSize
 
 #Preview("ZeroSize", traits: .fixedHeader, PreviewContent.layout) {
+    @Previewable @State var useContainerShape: Bool = false
     @Previewable @State var bordersWidth: Double = 4
     @Previewable @State var widthIndex: Double = .zero
     @Previewable @State var heightIndex: Double = .zero
@@ -732,10 +727,11 @@ private struct PreviewContent {
         (0...0.9) .stride(by: 0.1),
         (1...1.9) .stride(by: 0.2),
         (2...15)  .stride(by: 1),
-        (20...40).stride(by: 10)
+        (20...40) .stride(by: 5)
     ].joined().toArray
 
     VStack {
+        Toggle("Container Shape", isOn: $useContainerShape)
         Slider.captioned(
             "Line Width", value: $bordersWidth, in: 0...15,
             currentValueFormat: .twoFractionals,
@@ -750,24 +746,34 @@ private struct PreviewContent {
             value: $heightIndex, mapped: $height,
             currentMappedFormat: .fractionLength(1),
             boundsMappedFormat: .arithmeticRoundedInteger)
-        Text("Size: \(width, format: .fractionLength(1)),\(height, format: .fractionLength(1))")
+        Text("Size: \(width, format: .fractionLength(1)), \(height, format: .fractionLength(1))")
             .monospaced()
     }
+    .sliderThumbVisibility(.hidden)
 
-    PreviewContent.star
+    DashedDivider()
+
+    let debugContent = PreviewContent.star(.pink.secondary)
     .frame(size: [width, height])
     .debugGeometry(
         .size,
-        .alignment(.outerBottomLeading),
+        .alignment(.outerBottom),
         .bordersWidth(bordersWidth)
     )
+    .containerShape(useContainerShape ? .roundedRect(radius: 15) : .zeroCornerRect)
     .safeAreaPadding(.init(horizontal: 40, vertical: 30))
     .border(.gray.tertiary)
-    .scaledLayout(3)
+
+    debugContent.scaledLayout(3)
+
+    DashedDivider()
+
+    debugContent
 
 }
 
 
+// FIXME: Likely remove.
 // MARK: SafeAreas
 #Preview("SafeAreas", traits: .headerFooter(.showDividers), PreviewContent.layout) {
     PreviewContent.star

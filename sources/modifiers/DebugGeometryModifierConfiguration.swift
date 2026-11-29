@@ -37,6 +37,12 @@ extension DebugGeometryModifier {
         /// The style of the inner border.
         var innerBorderStyle: AnyShapeStyle? = nil
 
+        /// Enables the inner border to follow the container concentric corners.
+        ///
+        /// When set to `false`, the inner border is always draw as a plain rectangle. Concentric
+        /// corners are still reported in the debug caption.
+        var innerBorderFollowsConcentricCorners: Bool = true
+
         /// The visibility of the outer border.
         var outerBorderVisibility: Visibility = .visible
 
@@ -303,6 +309,20 @@ extension DebugGeometryModifier.Configuration {
         // FIXME: Document, add to Trait list.
         public static func outerBorderStyle(_ style: some ShapeStyle) -> Trait {
             .mutate { $0.outerBorderStyle = AnyShapeStyle(style) }
+        }
+
+        // FIXME: Document, add to Trait list.
+        // FIXME: Add snapshot.
+        // FIXME: Add to configuration preview.
+        public static let ignoreConcentricCorners: Trait = .mutate { configuration in
+            configuration.innerBorderFollowsConcentricCorners = false
+        }
+
+        // FIXME: Document, add to Trait list.
+        // FIXME: Add snapshot.
+        // FIXME: Add to configuration preview.
+        public static let followConcentricCorners: Trait = .mutate { configuration in
+            configuration.innerBorderFollowsConcentricCorners = true
         }
 
         /// FIXME: rename to hide.
