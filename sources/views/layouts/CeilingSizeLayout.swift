@@ -37,10 +37,7 @@ private struct CeilingSizeLayout: Layout {
         subviews: Subviews,
         cache: inout ()
     ) -> CGSize {
-        var size: CGSize = subviews.reduce(into: .zero) { size, subview in
-            let subviewSize = subview.sizeThatFits(proposal)
-            size.envelop(subviewSize)
-        }
+        var size = subviews.envelopingSize(for: proposal)
         if axes.contains(.horizontal) {
             size.width.round(.up)
         }

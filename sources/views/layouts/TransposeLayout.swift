@@ -26,13 +26,8 @@ struct TransposeLayout: Layout {
         cache: inout ()
     ) -> CGSize {
         let transposedProposal = proposal.transposed
-        var containerSize: CGSize = .zero
-        for subview in subviews {
-            let size = subview.sizeThatFits(transposedProposal)
-            containerSize.envelop(size)
-        }
-        // Transpose the container size so the parent sees the rotated dimensions.
-        return containerSize.transposed
+        let size = subviews.envelopingSize(for: transposedProposal)
+        return size.transposed
     }
 
 

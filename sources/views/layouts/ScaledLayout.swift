@@ -28,10 +28,7 @@ private struct ScaledLayout: Layout {
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let unscaledProposal = unscaled(proposal)
-        let size: CGSize = subviews.reduce(into: .zero) { size, subview in
-            let subviewSize = subview.sizeThatFits(unscaledProposal)
-            size.envelop(subviewSize)
-        }
+        let size = subviews.envelopingSize(for: unscaledProposal)
         return size.multiplying(by: scale)
     }
 
