@@ -106,7 +106,7 @@ public struct DebugGeometryModifier: ViewModifier {
 
     @_documentation(visibility: internal)
     public func body(content: Content) -> some View {
-        content.overlay {
+        content.overlay(alignment: .topLeading) {
             GeometryReader { geometry in
                 if configuration.safeAreasVisibility.isEqual(toAny: .visible, .automatic) {
                     safeAreaRects(geometry: geometry)
@@ -150,6 +150,8 @@ public struct DebugGeometryModifier: ViewModifier {
 
         let shapeStyle = configuration.safeAreasStyle ?? defaultSafeAreasShapeStyle
 
+        // TODO: This could be drawn directly with paths, so that sizing is precise even at zero sizes.
+
         // Top.
         if topInset != .zero {
             Rectangle()
@@ -186,21 +188,21 @@ public struct DebugGeometryModifier: ViewModifier {
 
     @ViewBuilder
     private func outerStrokeRect(geometry: GeometryProxy) -> some View {
-        let localFrame = geometry.frame(in: .local)
-        let correctedFrame = correctZeroRect(localFrame)
+        let correctedSize = correctZeroSize(geometry.size)
         let boundedBorderWidth = configuration.outerBorderWidth.clamped(to: Self.minBordersWidth...)
         let shapeStyle = configuration.outerBorderStyle ?? defaultOuterStrokeShapeStyle
 
+        // TODO: This could be drawn directly with paths, so that sizing is precise even at zero sizes.
         Rectangle()
-            // Stroke draws over the rectangle boundary, half inside half outside.
-            // Drawn outset to sit outside the view's boundaries.
-            .inset(by: -boundedBorderWidth/2)
-            .stroke(shapeStyle, lineWidth: boundedBorderWidth)
-            // Setting this frame is important to force the view to draw. If `content` size is too
-            // close to zero, that same size will be adopted by this view through the overlay, and
-            // nothing in the view will draw, including paths larger that the view. This frame prevents
-            // the size of this view from reaching the minimum known size for getting drawn.
-            .frame(size: correctedFrame.size)
+        // Stroke draws over the rectangle boundary, half inside half outside.
+        // Drawn outset to sit outside the view's boundaries.
+        .inset(by: -boundedBorderWidth/2)
+        .stroke(shapeStyle, lineWidth: boundedBorderWidth)
+        // Setting this frame is important to force the view to draw. If `content` size is too
+        // close to zero, that same size will be adopted by this view through the overlay, and
+        // nothing in the view will draw, including paths larger that the view. This frame prevents
+        // the size of this view from reaching the minimum known size for getting drawn.
+        .frame(size: correctedSize)
     }
 
 
@@ -236,25 +238,21 @@ public struct DebugGeometryModifier: ViewModifier {
 
     @ViewBuilder
     private func originReticuleRects(geometry: GeometryProxy) -> some View {
+        let correctedSize = correctZeroSize(geometry.size)
         // FIXME: Add to documentation that the reticule depends only on the outerBorderWidth.
-        // FIXME: Add to test reticule size with different border widths and visibilities.
-        let thickness: CGFloat = .one
+        // TODO: Add to tests reticule size with different border widths and visibilities.
+        let strokeWidth: CGFloat = .one
         let borderWidth = configuration.outerBorderVisibility == .hidden ?
             .one : configuration.outerBorderWidth
         let boundedLength = borderWidth.clamped(to: Self.minReticuleLength...)
-        // `+ thickness` to correctly center the reticule, specially at very small sizes.
-        let reticuleLength = (boundedLength * 2) + thickness
+        // `+ thickness/2` to correctly center the reticule, specially at very small sizes.
+        let reticuleLength = (boundedLength) + strokeWidth/2
 
-        // FIXME: Figure out if this can be done with AxialLines or Paths.crosshair.
-        Rectangle()
-        .fill(.red)
-        .frame(width: thickness, height: reticuleLength)
-        .offset(y: -boundedLength)
-
-        Rectangle()
-        .fill(.red)
-        .frame(width: reticuleLength, height: thickness)
-        .offset(x: -boundedLength)
+        let adjustedOrigin: CGPoint = .init(both: strokeWidth/2)
+        let strokeStyle = StrokeStyle(lineWidth: strokeWidth, lineCap: .butt)
+        Paths.crosshair(at: adjustedOrigin, length: reticuleLength)
+        .stroke(.red, style: strokeStyle)
+        .frame(size: correctedSize)
     }
 
 
@@ -331,8 +329,11 @@ public struct DebugGeometryModifier: ViewModifier {
     }
 
 
-    /// Returns a rectangle that has a width and height of at least `0.5` each. `Rectangle`s and
-    /// other views with sizes close to zero may not get drawn.
+    /// Returns a size with a width and height of at least `0.5` each.
+    ///
+    /// Views at sizes close to zero are not drawn. This function returns the minimum size for the
+    /// debug overlay components, so that they are still draw even if the owner view size reaches
+    /// zero.
     ///
     /// Minimum size at which a `Rectangle` is found to be drawn:
     /// + `0.17` in iPhone 17 Pro simulator; however this was found to jump to `0.35` when running
@@ -340,13 +341,10 @@ public struct DebugGeometryModifier: ViewModifier {
     /// + `0.25` in macOS 26 in preview canvas.
     /// + `0.39` when preview in an iPad Pro 11-inch M4.
     ///
-    /// Given the inconsistency, the minimal value of `0.5` was chosen as a compromise.
-    private func correctZeroRect(_ rect: CGRect) -> CGRect {
-        let minSideLength: Double = 0.5
-        var mutableRect = rect
-        mutableRect.size.width  = max(minSideLength, rect.width)
-        mutableRect.size.height = max(minSideLength, rect.height)
-        return mutableRect
+    /// Given the inconsistency, the minimal value of `0.5` was chosen as a safe value.
+    private func correctZeroSize(_ size: CGSize) -> CGSize {
+        let minimumLength: Double = 0.5
+        return size.mappingComponents { $0.clamped(to: minimumLength...) }
     }
 
 
@@ -723,7 +721,7 @@ private struct PreviewContent {
 // MARK: ZeroSize
 
 #Preview("ZeroSize", traits: .fixedHeader, PreviewContent.layout) {
-    @Previewable @State var bordersWidth: Double = 5
+    @Previewable @State var bordersWidth: Double = 4
     @Previewable @State var widthIndex: Double = .zero
     @Previewable @State var heightIndex: Double = .zero
     @Previewable @State var width: Double = .zero
@@ -733,39 +731,39 @@ private struct PreviewContent {
         (0...0.9) .stride(by: 0.1),
         (1...1.9) .stride(by: 0.2),
         (2...15)  .stride(by: 1),
-        (20...100).stride(by: 10)
+        (20...40).stride(by: 10)
     ].joined().toArray
 
     VStack {
         Slider.captioned(
             "Line Width", value: $bordersWidth, in: 0...15,
             currentValueFormat: .twoFractionals,
-            boundsValueFormat: .arithmeticRoundedInteger
-        )
-
+            boundsValueFormat: .arithmeticRoundedInteger)
         Slider(
             "Width", collection: values,
             value: $widthIndex, mapped: $width,
             currentMappedFormat: .fractionLength(1),
-            boundsMappedFormat: .arithmeticRoundedInteger
-        )
+            boundsMappedFormat: .arithmeticRoundedInteger)
         Slider(
             "Height", collection: values,
             value: $heightIndex, mapped: $height,
             currentMappedFormat: .fractionLength(1),
-            boundsMappedFormat: .arithmeticRoundedInteger
-        )
-
+            boundsMappedFormat: .arithmeticRoundedInteger)
         Text("Size: \(width, format: .fractionLength(1)),\(height, format: .fractionLength(1))")
             .monospaced()
     }
 
     PreviewContent.star
-        .frame(size: [width, height])
-        .debugGeometry(.bordersWidth(bordersWidth), .allGeometry, .alignment(.outerBottomLeading)
-        )
-        .safeAreaPadding(.init(horizontal: 50, vertical: 30))
-        .border(.gray.tertiary)
+    .frame(size: [width, height])
+    .debugGeometry(
+        .size,
+        .alignment(.outerBottomLeading),
+        .bordersWidth(bordersWidth)
+    )
+    .safeAreaPadding(.init(horizontal: 40, vertical: 30))
+    .border(.gray.tertiary)
+    .scaledLayout(3)
+
 }
 
 
@@ -1005,4 +1003,29 @@ private struct PreviewContent {
     .debugAlignmentGuide(vertical: .bottom, .extendedLength(80))
     .padding(.vertical, 40)
     .scaledLayout(2)
+}
+
+
+// FIXME: Move to GeometryAdditions.
+extension CGSize {
+
+    @inlinable nonisolated
+    func mappingComponents<E>(
+        _ transform: (CGFloat) throws(E) -> CGFloat
+    )  throws(E) -> Self
+    where E: Error {
+        .init(
+            width: try transform(width),
+            height: try transform(height)
+        )
+    }
+
+}
+
+
+extension CGPoint {
+
+    init(both value: CGFloat) {
+        self.init(x: value, y: value)
+    }
 }
