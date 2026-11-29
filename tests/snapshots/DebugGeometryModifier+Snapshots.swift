@@ -528,7 +528,6 @@ struct DebugGeometryModifierSnapshots {
             .border(.gray.quinary, width: 1)
         }
 
-
         Snapshots.assertView("innerSafeAreas") {
             VStack(spacing: 20) {
                 TestViews.quinaryGrayRect(size: [120, 10])
@@ -653,8 +652,57 @@ struct DebugGeometryModifierSnapshots {
             .frame(width: 120)
         }
 
+        Snapshots.assertView("innerOffsets", size: [260, 360]) {
+            let height: CGFloat = 60
+            VStack(spacing: 30) {
+                TestViews.quinaryGrayRect(size: [100, height])
+                .debugGeometry(.cornerRadii)
+                .offset(y: 10)
+
+                TestViews.quinaryGrayRect(size: [120, height])
+                .debugGeometry(.cornerRadii)
+
+                TestViews.quinaryGrayRect(size: [140, height])
+                .debugGeometry(.cornerRadii)
+                .offset(y: -10)
+            }
+            .frame(width: 120)
+            .debugGeometry(
+                .cornerRadii,
+                .alignment(.outerBottomLeading),
+                .innerBorderStyle(.orange.secondary),
+                .outerBorderStyle(.gray.quaternary),
+                .bordersWidth(2)
+            )
+            .containerShape(.roundedRect(radii: [12, 15, 27, 29]))
+        }
+
+        Snapshots.assertView("outerOffsets", size: [260, 360]) {
+            let height: CGFloat = 60
+            VStack(spacing: 10) {
+                TestViews.quinaryGrayRect(size: [100, height])
+                .debugGeometry(.cornerRadii)
+                .offset(y: -10)
+
+                TestViews.quinaryGrayRect(size: [120, height])
+                .debugGeometry(.cornerRadii)
+
+                TestViews.quinaryGrayRect(size: [140, height+20])
+                .debugGeometry(.cornerRadii)
+                .offset(y: +10)
+            }
+            .frame(width: 120)
+            .debugGeometry(
+                .cornerRadii,
+                .alignment(.outerBottomLeading),
+                .innerBorderStyle(.orange.secondary),
+                .outerBorderStyle(.gray.quaternary),
+                .bordersWidth(2)
+            )
+            .containerShape(.roundedRect(radii: [12, 15, 27, 29]))
+        }
+
         // FIXME: Test radii + safeAreaInsets.
-        // FIXME: Test radii + offsets.
     }
 
 }
@@ -667,51 +715,6 @@ private extension View {
 
     func multiply(_ count: Int) -> some View {
         ForEach(0 ..< count, id: \.self) { _ in self }
-    }
-
-}
-
-
-private extension RoundedRectangularShape where Self == UnevenRoundedRectangle {
-
-    static func roundedRect(even: CGFloat, odd: CGFloat) -> Self {
-        .init(even: even, odd: odd)
-    }
-
-    static func roundedRect(leading: CGFloat, trailing: CGFloat) -> Self {
-        .init(leading: leading, trailing: trailing)
-    }
-
-    static func roundedRect(radii: RectangleCornerRadii) -> Self {
-        .init(cornerRadii: radii)
-    }
-
-}
-
-
-extension RectangleCornerRadii: @retroactive ExpressibleByArrayLiteral {
-
-    /// Creates an instance from a four-element array literal.
-    ///
-    /// The array elements are used in order for the `topLeading`, `bottomLeading`,
-    /// `bottomTrailing` and `topTrailing` edges.
-    ///
-    /// - Parameter elements: A four-element array literal containing the corner radii values.
-    ///
-    /// - Note:
-    /// The array literal **must** contain four elements; otherwise the call will trigger a
-    /// precondition failure.
-    init(arrayLiteral elements: CGFloat...) {
-        precondition(
-            elements.count == 4,
-            "RectangleCornerRadii expressed as an array literal must have exactly 4 elements: \(elements)"
-        )
-        self.init(
-            topLeading:     elements[0],
-            bottomLeading:  elements[1],
-            bottomTrailing: elements[2],
-            topTrailing:    elements[3]
-        )
     }
 
 }
