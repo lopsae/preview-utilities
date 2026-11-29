@@ -308,13 +308,11 @@ extension DebugGeometryModifier.Configuration {
         }
 
         // FIXME: Document, add to Trait list.
-        // FIXME: Add snapshot.
         public static let ignoreConcentricCorners: Trait = .mutate { configuration in
             configuration.innerBorderFollowsConcentricCorners = false
         }
 
         // FIXME: Document, add to Trait list.
-        // FIXME: Add snapshot.
         public static let followConcentricCorners: Trait = .mutate { configuration in
             configuration.innerBorderFollowsConcentricCorners = true
         }

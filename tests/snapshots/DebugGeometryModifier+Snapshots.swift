@@ -617,6 +617,19 @@ struct DebugGeometryModifierSnapshots {
             .containerShape(.roundedRect(leading: 15, trailing: 30))
         }
 
+        Snapshots.assertView("ignoreConcentricCorners", size: [260, 300], spacing: 40) {
+            Group {
+                TestViews.quinaryGrayRect(height: 40)
+                .debugGeometry(.caption("default"), .cornerRadii)
+                TestViews.quinaryGrayRect(height: 40)
+                .debugGeometry(.caption("`ignoreConcentricCorners`"), .cornerRadii, .ignoreConcentricCorners)
+                TestViews.quinaryGrayRect(height: 40)
+                .debugGeometry(.caption("`followConcentricCorners`"), .cornerRadii, .ignoreConcentricCorners, .followConcentricCorners)
+            }
+            .containerShape(.roundedRect(leading: 15, trailing: 25))
+            .safeAreaPadding(.horizontal, 20)
+        }
+
         Snapshots.assertView("paddings", size: [260, 360]) {
             let height: CGFloat = 60
             VStack(spacing: 20) {
