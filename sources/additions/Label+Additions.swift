@@ -46,7 +46,7 @@ extension Label {
     /// This initializer overloads its parameters to autoclosures.
     ///
     /// - Parameters:
-    ///   - key: The view to use as title of the label.
+    ///   - title: The view to use as title of the label.
     ///   - icon: The view to use as icon of the label.
     @inlinable
     public init(

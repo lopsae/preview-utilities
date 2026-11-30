@@ -291,52 +291,52 @@ extension DebugGeometryModifier.Configuration {
             }
         }
 
-        // FIXME: Document, add to Trait list.
+        // FIXME: Document.
         public static let hideInnerBorder: Trait = .mutate { configuration in
             configuration.innerBorderVisibility = .hidden
         }
 
-        // FIXME: Document, add to Trait list.
+        // FIXME: Document.
         public static func innerBorderWidth(_ width: CGFloat) -> Trait {
             .mutate { $0.innerBorderWidth = width }
         }
 
-        // FIXME: Document, add to Trait list.
+        // FIXME: Document.
         public static func innerBorderStyle(_ style: some ShapeStyle) -> Trait {
             .mutate { $0.innerBorderStyle = AnyShapeStyle(style) }
         }
 
-        // FIXME: Document, add to Trait list.
+        // FIXME: Document.
         public static let hideOuterBorder: Trait = .mutate { configuration in
             configuration.outerBorderVisibility = .hidden
         }
 
-        // FIXME: Document, add to Trait list.
+        // FIXME: Document.
         public static func outerBorderWidth(_ width: CGFloat) -> Trait {
             .mutate { $0.outerBorderWidth = width }
         }
 
-        // FIXME: Document, add to Trait list.
+        // FIXME: Document.
         public static func outerBorderStyle(_ style: some ShapeStyle) -> Trait {
             .mutate { $0.outerBorderStyle = AnyShapeStyle(style) }
         }
 
-        // FIXME: Document, add to Trait list.
+        // FIXME: Document.
         public static let ignoreConcentricCorners: Trait = .mutate { configuration in
             configuration.innerBorderFollowsConcentricCorners = false
         }
 
-        // FIXME: Document, add to Trait list.
+        // FIXME: Document.
         public static let followConcentricCorners: Trait = .mutate { configuration in
             configuration.innerBorderFollowsConcentricCorners = true
         }
 
-        // FIXME: Document, add to Trait list.
+        // FIXME: Document.
         public static let hideSafeAreas: Trait = .mutate { configuration in
             configuration.safeAreasVisibility = .hidden
         }
 
-        // FIXME: Document, add to Trait list.
+        // FIXME: Document.
         public static func safeAreasStyle(_ style: some ShapeStyle) -> Trait {
             .mutate { $0.safeAreasStyle = AnyShapeStyle(style) }
         }
@@ -388,7 +388,7 @@ extension DebugGeometryModifier.Configuration {
         /// Used internally for alignment visualization and debugging.
         public static let drawsCaptionBorder: Trait = .modifier(EnableCaptionBorder())
 
-        // FIXME: Document, add to Trait list.
+        // FIXME: Document.
         public static let clearStyles: Trait = .mutate { configuration in
             let clear = AnyShapeStyle(.clear)
             configuration.innerBorderStyle = clear
@@ -396,7 +396,7 @@ extension DebugGeometryModifier.Configuration {
             configuration.safeAreasStyle   = clear
         }
 
-        // FIXME: Document, add to Trait list.
+        // FIXME: Document.
         // Must be used after ``alignment`` in order to work properly, since it depends on the
         // alignment already set in the configuration.
         public static let clearStylesExceptOnCenter: Trait = .mutate { configuration in

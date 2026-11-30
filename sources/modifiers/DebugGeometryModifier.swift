@@ -240,7 +240,6 @@ public struct DebugGeometryModifier: ViewModifier {
     @ViewBuilder
     private func originReticuleRects(geometry: GeometryProxy) -> some View {
         let boundedSize = boundedZeroSize(geometry.size)
-        // FIXME: Add to documentation that the reticule depends only on the outerBorderWidth.
         // TODO: Add to tests reticule size with different border widths and visibilities.
         let strokeWidth: CGFloat = .one
         let borderWidth = configuration.outerBorderVisibility == .hidden ?
@@ -566,19 +565,18 @@ private struct PreviewContent {
     DashedDivider()
 
     if useLargeContent {
-        let roundedRect = UnevenRoundedRectangle(top: 38, bottom: 12)
         PreviewContent.star(.pink.secondary)
-            .debugGeometry(traits: traits)
-            .containerShape(useContainerShape ? .roundedRect(even: 37, odd: 25) : .zeroCornerRect)
-            .safeAreaPadding(.init(horizontal: 50, vertical: 80))
+        .debugGeometry(traits: traits)
+        .containerShape(useContainerShape ? .roundedRect(even: 37, odd: 25) : .zeroCornerRect)
+        .safeAreaPadding(.init(horizontal: 50, vertical: 80))
     } else {
         VisibleSpacer()
         Text("Preview text")
-            .foregroundStyle(.quaternary)
-            .monospaced()
-            .debugGeometry(traits: traits)
-            .containerShape(useContainerShape ? .roundedRect(radius: 20): .zeroCornerRect)
-            .safeAreaPadding(20)
+        .foregroundStyle(.quaternary)
+        .monospaced()
+        .debugGeometry(traits: traits)
+        .containerShape(useContainerShape ? .roundedRect(radius: 20): .zeroCornerRect)
+        .safeAreaPadding(20)
         VisibleSpacer()
     }
 
