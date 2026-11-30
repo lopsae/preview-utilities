@@ -94,10 +94,13 @@ struct DebugGeometryModifierSnapshots {
             }.safeAreaPadding(.horizontal, 20)
         }
 
-        Snapshots.assertView("noBorders") {
-            TestViews.quinaryGrayRect
-            .debugGeometry(.noBorders, .caption("`noBorders`"))
-            .safeAreaPadding(.horizontal, 20)
+        Snapshots.assertView("hideBorders", spacing: 20) {
+            Group {
+                TestViews.quinaryGrayRect(height: 30)
+                .debugGeometry(.caption("default"))
+                TestViews.quinaryGrayRect(height: 30)
+                .debugGeometry(.caption("`hideBorders`"), .hideBorders)
+            }.safeAreaPadding(.horizontal, 20)
         }
 
         Snapshots.assertView("hideInnerBorder", spacing: 20) {
@@ -118,12 +121,12 @@ struct DebugGeometryModifierSnapshots {
             }.safeAreaPadding(.horizontal, 20)
         }
 
-        Snapshots.assertView("noSafeAreas", spacing: 10) {
+        Snapshots.assertView("hideSafeAreas", spacing: 10) {
             Group {
                 TestViews.quinaryGrayRect
-                .debugGeometry(.caption("`noSafeAreas`"), .noSafeAreas)
+                .debugGeometry(.caption("`hideSafeAreas`"), .hideSafeAreas)
                 TestViews.quinaryGrayRect
-                .debugGeometry(.caption("precedence"), .noSafeAreas, .safeAreasStyle(.orange))
+                .debugGeometry(.caption("precedence"), .hideSafeAreas, .safeAreasStyle(.orange))
                 TestViews.quinaryGrayRect
                 .debugGeometry(.caption("styled"), .safeAreasStyle(.orange))
             }
@@ -388,24 +391,24 @@ struct DebugGeometryModifierSnapshots {
             }
         }
 
-        Snapshots.assertView("noBorders") {
+        Snapshots.assertView("hideBorders") {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
                 ClearRectangle()
                 .debugGeometry(
                     baseTraits(alignment),
-                    .noBorders
+                    .hideBorders
                 )
             }
         }
 
-        Snapshots.assertView("noBordersIgnoresBorderWidth") {
+        Snapshots.assertView("hideBordersIgnoresBorderWidth") {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
                 ClearRectangle()
                 .debugGeometry(
                     baseTraits(alignment),
-                    .noBorders,
+                    .hideBorders,
                     .bordersWidth(10)
                 )
             }

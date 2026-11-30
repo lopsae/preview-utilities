@@ -166,7 +166,7 @@ extension DebugGeometryModifier.Configuration {
     /// + ``hidden``
     /// + ``bordersWidth(_:)``
     /// + ``hairline``
-    /// + ``noBorders``
+    /// + ``hideBorders``
     ///
     /// ### Caption Traits
     /// + ``caption(_:)``
@@ -252,9 +252,8 @@ extension DebugGeometryModifier.Configuration {
             .modifier(VisibilityModifier(isVisible: isVisible))
         }
 
-        /// FIXME: rename to hide.
         /// Hides the geometry overlay borders.
-        public static let noBorders: Trait = .mutate { configuration in
+        public static let hideBorders: Trait = .mutate { configuration in
             configuration.innerBorderVisibility = .hidden
             configuration.outerBorderVisibility = .hidden
         }
@@ -317,9 +316,8 @@ extension DebugGeometryModifier.Configuration {
             configuration.innerBorderFollowsConcentricCorners = true
         }
 
-        /// FIXME: rename to hide.
         // FIXME: Document, add to Trait list.
-        public static let noSafeAreas: Trait = .mutate { configuration in
+        public static let hideSafeAreas: Trait = .mutate { configuration in
             configuration.safeAreasVisibility = .hidden
         }
 
