@@ -164,9 +164,19 @@ extension DebugGeometryModifier.Configuration {
     /// ### Visual Traits
     /// + ``visible(_:)``
     /// + ``hidden``
-    /// + ``bordersWidth(_:)``
-    /// + ``hairline``
     /// + ``hideBorders``
+    /// + ``hairline``
+    /// + ``bordersWidth(_:)``
+    /// + ``hideInnerBorder``
+    /// + ``innerBorderWidth(_:)``
+    /// + ``innerBorderStyle(_:)``
+    /// + ``hideOuterBorder``
+    /// + ``outerBorderWidth(_:)``
+    /// + ``outerBorderStyle(_:)``
+    /// + ``ignoreConcentricCorners``
+    /// + ``followConcentricCorners``
+    /// + ``hideSafeAreas``
+    /// + ``safeAreasStyle(_:)``
     ///
     /// ### Caption Traits
     /// + ``caption(_:)``
@@ -178,6 +188,8 @@ extension DebugGeometryModifier.Configuration {
     /// ### Utility Traits
     /// + ``empty``
     /// + ``drawsCaptionBorder``
+    /// + ``clearStyles``
+    /// + ``clearStylesExceptOnCenter``
     ///
     nonisolated
     public enum Trait: Sendable {
@@ -205,8 +217,10 @@ extension DebugGeometryModifier.Configuration {
             }
         }
 
+
         /// A trait that performs no changes.
         public static let empty: Trait = .traits([])
+
 
         // MARK: Geometry Properties Traits
 
@@ -241,16 +255,17 @@ extension DebugGeometryModifier.Configuration {
         /// Prints all supported geometry properties in the debug caption.
         public static let allGeometry: Trait = .modifier(GeometryPropertiesModifier(property: .allGeometry))
 
-        // MARK: Visual Traits
 
-        /// Hides all elements of the geometry overlay.
-        public static let hidden: Trait = .modifier(VisibilityModifier(isVisible: false))
+        // MARK: Visual Traits
 
         /// Sets the visibility of the geometry overlay.
         /// - Parameter isVisible: Indicates if the geometry overlay is visible.
         public static func visible(_ isVisible: Bool) -> Trait {
             .modifier(VisibilityModifier(isVisible: isVisible))
         }
+
+        /// Hides all elements of the geometry overlay.
+        public static let hidden: Trait = .modifier(VisibilityModifier(isVisible: false))
 
         /// Hides the geometry overlay borders.
         public static let hideBorders: Trait = .mutate { configuration in
@@ -266,8 +281,8 @@ extension DebugGeometryModifier.Configuration {
 
         /// Sets the inner and outer borders to the given width.
         ///
-        /// The geometry overlay always draws with a minimal width of `1`, even if the width is set to
-        /// zero through this trait. To hide the borders use ``noBorders``.
+        /// The geometry overlay always draws with a minimal width of `1`, even if the width is set
+        /// to zero through this trait. To hide the borders use ``hideBorders``.
         /// - Parameter bordersWidth: Width of the debug overlay borders.
         public static func bordersWidth(_ bordersWidth: CGFloat) -> Trait {
             .mutate { configuration in
@@ -326,6 +341,7 @@ extension DebugGeometryModifier.Configuration {
             .mutate { $0.safeAreasStyle = AnyShapeStyle(style) }
         }
 
+
         // MARK: Caption Traits
 
         /// Prints the given localized string in the debug caption.
@@ -363,6 +379,7 @@ extension DebugGeometryModifier.Configuration {
         ///
         /// The default outer alignment is ``FloatingAlignment/outerTopLeading``.
         public static let outerAlignment: Trait = .modifier(CaptionAlignmentModifier(alignment: .outerTopLeading))
+
 
         // MARK: Utility Traits
 
