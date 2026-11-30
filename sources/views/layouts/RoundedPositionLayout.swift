@@ -175,17 +175,3 @@ struct RoundedPositionLayout: Layout {
     }
 
 }
-
-
-// MARK: - Experimental
-
-
-// FIXME: Move to GeometryAdditions.
-extension CGPoint {
-
-    nonisolated
-    func rounded(_ rule: FloatingPointRoundingRule = .toNearestOrAwayFromZero) -> Self {
-        .init(x: x.rounded(rule), y: y.rounded(rule))
-    }
-
-}

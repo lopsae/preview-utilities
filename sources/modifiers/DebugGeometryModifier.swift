@@ -948,28 +948,3 @@ private struct PreviewContent {
     .padding(.vertical, 40)
     .scaledLayout(2)
 }
-
-
-// FIXME: Move to GeometryAdditions.
-extension CGSize {
-
-    @inlinable nonisolated
-    func mappingComponents<E>(
-        _ transform: (CGFloat) throws(E) -> CGFloat
-    )  throws(E) -> Self
-    where E: Error {
-        .init(
-            width: try transform(width),
-            height: try transform(height)
-        )
-    }
-
-}
-
-
-extension CGPoint {
-
-    init(both value: CGFloat) {
-        self.init(x: value, y: value)
-    }
-}
