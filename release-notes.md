@@ -1,7 +1,7 @@
 Release Notes
 =============
 
-v0.5.2 - Corner Geometry Properties
+v0.5.2 - Corner Geometry Properties & UniformSizeSymbol
 -----------------------------------
 In Development.
 + Added support to print and visualize `concentricCornerRadii` with `DebugGeometryModifier`.
@@ -36,8 +36,12 @@ In Development.
     + Updated `areBordersEnabled` to `innerBorderVisibility` and `outerBorderVisibility`.
     + Updated `bordersWidth` to `innerBorderWidth` and `outerBorderWidth`.
     + Added `innerBorderStyle` and `outerBorderStyle`.
+    + Added `safeAreasVisibility` and `safeAreasStyle`.
 + For `DebugGeometryModifier.Configuration.Trait`:
-    + Added `innerBorderStyle`, `outerBorderStyle`.
+    + Added `hideInnerBorder`, `innerBorderWidth(_:)`, `innerBorderStyle(_:)`.
+    + Added `hideOuterBorder`, `outerBorderWidth(_:)`, `outerBorderStyle(_:)`.
+    + Added `ignoreConcentricCorners`, `followConcentricCorners`.
+    + Added `hideSafeAreas`, `safeAreasStyle(_:)`.
     + Updated `hairline` to update only borders widths.
     + Updated `noBorder` to update only borders visibility.
 + Updated `DebugGeometryModifier.Configuration.GeometryProperties` to implement `IdentifiableShift`.
