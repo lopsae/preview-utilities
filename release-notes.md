@@ -20,7 +20,7 @@ In Development.
 + Added `UniformSizeSymbol`.
 + Added `AnimationPlayback`.
 + Added `ViewTemplate`.
-+ Added `ScaledLayout`.
++ Added `ScaledLayout`, `RoundedPositionLayout`, and `CeilingSizeLayout`.
 + Added `FloatingPointFormatStyle.twoFractionals`.
 + Added `FloatingAlignmentPicker`.
 + Added `GeometryProxyFormatStyles` containing `ConcentricCornerRadiiDebugString` and `EdgeInsetsDebugString`.
