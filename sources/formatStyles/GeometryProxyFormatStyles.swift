@@ -20,24 +20,24 @@ extension GeometryProxyFormatStyles {
     nonisolated
     struct ConcentricCornerRadiiDebugString: FormatStyle, Sendable {
 
-        // TODO: add parameter to add newline after some data?
+        // FUTURE: Possible options this style could take: separator (comma), itemsPerLine,
+        // hide zeros, trailingLineSeparator, propertiesOnNewLine, singleLineForZero.
+        // FUTURE: Support character grid alignment.
 
         init() { }
 
         @_documentation(visibility: internal)
         func format(_ value: RectangleCornerRadii) -> String {
-            let tl = value.topLeading
-            let tt = value.topTrailing
-            let bl = value.bottomLeading
-            let bt = value.bottomTrailing
-
             let twoFractionals = FloatingPointFormatStyle<CGFloat>.twoFractionals
-            let radiiString = """
-                tl: \(tl, format: twoFractionals), tt: \(tt, format: twoFractionals),
-                bl: \(bl, format: twoFractionals), bt: \(bt, format: twoFractionals)
-                """
+            let tl = value.topLeading    .formatted(twoFractionals)
+            let tt = value.topTrailing   .formatted(twoFractionals)
+            let bl = value.bottomLeading .formatted(twoFractionals)
+            let bt = value.bottomTrailing.formatted(twoFractionals)
 
-            return radiiString
+            return """
+                tl: \(tl), tt: \(tt)
+                bl: \(bl), bt: \(bt)
+                """
         }
 
     }
@@ -63,15 +63,15 @@ extension GeometryProxyFormatStyles {
 
         @_documentation(visibility: internal)
         func format(_ value: EdgeInsets) -> String {
-            let top      = value.top
-            let leading  = value.leading
-            let bottom   = value.bottom
-            let trailing = value.trailing
-
             let twoFractionals = FloatingPointFormatStyle<CGFloat>.twoFractionals
+            let tp = value.top     .formatted(twoFractionals)
+            let ld = value.leading .formatted(twoFractionals)
+            let bt = value.bottom  .formatted(twoFractionals)
+            let tr = value.trailing.formatted(twoFractionals)
+
             return """
-                tp:\(top, format: twoFractionals), ld:\(leading, format: twoFractionals)
-                bt:\(bottom, format: twoFractionals), tr:\(trailing, format: twoFractionals)
+                tp:\(tp), ld:\(ld)
+                bt:\(bt), tr:\(tr)
                 """
         }
 

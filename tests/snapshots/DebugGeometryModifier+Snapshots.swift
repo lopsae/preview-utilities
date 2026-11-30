@@ -572,8 +572,6 @@ struct DebugGeometryModifierSnapshots {
     }
 
 
-    // FIXME: Remove trailing coma from corner radii.
-
     @Test func cornerRadii() {
         Snapshots.assertView("all", size: [260, 200]) {
             TestViews.quinaryGraySquare()
@@ -605,7 +603,6 @@ struct DebugGeometryModifierSnapshots {
                 .containerShape(.roundedRect(radii: .init(bottomTrailing: radius)))
             }
         }
-
 
         Snapshots.assertView("container", size: [260, 300]) {
             VStack(spacing: 20) {
