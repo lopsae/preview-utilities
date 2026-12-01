@@ -10,7 +10,7 @@ public import SwiftUI
 // TODO: Check what happens to the accessibility label of a label with this style.
 
 
-/// A view that displays a symbol image framed in an uniform symbol square size.
+/// A view that displays a symbol image framed in an uniform square size.
 ///
 /// This view places its content in an overlay with a fixed size based on the `circle` symbol, and
 /// aligned to `centerFirstTextBaseline`. The result is a system symbol that is always laid out in
