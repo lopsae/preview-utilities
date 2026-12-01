@@ -38,4 +38,10 @@ struct InternalIllustrationsForDebugOverlay {
         }
     }
 
+    @Test func containerShape() throws {
+        try storage.renderAndStore("debug-geometry-container-shape") {
+            DebugGeometryModifier.Illustrations.containerShape
+        }
+    }
+
 }

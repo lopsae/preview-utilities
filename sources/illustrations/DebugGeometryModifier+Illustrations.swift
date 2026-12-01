@@ -43,40 +43,51 @@ extension DebugGeometryModifier.Illustrations {
             .frame(width: 140, height: 60)
             .debugGeometry(.caption("A `Capsule` shape"), .size, .alignment(.outerTop))
             .caliperLabel(
-                "Outer stroke\nin blue", to: .leading,
-                span: 60, stem: 20,
-                alignment: .outerTrailing,
-                spacingSize: .square(of: 8)
+                "Outer stroke\nin blue", from: .trailing,
+                span: 60, stem: 20, spacing: 8
             )
             .caliperLabel(
-                "Safe area inset\nin green", to: .leading,
-                span: 30, stem: 20,
-                alignment: .outerTrailingUnder,
-                spacingSize: [8, 4]
+                "Safe area inset\nin green", from: .trailing,
+                span: 30, stem: 20, alignment: .outerTrailingUnder,
+                spacing: 8, across: 4
             )
             .caliperLabel(
-                "Inner stroke\nin red", to: .trailing,
-                span: 60 - 16, stem: 20,
-                alignment: .innerTrailing,
-                spacingSize: .square(of: 8)
+                "Inner stroke\nin red", from: .leading,
+                span: 60 - 16, stem: 20, alignment: .innerTrailing,
+                spacing: 8
             )
             .caliperLabel(
-                "Origin point", to: .trailing,
-                span: 9, stem: 20,
-                alignment: .outerLeadingTop,
-                spacingSize: [8, -4]
+                "Origin point", from: .leading,
+                span: 9, stem: 20, alignment: .outerLeadingTop,
+                spacing: 8, across: -4
             )
             .caliperLabel(
-                "Debug caption", to: .trailing,
-                span: 25, stem: 20,
-                alignment: .outerLeadingAbove,
-                spacingSize: [8, 8]
+                "Debug caption", from: .leading,
+                span: 25, stem: 20, alignment: .outerLeadingAbove,
+                spacing: 8, across: 8
             )
             .safeAreaInset(edge: .bottom, spacing: .zero) {
-                ClearRectangle().frame(squareOf: 34)
+                ClearRectangle(size: .square(of: 34))
             }
             .expandingFrame(alignment: .bottom)
             .offset(y: -34)
+        } // DocumentationIllustration
+    }
+
+    /// Illustration of the container shape treatment of the `debugGeometry`.
+    static var containerShape: DocumentationIllustration {
+        DocumentationIllustration(sizing: .regular) {
+            Text("Content")
+                .font(.largeTitle)
+                .padding(8)
+                .debugGeometry()
+                .background {
+                    ConcentricRectangle()
+                    .fill(.gray.tertiary)
+                    .floatingCaption("Container Shape", alignment: .outerBottom)
+                    .padding(-16)
+                }
+                .containerShape(.roundedRect(leading: 0, trailing: 20))
         } // DocumentationIllustration
     }
 }
@@ -92,4 +103,9 @@ extension DebugGeometryModifier.Illustrations {
 
 #Preview("components", traits: .docsIllustration) {
     DebugGeometryModifier.Illustrations.components
+}
+
+
+#Preview("containerShape", traits: .docsIllustration) {
+    DebugGeometryModifier.Illustrations.containerShape
 }
