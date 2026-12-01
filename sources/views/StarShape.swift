@@ -21,24 +21,21 @@ struct StarShape: Shape {
         let outerRadius = rect.size.minComponent / 2
         let innerRadius = outerRadius * concaveVertexRatio
 
-        // TODO: figure out angle operations using Angle?
-        let angleStep = .pi * 2 / points.asDouble
-        let halfAngleStep = angleStep / 2
+        let step: Angle = .turn(1/points.asDouble)
+        let halfStep = step / 2
 
         for index in 0 ..< points {
             // First point points upwards.
-            let outerAngle = CGFloat(index) * angleStep - .pi / 2
-            let innerAngle = outerAngle + halfAngleStep
+            let outerAngle = step * index.asDouble - .turn(1/4)
+            let innerAngle = outerAngle + halfStep
 
-            // TODO: could be angle.cosSin
-            let outerPoint = CGPoint(x: cos(outerAngle), y: sin(outerAngle))
-                .multiplying(by: outerRadius)
-                .adding(point: center)
+            let outerPoint = outerAngle.cosSinPoint
+            .multiplying(by: outerRadius)
+            .adding(point: center)
 
-            // TODO: could be angle.cosSin
-            let innerPoint = CGPoint(x: cos(innerAngle), y: sin(innerAngle))
-                .multiplying(by: innerRadius)
-                .adding(point: center)
+            let innerPoint = innerAngle.cosSinPoint
+            .multiplying(by: innerRadius)
+            .adding(point: center)
 
             if index == .zero {
                 path.move(to: outerPoint)
