@@ -19,16 +19,6 @@ extension RoundedRectangularShape where Self == UnevenRoundedRectangle {
     public static func roundedRect(radius: CGFloat) -> Self { .init(radius: radius) }
 
 
-    /// A rounded corner rectangular shape with alternating corner radii.
-    ///
-    /// - Parameters:
-    ///   - even: The top-leading and bottom-trailing corners radii.
-    ///   - odd: The bottom-leading and top-trailing corners radii.
-    public static func roundedRect(even: CGFloat, odd: CGFloat) -> Self {
-        .init(even: even, odd: odd)
-    }
-
-
     /// A rounded corner rectangular shape with the given leading and trailing corner radii.
     ///
     /// - Parameters:
@@ -36,6 +26,26 @@ extension RoundedRectangularShape where Self == UnevenRoundedRectangle {
     ///   - trailing: The trailing corners radii.s
     public static func roundedRect(leading: CGFloat, trailing: CGFloat) -> Self {
         .init(leading: leading, trailing: trailing)
+    }
+
+
+    /// A rounded corner rectangular shape with the given top and bottom corner radii.
+    ///
+    /// - Parameters:
+    ///   - top: The top corners radii.
+    ///   - bottom: The bottom corners radii.s
+    public static func roundedRect(top: CGFloat, bottom: CGFloat) -> Self {
+        .init(top: top, bottom: bottom)
+    }
+
+
+    /// A rounded corner rectangular shape with alternating corner radii.
+    ///
+    /// - Parameters:
+    ///   - even: The top-leading and bottom-trailing corners radii.
+    ///   - odd: The bottom-leading and top-trailing corners radii.
+    public static func roundedRect(even: CGFloat, odd: CGFloat) -> Self {
+        .init(even: even, odd: odd)
     }
 
 
