@@ -39,8 +39,9 @@ extension DebugGeometryModifier {
 
         /// Enables the inner border to follow the container concentric corners.
         ///
-        /// When set to `false`, the inner border is always draw as a plain rectangle. Concentric
-        /// corners are still reported in the debug caption.
+        /// When set to `false`, the inner border is always draw as a plain rectangle ignoring
+        /// concentric rounded corners. Concentric corners radii are still displayed normally in the
+        /// debug caption.
         var innerBorderFollowsConcentricCorners: Bool = true
 
         /// The visibility of the outer border.
@@ -142,7 +143,7 @@ extension DebugGeometryModifier.Configuration {
     /// Customizations that can be applied to the configuration of a `DebugGeometryModifier`.
     ///  
     /// Traits are passed to ``SwiftUICore/View/debugGeometry(_:)`` or any [sibling function](doc:debug-geometry-api#View-Extensions)
-    /// to build the [`Configuration`](doc:DebugGeometryModifier/Configuration) of a debug overlay.
+    /// to build the [`Configuration`](doc:DebugGeometryModifier/Configuration) of a geometry overlay.
     ///
     /// The traits are applied in order to a default configuration. Later traits may override
     /// earlier ones depending on the configuration each trait modifies.
@@ -259,6 +260,7 @@ extension DebugGeometryModifier.Configuration {
         // MARK: Visual Traits
 
         /// Sets the visibility of the geometry overlay.
+        ///
         /// - Parameter isVisible: Indicates if the geometry overlay is visible.
         public static func visible(_ isVisible: Bool) -> Trait {
             .modifier(VisibilityModifier(isVisible: isVisible))
@@ -267,13 +269,13 @@ extension DebugGeometryModifier.Configuration {
         /// Hides all elements of the geometry overlay.
         public static let hidden: Trait = .modifier(VisibilityModifier(isVisible: false))
 
-        /// Hides the geometry overlay borders.
+        /// Hides the inner and outer borders.
         public static let hideBorders: Trait = .mutate { configuration in
             configuration.innerBorderVisibility = .hidden
             configuration.outerBorderVisibility = .hidden
         }
 
-        /// Sets the geometry overlay borders to a width of `1`.
+        /// Sets the inner and outer borders to a width of `1`.
         public static let hairline: Trait = .mutate { configuration in
             configuration.innerBorderWidth = .one
             configuration.outerBorderWidth = .one
@@ -281,9 +283,10 @@ extension DebugGeometryModifier.Configuration {
 
         /// Sets the inner and outer borders to the given width.
         ///
-        /// The geometry overlay always draws with a minimal width of `1`, even if the width is set
-        /// to zero through this trait. To hide the borders use ``hideBorders``.
-        /// - Parameter bordersWidth: Width of the debug overlay borders.
+        /// The geometry overlay always draws its borders with a minimal width of `1`, even if the
+        /// width is set to a lower value through this trait. To hide the borders use ``hideBorders``.
+        ///
+        /// - Parameter bordersWidth: The width of the inner and outer borders.
         public static func bordersWidth(_ bordersWidth: CGFloat) -> Trait {
             .mutate { configuration in
                 configuration.innerBorderWidth = bordersWidth
@@ -291,52 +294,65 @@ extension DebugGeometryModifier.Configuration {
             }
         }
 
-        // FIXME: Document.
+        /// Hides the inner border.
         public static let hideInnerBorder: Trait = .mutate { configuration in
             configuration.innerBorderVisibility = .hidden
         }
 
-        // FIXME: Document.
+        /// Sets the inner border width.
+        ///
+        /// The geometry overlay always draws its borders with a minimal width of `1`, even if the
+        /// width is set to a lower value through this trait. To hide the inner border use ``hideInnerBorder``.
+        ///
+        /// - Parameter width: The width of the inner border.
         public static func innerBorderWidth(_ width: CGFloat) -> Trait {
             .mutate { $0.innerBorderWidth = width }
         }
 
-        // FIXME: Document.
+        /// Sets the inner border fill style.
         public static func innerBorderStyle(_ style: some ShapeStyle) -> Trait {
             .mutate { $0.innerBorderStyle = AnyShapeStyle(style) }
         }
 
-        // FIXME: Document.
+        /// Hides the outer border.
         public static let hideOuterBorder: Trait = .mutate { configuration in
             configuration.outerBorderVisibility = .hidden
         }
 
-        // FIXME: Document.
+        /// Sets the outer border width.
+        ///
+        /// The geometry overlay always draws its borders with a minimal width of `1`, even if the
+        /// width is set to a lower value through this trait. To hide the outer border use ``hideOuterBorder``.
+        ///
+        /// - Parameter width: The width of the outer border.
         public static func outerBorderWidth(_ width: CGFloat) -> Trait {
             .mutate { $0.outerBorderWidth = width }
         }
 
-        // FIXME: Document.
+        /// Sets the outer border style.
         public static func outerBorderStyle(_ style: some ShapeStyle) -> Trait {
             .mutate { $0.outerBorderStyle = AnyShapeStyle(style) }
         }
 
-        // FIXME: Document.
+        /// Forces the inner border to draw as a plain rectangle ignoring concentric rounded corners.
+        ///
+        /// Concentric corners radii are still displayed normally in the debug caption.
         public static let ignoreConcentricCorners: Trait = .mutate { configuration in
             configuration.innerBorderFollowsConcentricCorners = false
         }
 
-        // FIXME: Document.
+        /// Enables the inner border to follow the concentric rounded corners applied to the owner
+        /// view.
         public static let followConcentricCorners: Trait = .mutate { configuration in
             configuration.innerBorderFollowsConcentricCorners = true
         }
 
-        // FIXME: Document.
+        /// Hides the safe area insets rectangles.
         public static let hideSafeAreas: Trait = .mutate { configuration in
             configuration.safeAreasVisibility = .hidden
         }
 
-        // FIXME: Document.
+        /// Sets the fill style of the safe area insets rectangles.
         public static func safeAreasStyle(_ style: some ShapeStyle) -> Trait {
             .mutate { $0.safeAreasStyle = AnyShapeStyle(style) }
         }
@@ -388,7 +404,11 @@ extension DebugGeometryModifier.Configuration {
         /// Used internally for alignment visualization and debugging.
         public static let drawsCaptionBorder: Trait = .modifier(EnableCaptionBorder())
 
-        // FIXME: Document.
+        /// Sets to `clear` the fill style of the safe area inset rectangles, inner and outer
+        /// borders.
+        ///
+        /// This keeps the borders invisible, while still applying the edge spacing for the debug
+        /// caption.
         public static let clearStyles: Trait = .mutate { configuration in
             let clear = AnyShapeStyle(.clear)
             configuration.innerBorderStyle = clear
@@ -396,9 +416,12 @@ extension DebugGeometryModifier.Configuration {
             configuration.safeAreasStyle   = clear
         }
 
-        // FIXME: Document.
-        // Must be used after ``alignment`` in order to work properly, since it depends on the
-        // alignment already set in the configuration.
+        /// Applies the `clearStyles` trait, only for the `center` caption alignment.
+        ///
+        /// This trait checks the current configuration alignment, and applies the ``clearStyles``
+        /// trait if the alignment is ``FloatingAlignment/center``.
+        ///
+        /// Used internally for alignment visualization and debugging.
         public static let clearStylesExceptOnCenter: Trait = .mutate { configuration in
             if configuration.captionAlignment == .center { return }
             clearStyles.apply(to: &configuration)
