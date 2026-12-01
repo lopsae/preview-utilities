@@ -14,6 +14,20 @@ import Testing
 @Suite(.snapshotTesting)
 struct PathsSnapshots {
 
+    @Test func assumptions() {
+        var path = Path()
+        #expect(path.currentPoint == nil)
+
+        path.move(to: [2, 3])
+        #expect(path.currentPoint == [2, 3])
+        path.addLine(to: [5, 7])
+        #expect(path.currentPoint == [5, 7])
+
+        path.closeSubpath()
+        #expect(path.currentPoint == [2, 3])
+    }
+
+
     @Test func arrow() {
         let edgesAndColors: [(edge: Edge, color: Color)] = [
             (.top,      .purple),
