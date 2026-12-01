@@ -36,13 +36,14 @@ extension GeometryReader {
 // MARK: - FixedFrameGroup
 
 
-/// Views wrapped individually in a frame of fixed size.
+/// View with a fixed frame size. Use instead of the `frame` modifier when a concrete type is
+/// necessary.
 ///
-/// Provides a concrete type for a group of views individually framed with a ``SwiftUICore/View/frame(size:alignment:)``
-/// modifier.
+/// Content is framed with the ``SwiftUICore/View/frame(size:alignment:)`` modifier. When content
+/// resolves to multiple views, the frame is applied to each resolved view individually.
 ///
-/// Used to provide a concrete type for type constraints. When extending initializers of generic
-/// types, the generic types **must** be constrained to concrete types know at build time. Modifiers
+/// Provides a concrete type for type constraints. When extending initializers of generic types,
+/// the generic types **must** be constrained to concrete types know at build time. Modifiers
 /// like `frame()` cannot be used directly when those return an opaque `some View`.
 public struct FixedFrameGroup<Content>: View where Content: View {
     let alignment: Alignment

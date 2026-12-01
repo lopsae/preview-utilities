@@ -494,12 +494,11 @@ private struct PreviewContent {
 
 // FUTURE: if used elsewhere consider moving to its own file and add previews to ascertain it works.
 
-/// Text with a tag. Used instead of the `.tag` modifier when a concrete type is necessary.
+/// Text with a tag. Use instead of the `tag` modifier when a concrete type is necessary.
 ///
-/// Used to provide a concrete-type for type-constraints in extended inits. In cases where views
-/// produced by a `ForEach` need to be tagged, this type can be used to provide a concrete type in
-/// type constraints. The usual `.tag` modifier cannot be used since it returns an opaque
-/// `some View`.
+/// Provides a concrete type for type constraints. When extending initializers of generic types,
+/// the generic types **must** be constrained to concrete types know at build time. Modifiers
+/// like `tag` cannot be used directly when those return an opaque `some View`.
 public struct TaggedText<Tag>: View where Tag: Hashable {
     let string: String
     let tag: Tag
@@ -519,12 +518,12 @@ public struct TaggedText<Tag>: View where Tag: Hashable {
 
 // FUTURE: if used elsewhere consider moving to its own file and add previews to ascertain it works.
 
-/// View with a tag. Used instead of the `.tag` modifier when a concrete type is necessary.
+/// View with a tag. Use instead of the `frame` modifier when a concrete type is
+/// necessary.
 ///
-/// Used to provide a concrete-type for type-constraints in extended inits. In cases where views
-/// produced by a `ForEach` need to be tagged, this type can be used to provide a concrete type in
-/// type constraints. The usual `.tag` modifier cannot be used since it returns an opaque
-/// `some View`.
+/// Provide a concrete type for type constraints. When extending initializers of generic types,
+/// the generic types **must** be constrained to concrete types know at build time. Modifiers
+/// like `tag` cannot be used directly when those return an opaque `some View`.
 public struct TaggedView<Content, Tag>: View
 where Content: View, Tag: Hashable
 {

@@ -587,11 +587,12 @@ private struct PreviewContent {
 
 // FUTURE: if used elsewhere consider moving to its own file and add previews to ascertain it works.
 
-/// View with an opacity modifier. Used instead of the `.opacity` modifier when a concrete type is
+/// View with an opacity modifier. Use instead of the `opacity` modifier when a concrete type is
 /// necessary.
 ///
-/// Used to provide a concrete-type for type-constraints in extended inits, since operators like
-/// `.opacity` often return an opaque `some View`.
+/// Provides a concrete type for type constraints. When extending initializers of generic types,
+/// the generic types **must** be constrained to concrete types know at build time. Modifiers
+/// like `opacity(_:)` cannot be used directly when those return an opaque `some View`.
 public struct ViewWithOpacity<Content>: View where Content: View {
     let content: () -> Content
     let opacity: Double?
