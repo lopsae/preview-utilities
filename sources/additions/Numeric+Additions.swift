@@ -67,8 +67,9 @@ extension Double {
 
     /// /// The mathematical constant tau (𝜏), approximately equal to `2*pi`: 6.28318.
     ///
-    /// When measuring an angle in radians, 𝜏 is equivalent to a one turn.
+    /// When measuring an angle in radians, 𝜏 is equivalent to one turn.
     /// https://www.tauday.com
+    nonisolated
     static var tau: Double { .pi * 2 }
 
 
