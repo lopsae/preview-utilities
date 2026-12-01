@@ -111,9 +111,11 @@ extension View {
         from edge: Edge,
         span: CGFloat = 12,
         stem: CGFloat = 16,
-        spacing: CGFloat = 4
+        alignment: FloatingAlignment? = nil,
+        spacing along: CGFloat = 4,
+        across: CGFloat = .zero
     ) -> some View {
-        let alignment: FloatingAlignment = switch edge {
+        let edgeAlignment: FloatingAlignment = switch edge {
         case .top:      .outerTop
         case .leading:  .outerLeading
         case .bottom:   .outerBottom
@@ -128,8 +130,8 @@ extension View {
             to: edge.opposite,
             span: span,
             stem: stem,
-            alignment: alignment,
-            spacingSize: .square(of: spacing)
+            alignment: alignment ?? edgeAlignment,
+            spacingSize: .init(on: edge.axis, along: along, across: across)
         )
     }
 
@@ -237,6 +239,26 @@ private extension Group where Content: View {
     func reversed() -> some View {
         Group<_>(subviews: self) { subviews in
             ForEach(subviews.reversed()) { $0 }
+        }
+    }
+
+}
+
+
+// FIXME: Move to GeometryAdditions.
+extension CGSize {
+
+    /// Creates a size with components along and across a given axis.
+    ///
+    /// - Parameters:
+    ///   - axis: The axis along which the components are interpreted.
+    ///   - along: The component along `axis`.
+    ///   - across: The component across `axis`.
+    /*@inlinable*/ nonisolated
+    /*public*/ init(on axis: Axis, along: CGFloat, across: CGFloat) {
+        switch axis {
+        case .horizontal: self.init(width: along,  height: across)
+        case .vertical:   self.init(width: across, height: along)
         }
     }
 
