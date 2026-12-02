@@ -220,20 +220,6 @@ private struct PreviewContent {
 // MARK: - Experimental
 
 
-private extension AnyLayout {
-
-    static func stack(along axis: Axis, spacing: CGFloat? = nil) -> AnyLayout {
-        switch axis {
-        case .horizontal:
-            AnyLayout(HStackLayout(spacing: spacing))
-        case .vertical:
-            AnyLayout(VStackLayout(spacing: spacing))
-        }
-    }
-
-}
-
-
 private extension Group where Content: View {
 
     func reversed() -> some View {
