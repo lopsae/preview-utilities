@@ -61,7 +61,7 @@ public struct IllustrationRenderer {
         colorSchemes: Set<ColorScheme> = defaultColorSchemes,
         strategy: Strategy = .imageRenderer,
         illustration: () -> DocumentationIllustration
-    ) throws -> RenderResource {
+    ) throws(RendererError) -> RenderResource {
         var images: [ColorScheme: CGImage] = [:]
 
         for scheme in colorSchemes {
@@ -79,7 +79,7 @@ public struct IllustrationRenderer {
             images[scheme] = cgImage
         }
 
-        return RenderResource(nameComponents: nameComponents, scale: scale, images: images)
+        return try RenderResource(nameComponents: nameComponents, scale: scale, images: images)
     }
 
 
@@ -89,7 +89,7 @@ public struct IllustrationRenderer {
         scheme: ColorScheme,
         scale: CGFloat,
         illustration: () -> DocumentationIllustration
-    ) throws -> CGImage {
+    ) throws(RendererError) -> CGImage {
         let renderer = ImageRenderer(scale: scale) {
             illustration()
             .environment(\.colorScheme, scheme)
@@ -112,7 +112,7 @@ public struct IllustrationRenderer {
         scheme: ColorScheme,
         scale: CGFloat,
         illustration: () -> DocumentationIllustration
-    ) throws -> CGImage {
+    ) throws(RendererError) -> CGImage {
         let illustration = illustration()
         let size = illustration.sizing.size
         let style = scheme.uiUserInterfaceStyle
@@ -196,6 +196,11 @@ public struct IllustrationRenderer {
         /// resources folder. The name of the resource is all the name components joined with
         /// hyphens (`-`).
         let nameComponents: [String]
+
+        /// The folder path where to store the illustration.
+        ///
+        /// The folder path components are all the ``nameComponents`` except for the last one.
+        let folderPathComponents: [String]
         let scale: CGFloat
         let images: [ColorScheme: CGImage]
 
@@ -204,19 +209,14 @@ public struct IllustrationRenderer {
             nameComponents: [String],
             scale: CGFloat,
             images: [ColorScheme : CGImage],
-        ) {
-            precondition(!nameComponents.isEmpty, "nameComponents must contain at least one element")
+        ) throws(RendererError) {
+            guard nameComponents.containsAny else {
+                throw .emptyNameComponents
+            }
             self.nameComponents = nameComponents
+            self.folderPathComponents = nameComponents.prefix(nameComponents.count - 1).toArray
             self.scale = scale
             self.images = images
-        }
-
-        /// Returns the folder path where to store the illustration.
-        ///
-        /// The folder path components are all the ``nameComponents`` except for the last one.
-        var folderPathComponents: [String] {
-            // TODO: name components should have at least one element! otherwise this will crash. Throw instead.
-            Array(nameComponents.prefix(nameComponents.count - 1))
         }
 
         /// Returns the resource name, all the given components joined by hyphens (`-`).
@@ -239,13 +239,14 @@ public struct IllustrationRenderer {
     }
 
 
-    enum RendererError: LocalizedError {
+    public enum RendererError: LocalizedError {
         case imageRendererRenderFailed(resourceName: String)
         case windowHierarchyRenderFailed(resourceName: String)
         case noActiveWindowScene
         case windowHierarchyStrategyUnavailable
+        case emptyNameComponents
 
-        var errorDescription: String? {
+        public var errorDescription: String? {
             switch self {
             case .imageRendererRenderFailed(let resourceName):
                 "ImageRenderer strategy failed to produce a CGImage for '\(resourceName)'"
@@ -255,6 +256,8 @@ public struct IllustrationRenderer {
                 "WindowHierarchy strategy found no active window scene to render"
             case .windowHierarchyStrategyUnavailable:
                 "WindowHierarchy strategy is not available on this platform"
+            case .emptyNameComponents:
+                "nameComponents must contain at least one element to determine the file path"
             }
         }
     }
