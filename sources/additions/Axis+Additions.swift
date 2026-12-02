@@ -9,17 +9,18 @@ public import SwiftUI
 
 extension Axis {
 
+    /// The name of the axis. Intended for development.
     @inlinable nonisolated
     public var displayName: String {
         switch self {
         case .horizontal: "horizontal"
         case .vertical:   "vertical"
-        @unknown default: "unknown"
         }
     }
 
+    /// The orthogonal axis.
     @inlinable nonisolated
-    var orthogonal: Self {
+    public var orthogonal: Self {
         switch self {
         case .horizontal: .vertical
         case .vertical:   .horizontal
@@ -31,6 +32,14 @@ extension Axis {
         switch self {
         case .horizontal: .init(width: CGFloat.one,  height: .zero)
         case .vertical:   .init(width: CGFloat.zero, height: .one)
+        }
+    }
+
+    /// The edge set corresponding to the axis.
+    public var edgeSet: Edge.Set {
+        switch self {
+        case .horizontal: .horizontal
+        case .vertical:   .vertical
         }
     }
 
