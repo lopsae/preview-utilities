@@ -7,9 +7,18 @@
 public import CoreGraphics
 
 
+extension CGLineCap: @retroactive CaseIterable {
+
+    nonisolated
+    public static let allCases: [CGLineCap] = [.butt, .round, .square]
+
+}
+
+
 extension CGLineCap {
 
-    var displayName: String {
+    @inlinable nonisolated
+    public var displayName: String {
         switch self {
         case .butt:   "butt"
         case .round:  "round"
@@ -18,12 +27,5 @@ extension CGLineCap {
             "unknown"
         }
     }
-
-}
-
-
-extension CGLineCap: @retroactive CaseIterable {
-
-    public static let allCases: [CGLineCap] = [.butt, .round, .square]
 
 }
