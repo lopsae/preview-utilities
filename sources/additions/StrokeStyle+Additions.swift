@@ -102,7 +102,7 @@ private struct PreviewContent {
         (4, 4)
     ]
     ForEach(dashLengths.indexed(), id: \.index) { index, lengths in
-        ForEach(items: CGLineCap.allCases) { lineCap in
+        ForEach(hashing: CGLineCap.allCases) { lineCap in
             let strokeStyle: StrokeStyle = .dashed(
                 width: 4, dash: lengths.dash, space: lengths.space, cap: lineCap
             )
@@ -126,14 +126,14 @@ private struct PreviewContent {
 
 
 #Preview("DividerDash", traits: .paddingSpacing, .fixedHeader, PreviewContent.layout) {
-    ForEach(items: CGLineCap.allCases) { lineCap in
+    ForEach(hashing: CGLineCap.allCases) { lineCap in
         AxialLine(
             .horizontal, style: .red.secondary,
             strokeStyle: .dividerDash(cap: lineCap)
         )
     }
 
-    ForEach(items: CGLineCap.allCases) { lineCap in
+    ForEach(hashing: CGLineCap.allCases) { lineCap in
         AxialLine(
             .horizontal, style: .red.secondary,
             strokeStyle: .dividerDash(width: 4, cap: lineCap)
@@ -146,30 +146,4 @@ private struct PreviewContent {
         AxialLine(.horizontal, style: .red.secondary, strokeStyle: strokeStyle)
     }
     .edgeGraticule(insetSpacing: lineWidth, insetCount: .zero, .inset(.leading, count: 20))
-}
-
-
-// TODO: Consider using selfidentifiable.
-// TODO: Move to internal extension, use Item for hashable elements, like HStack/VStack.
-// items param could be used for hashable values that self identify
-// identifiables: for self-identifying? Picker uses `selectable` since are selectable values.
-private extension ForEach {
-
-    init(
-        items: ID...,
-        @ContentBuilder content: @escaping (ID) -> Content
-    ) where Data == [ID] {
-        self.init(items, id: \.self, content: content)
-    }
-
-    init(
-        items: Data,
-        @ContentBuilder content: @escaping (Data.Element) -> Content
-    ) where
-        Data.Element: Hashable,
-        Data.Element == ID
-    {
-        self.init(items, id: \.self, content: content)
-    }
-
 }
