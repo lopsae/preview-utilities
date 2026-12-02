@@ -2,19 +2,24 @@ Next Features
 =============
 
 
-For 0.5.5
+For 0.5.6
 ---------
 + Fleshout `HorizontalRelativeAlignment`, publicize `FloatingAlignedContainer` if still useful.
 
-For 0.5.4
+For 0.5.5
 ---------
 + DocumentationIllustration -> Illustration? SnippetIllustration?
 
 
-For 0.5.3
+For 0.5.4
 ---------
 + Migrate DebugOverlay to also use ConfigurationModifierTrait
 + Add explicit trait parameter label to DebugGeometry and FloatingCaption.
+
+
+For 0.5.3
+---------
++ Add debugGeometry support for containerCornerInsets, reserved regions, and content margins.
 
 
 For 0.5.2

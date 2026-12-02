@@ -8,6 +8,7 @@ In Development.
 + Publicized `DebugGeometryModifier.Configuration.GeometryProperties`
 + Publicized `IdentifiableShift`.
 + Publicized `StrokeStyle.dividerDash` and `StrokeStyle.dashed`.
++ Publicized `AxialLine`.
 + Publicized `Edge/axis`.
 + Updated `DebugGeometryModifier.Configuration.GeometryProperties` to implement `IdentifiableShift`.
 + Updated `FloatingAlignedContainer` to apply `multilineTextAlignment` to its content.
@@ -32,6 +33,9 @@ In Development.
 + Added `FormatStyle/then(_:)`, and `FormatStyle/capitalized`.
 + Added `String.newLine` and `tab`.
 + Added `AnyShapeStyle.if(_:then:else:)`.
++ Added `AnyLayout.stack(along:spacing:)`.
++ Added `Layout/callAsFunction(hashing:content:)`.
++ Added `SimulatorEnvironment`.
 + For `DebugGeometryModifier.Configuration`:
     + Updated `areBordersEnabled` to `innerBorderVisibility` and `outerBorderVisibility`.
     + Updated `bordersWidth` to `innerBorderWidth` and `outerBorderWidth`.
