@@ -32,9 +32,11 @@ A collection of modifiers, views, extensions, and other utilities for building p
 + ``TaggedText``
 + ``TaggedView``
 + ``ViewWithOpacity``
++ ``FixedFrameGroup``
 
 
 ### Paths and Shapes
++ ``AxialLine``
 + ``PathShape``
 + ``Segment``
 + ``Paths``
