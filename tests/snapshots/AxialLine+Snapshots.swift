@@ -37,16 +37,12 @@ struct AxialLineSnapshots {
 
 
     @Test func lineCaps() {
-        // FIXME: These could be DRYed.
-
         // "horizontal" & "vertical"
         Axis.allCases.forEach { axis in
             Snapshots.assertView(axis.displayName) {
                 let stack = AnyLayout.stack(along: axis.orthogonal, spacing: 20)
-                stack {
-                    ForEach(hashing: CGLineCap.allCases) { lineCap in
-                        AxialLine(axis, style: .secondary, lineWidth: 16, lineCap: lineCap)
-                    }
+                stack(hashing: CGLineCap.allCases) { lineCap in
+                    AxialLine(axis, style: .secondary, lineWidth: 16, lineCap: lineCap)
                 }
                 .padding(axis.orthogonal.edgeSet, 16)
                 .border(.red.secondary)
@@ -54,38 +50,27 @@ struct AxialLineSnapshots {
             }
         }
 
-        Snapshots.assertView("smallHorizontal") {
-            HStack(items: [CGFloat(20), 30, 40], spacing: 20) { length in
-                VStack(items: CGLineCap.allCases, spacing: 20) { lineCap in
-                    AxialLine(.horizontal, style: .gray, lineWidth: 30, lineCap: lineCap)
-                    .border(.green.secondary, width: 2)
-                    // TODO: add a hidden trait for floating caption.
-                    .floatingCaption(
-                        verbatim: length == 40 ? lineCap.displayName : "",
-                        alignment: .outerBottomTrailing,
-                        .padding(.zero)
-                    )
+        // "smallHorizontal" & "smallVertical"
+        Axis.allCases.forEach { axis in
+            let snapshotName = "small" + axis.displayName.capitalized
+            Snapshots.assertView(snapshotName) {
+                let stack = AnyLayout.stack(along: axis, spacing: 20)
+                stack(hashing: [CGFloat(20), 30, 40]) { length in
+                    let innerStack = AnyLayout.stack(along: axis.orthogonal, spacing: 20)
+                    innerStack(hashing: CGLineCap.allCases) { lineCap in
+                        AxialLine(axis, style: .gray, lineWidth: 30, lineCap: lineCap)
+                        .border(.green.secondary, width: 2)
+                        // TODO: add a hidden trait for floating caption.
+                        .floatingCaption(
+                            verbatim: length == 40 ? lineCap.displayName : "",
+                            alignment: .outerBottomTrailing,
+                            .padding(.zero)
+                        )
+                    }
+                    .frame(length: length, along: axis)
                 }
-                .frame(width: length)
             }
         }
-
-        Snapshots.assertView("smallVertical") {
-            VStack(items: [CGFloat(20), 30, 40], spacing: 20) { length in
-                HStack(items: CGLineCap.allCases, spacing: 20) { lineCap in
-                    AxialLine(.vertical, style: .gray, lineWidth: 30, lineCap: lineCap)
-                    .border(.green.secondary, width: 2)
-                    // TODO: add a hidden trait for floating caption.
-                    .floatingCaption(
-                        verbatim: length == 40 ? lineCap.displayName : "",
-                        alignment: .outerBottomTrailing,
-                        .padding(.zero)
-                    )
-                }
-                .frame(height: length)
-            }
-        }
-
     }
 
 }
