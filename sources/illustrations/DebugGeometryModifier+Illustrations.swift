@@ -83,7 +83,7 @@ extension DebugGeometryModifier.Illustrations {
                 .debugGeometry()
                 .background {
                     ConcentricRectangle()
-                    .fill(.gray.tertiary)
+                    .stroke(.tertiary, style: .dashed(width: 2, dash: 3, space: 3, cap: .round))
                     .floatingCaption("Container Shape", alignment: .outerBottom)
                     .padding(-16)
                 }

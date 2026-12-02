@@ -55,6 +55,10 @@ public import SwiftUI
 ///
 /// ![Visual components of the debug geometry overlay.](debug-geometry-components)
 ///
+/// When the owner view is affected by a container shape, the inner stroke curves to show the
+/// current corner radii.
+///
+/// ![Debug geometry overlay showing the effect of a container shape.](debug-geometry-container-shape)
 ///
 /// ### Caption Alignment
 ///
