@@ -4,20 +4,24 @@
 //
 
 
-import SwiftUI
+public import SwiftUI
 
 
 /// Line drawn along the given axis, within the bounds of the view.
 ///
-/// This view size expands along the given axis, and takes the line width across.
-struct AxialLine<Style: ShapeStyle>: View {
+/// This view size expands along the given axis and uses the line width as its size length across
+/// the axis.
+///
+/// The line is always drawn strictly within the boundaries of the view. For protruding line caps
+/// the line path is shortened to keep the drawn shape bounded.
+public struct AxialLine<Style: ShapeStyle>: View {
 
     let axis: Axis
     let style: Style
     let strokeStyle: StrokeStyle
 
 
-    init(
+    public init(
         _ axis: Axis,
         style: Style,
         strokeStyle: StrokeStyle
@@ -27,7 +31,7 @@ struct AxialLine<Style: ShapeStyle>: View {
         self.strokeStyle = strokeStyle
     }
 
-    init(
+    public init(
         _ axis: Axis,
         style: Style,
         lineWidth: CGFloat,
@@ -44,8 +48,9 @@ struct AxialLine<Style: ShapeStyle>: View {
     }
 
 
-    var body: some View {
-        LineShape(axis, extendToEdges: strokeStyle.lineCap.extendsToEdges)
+    @_documentation(visibility: internal)
+    public var body: some View {
+        LineShape(axis, padCaps: strokeStyle.lineCap.isProtruding)
         .stroke(style, style: strokeStyle)
         .frame(length: strokeStyle.lineWidth, along: axis.orthogonal)
     }
@@ -60,23 +65,23 @@ extension AxialLine {
     /// The line path extends along the axis in the middle of the shape bounds. The start and end
     /// points are offset half the length of the shape bounds across the given axis to accommodate
     /// stroke styles like `CGLineCap/round` which drawing extends beyond the end of the path start
-    /// and ends. The offset allows the drawing of the stroke happens entirely within the shape
+    /// and ends. The offset allows the drawing of the stroke to stay bounded within the shape
     /// bounds.
     ///
     /// To extend the line path to the edges of the shape, enable ``extendToEdges``.
     nonisolated
     struct LineShape: Shape {
         let axis: Axis
-        let extendToEdges: Bool
+        let padCaps: Bool
 
-        init(_ axis: Axis, extendToEdges: Bool = false) {
+        init(_ axis: Axis, padCaps: Bool = false) {
             self.axis = axis
-            self.extendToEdges = extendToEdges
+            self.padCaps = padCaps
         }
 
         func path(in rect: CGRect) -> Path {
             let halfPerpendicular = rect.size.length(along: axis.orthogonal) / 2
-            let distanceToEdge = extendToEdges ? .zero : halfPerpendicular
+            let distanceToEdge = padCaps ?  halfPerpendicular : .zero
             let length = rect.size.length(along: axis) - distanceToEdge * 2
 
             let startPoint = CGPoint(on: axis, along: distanceToEdge, across: halfPerpendicular)
@@ -94,11 +99,12 @@ extension AxialLine {
 
 private extension CGLineCap {
 
-    var extendsToEdges: Bool {
+    /// Indicates if the line cap extends beyond the end of the path when drawn.
+    var isProtruding: Bool {
         switch self {
-        case .butt:   true
-        case .round:  false
-        case .square: false
+        case .butt:   false
+        case .round:  true
+        case .square: true
         @unknown default: false
         }
     }
