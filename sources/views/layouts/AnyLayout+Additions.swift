@@ -4,12 +4,17 @@
 //
 
 
-import SwiftUI
+public import SwiftUI
 
 
 extension AnyLayout {
 
-    static func stack(along axis: Axis, spacing: CGFloat? = nil) -> AnyLayout {
+    /// Either `HStackLayout` or `VStackLayout` wrapped in `AnyLayout`.
+    ///
+    /// - Parameters:
+    ///   - axis: The axis of the stack layout.
+    ///   - spacing: The distance between adjacent subviews.
+    public static func stack(along axis: Axis, spacing: CGFloat? = nil) -> AnyLayout {
         switch axis {
         case .horizontal:
             AnyLayout(HStackLayout(spacing: spacing))
