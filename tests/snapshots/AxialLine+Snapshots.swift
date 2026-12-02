@@ -12,7 +12,7 @@ import Testing
 
 
 @MainActor
-@Suite(.snapshotRecaptureFailed)
+@Suite(.snapshotTesting)
 struct AxialLineSnapshots {
 
     @Test func lineWidth() {
@@ -39,22 +39,19 @@ struct AxialLineSnapshots {
     @Test func lineCaps() {
         // FIXME: These could be DRYed.
 
-        Snapshots.assertView("horizontal") {
-            VStack(items: CGLineCap.allCases, spacing: 20) { lineCap in
-                AxialLine(.horizontal, style: .secondary, lineWidth: 16, lineCap: lineCap)
+        // "horizontal" & "vertical"
+        Axis.allCases.forEach { axis in
+            Snapshots.assertView(axis.displayName) {
+                let stack = AnyLayout.stack(along: axis.orthogonal, spacing: 20)
+                stack {
+                    ForEach(hashing: CGLineCap.allCases) { lineCap in
+                        AxialLine(axis, style: .secondary, lineWidth: 16, lineCap: lineCap)
+                    }
+                }
+                .padding(axis.orthogonal.edgeSet, 16)
+                .border(.red.secondary)
+                .padding(axis.edgeSet, 16)
             }
-            .padding(.vertical, 16)
-            .border(.red.secondary)
-            .padding(.horizontal, 16)
-        }
-
-        Snapshots.assertView("vertical") {
-            HStack(items: CGLineCap.allCases, spacing: 20) { lineCap in
-                AxialLine(.vertical, style: .secondary, lineWidth: 16, lineCap: lineCap)
-            }
-            .padding(.horizontal, 16)
-            .border(.red.secondary)
-            .padding(.vertical, 16)
         }
 
         Snapshots.assertView("smallHorizontal") {
