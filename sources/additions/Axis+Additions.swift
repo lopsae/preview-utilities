@@ -10,6 +10,15 @@ public import SwiftUI
 extension Axis {
 
     @inlinable nonisolated
+    public var displayName: String {
+        switch self {
+        case .horizontal: "horizontal"
+        case .vertical:   "vertical"
+        @unknown default: "unknown"
+        }
+    }
+
+    @inlinable nonisolated
     var orthogonal: Self {
         switch self {
         case .horizontal: .vertical

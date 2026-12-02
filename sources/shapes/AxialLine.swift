@@ -205,7 +205,7 @@ private struct PreviewContent {
         }
         .frame(length: fixedLength, along: axis)
         .floatingCaption(
-            verbatim: axis.description.capitalized,
+            verbatim: axis.displayName.capitalized,
             alignment: .outerBottom, .colorStyle(.green),
             .borderWidth(2), .size
         )
