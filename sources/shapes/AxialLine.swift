@@ -197,11 +197,8 @@ private struct PreviewContent {
 
     ForEach(hashing: Axis.allCases) { axis in
         let stack = AnyLayout.stack(along: axis.orthogonal, spacing: 10)
-        // TODO: Extend Layout with an ItemStack implementation.
-        stack {
-            ForEach(hashing: CGLineCap.allCases) { lineCap in
-                AxialLine(axis, style: .red, lineWidth: 30, lineCap: lineCap)
-            }
+        stack(hashing: CGLineCap.allCases) { lineCap in
+            AxialLine(axis, style: .red, lineWidth: 30, lineCap: lineCap)
         }
         .frame(length: fixedLength, along: axis)
         .floatingCaption(
@@ -212,4 +209,25 @@ private struct PreviewContent {
     }
 
     VisibleSpacer()
+}
+
+
+// FIXME: Move to ItemStacks.
+extension Layout {
+
+    func callAsFunction<Data, Content>(
+        hashing items: Data,
+        @ContentBuilder content: @escaping (Data.Element) -> Content
+    ) -> some View
+    where Data: RandomAccessCollection,
+          Data.Element: Hashable,
+          Content: View
+    {
+        self {
+            ForEach(hashing: items) { element in
+                content(element)
+            }
+        }
+    }
+
 }
