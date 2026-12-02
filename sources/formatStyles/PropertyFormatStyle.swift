@@ -13,7 +13,7 @@ import SwiftUI
 // has to be marked `& Sendable`. See examples here and in the `onGeometryChange<Property>(keyPath:` extension.
 
 
-/// A format style that outputs a string property retrieved through a key path.
+/// A format style that outputs a string property specified by a key path.
 ///
 /// Use this format style through the `FormatStyle` extension ``Foundation/FormatStyle/property(_:)``:
 ///

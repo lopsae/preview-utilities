@@ -98,10 +98,10 @@ extension View {
 
 extension ScrollGeometry {
 
-    /// Returns a size represeting the range of values that `contentOffset` can take.
+    /// Returns a size representing the range of values that `contentOffset` can take.
     ///
     /// When `contentOffset` is set to zero, the scroll view is scrolled to its top-leading
-    /// position, when set to `(contentOffsetSize.width, contentOffsetSize.height)` the scrol view
+    /// position, when set to `(contentOffsetSize.width, contentOffsetSize.height)` the scroll view
     /// is scrolled to its bottom-trailing position.
     public var contentOffsetSize: CGSize {
         // TODO: contentInsets probably have to be considered!
