@@ -130,7 +130,10 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
     }
 
 
-    var forContent: SwiftUI.Alignment {
+    /// Alignment for floating content placed through a floating alignment.
+    ///
+    /// Aligns floating content towards the edge of the owner view where the content is aligned.
+    var alignmentForContent: SwiftUI.Alignment {
         switch self {
         case .inner(let innerAlignment): innerAlignment.swiftAlignment
         case .outer(let outerAlignment): outerAlignment.contentAlignment
@@ -138,7 +141,10 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
     }
 
 
-    var forText: SwiftUI.TextAlignment {
+    /// Alignment for text in floating content placed through a floating alignment.
+    ///
+    /// Aligns text towards the edge of the owner view where the content is aligned.
+    var alignmentForText: SwiftUI.TextAlignment {
         switch self {
         case .inner(let innerAlignment):
             return innerAlignment.horizontal.textAlignment
@@ -153,9 +159,8 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
     }
 
 
-    // TODO: rename to component
     /// Horizontal alignment component of the floating alignment.
-    var horizontal: HorizontalAlignment {
+    var horizontalComponent: HorizontalAlignment {
         switch self {
         case .inner(let innerAlignment): innerAlignment.horizontal
         case .outer(let outerAlignment): outerAlignment.horizontal
@@ -269,10 +274,10 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
 
     /// Returns all floating alignment with the given horizontal component.
     public static func allCases(
-        withHorizontal horizontalAlignment: HorizontalAlignment
+        withHorizontal horizontalComponent: HorizontalAlignment
     ) -> [FloatingAlignment] {
         allCases.filter { floatingAlignment in
-            floatingAlignment.horizontal == horizontalAlignment
+            floatingAlignment.horizontalComponent == horizontalComponent
         }
     }
 
@@ -703,21 +708,22 @@ extension FloatingAlignment {
 
 extension FloatingAlignment {
 
-    /// Container of alignments that can be applied to content aligned using a `FloatingAlignment`.
+    /// Container of alignments that can be applied to content aligned by `FloatingAlignment`.
     ///
-    /// Use the contained `content` and `text` alignments to align content to the appropriate edge
-    /// that the content will be leaning towards.
+    /// Use these alignments to align floating content towards the edge to which the `FloatingAlignment`
+    /// is aligned to.
     ///
-    /// For example, content aligned to ``FloatingAlignment/outerTrailing`` will use alignments
-    /// `SwiftUI/HorizontalAlignment/leading` for content,  and `SwiftUI/TextAlignment/leading` for
-    /// text, so that the content itself leans towards the trailing edge from the outside.
+    /// For example, floating content aligned to ``FloatingAlignment/outerTrailing`` will receive
+    /// `SwiftUI/HorizontalAlignment/leading` for its `content` alignment, and `SwiftUI/TextAlignment/leading`
+    /// for its `text` alignment. This aligns the floating content towards the trailing edge
+    /// of the owner content, from the outside.
     public nonisolated
     struct ContentAlignments {
         let content: SwiftUI.Alignment
         let text: SwiftUI.TextAlignment
         init(floatingAlignment: FloatingAlignment) {
-            content = floatingAlignment.forContent
-            text = floatingAlignment.forText
+            content = floatingAlignment.alignmentForContent
+            text = floatingAlignment.alignmentForText
         }
     }
 

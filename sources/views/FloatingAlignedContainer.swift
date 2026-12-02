@@ -53,18 +53,18 @@ struct FloatingAlignedContainer<Content: View>: View {
     var body: some View {
         // Content is aligned based in the floating alignment, larger content floats due to this
         // alignment.
-        GeometryReader(alignment: alignment.forContent) { geometry in
+        GeometryReader(alignment: alignment.alignmentForContent) { geometry in
             let offset = calculateOffset(geometry: geometry)
 
             // TODO: Rethink if VStack is appropriate here, since there is no easy way to provide spacing. ZStack may work better.
             let contentAlignments = FloatingAlignment.ContentAlignments(floatingAlignment: alignment)
-            VStack(alignment: alignment.forContent.horizontal) {
+            VStack(alignment: alignment.alignmentForContent.horizontal) {
                 content(contentAlignments)
             }
             .multilineTextAlignment(contentAlignments.text)
             // This first frame constrains the content to the same size the geometry reader can
             // take, even with the paddings, the content still is sized to the owner view size.
-            .frame(size: geometry.size, alignment: alignment.forContent)
+            .frame(size: geometry.size, alignment: alignment.alignmentForContent)
             // Padding is added on top, for spacing from the edge of the content.
             .padding(.horizontal, horizontalSpacing)
             .padding(.vertical, verticalSpacing)
