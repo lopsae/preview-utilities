@@ -9,7 +9,7 @@ import SwiftUI
 
 extension Binding where Value: Sendable {
 
-    /// Returns a binding that wrapps the caller and performs `action` before every set.
+    /// Returns a binding that wraps the caller and performs `action` before every set.
     ///
     /// `action` is performed before relaying the new value to the wrapped binding.
     nonisolated
