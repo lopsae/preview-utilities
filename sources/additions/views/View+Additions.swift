@@ -179,7 +179,7 @@ extension View {
         action: @escaping (_ newValue: Result) -> Void
     ) -> some View
     where
-        Property: Equatable & Sendable, // TODO: might not need equatable.
+        Property: Sendable,
         Result: Equatable & Sendable
     {
         self.onGeometryChange(for: Result.self, of: { geometryProxy in
@@ -201,7 +201,7 @@ extension View {
         transform: @Sendable @escaping (Property) -> Result
     ) -> some View
     where
-        Property: Equatable & Sendable, // TODO: might not need equatable.
+        Property: Sendable,
         Result: Equatable & Sendable
     {
         self.onGeometryChange(
@@ -263,4 +263,68 @@ private struct PreviewContent {
     .expandingWidthFrame(textAlignment: .trailing)
 
     VisibleSpacer()
+}
+
+
+#Preview("OnGeometryAction", traits: .fixedHeader) {
+    @Previewable @State var fixedWidth: CGFloat = 100
+    @Previewable @State var observedWidth: CGFloat = .zero
+    @Previewable @State var transformedWidth: CGFloat = .zero
+    @Previewable @State var changeCounter: Int = .zero
+
+    Slider.captioned(
+        "Fixed Width", value: $fixedWidth, in: 10...200,
+        currentValueFormat: .twoFractionals,
+        boundsValueFormat: .arithmeticRoundedInteger
+    )
+
+    CaptionRectangle("Observed\nContent", color: .pink, size: [fixedWidth, 100], traits: .width)
+    .onGeometryChange(keyPath: \.size.width) { newWidth in
+        observedWidth = newWidth
+    }
+    .onGeometryChange(keyPath: \.size.width) { newWidth in
+        (newWidth / 50).rounded() * 50
+    } action: { newValue in
+        transformedWidth = newValue
+        changeCounter += 1
+    }
+
+    Text("""
+        Observed:    \(twoFractionals: observedWidth)
+        Transformed: \(twoFractionals: transformedWidth)
+        Counter:     \(changeCounter.description)
+        """
+    ).monospaced()
+}
+
+
+#Preview("OnGeometryBinding", traits: .fixedHeader) {
+    @Previewable @State var fixedWidth: CGFloat = 100
+    @Previewable @State var bindedWidth: CGFloat = 100
+    @Previewable @State var transformedWidth: CGFloat = .zero
+    @Previewable @State var changeCounter: Int = .zero
+
+    Slider.captioned(
+        "Fixed Width", value: $fixedWidth, in: 10...200,
+        currentValueFormat: .twoFractionals,
+        boundsValueFormat: .arithmeticRoundedInteger)
+
+    let transformBinding = $transformedWidth.afterSet { _ in
+        changeCounter += 1
+    }
+
+    CaptionRectangle("Observed\nContent", color: .pink, size: [fixedWidth, 100], traits: .width)
+    .onGeometryChange(keyPath: \.size.width, binding: $bindedWidth)
+    .onGeometryChange(keyPath: \.size.width, binding: transformBinding) { newWidth in
+        (newWidth / 50).rounded() * 50
+    }
+
+    Text("""
+        Binded:      \(twoFractionals: bindedWidth)
+        Transformed: \(twoFractionals: transformedWidth)
+        Counter:     \(changeCounter.description)
+        """
+    ).monospaced()
+    .contentTransition(.numericText(value: bindedWidth))
+    .animation(.default.speed(2), value: bindedWidth)
 }
