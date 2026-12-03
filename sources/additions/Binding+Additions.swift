@@ -23,7 +23,7 @@ extension Binding where Value: Sendable {
     }
 
 
-    /// Returns a binding that wrapps the caller and performs `action` after every set.
+    /// Returns a binding that wraps the caller and performs `action` after every set.
     ///
     /// `action` is performed after relaying the new value to the wrapped binding.
     nonisolated
@@ -33,6 +33,27 @@ extension Binding where Value: Sendable {
         } set: { newValue in
             self.wrappedValue = newValue
             action(newValue)
+        }
+    }
+
+
+    /// Returns a binding that wraps the caller and performs a main actor-isolated `action` after
+    /// every set.
+    ///
+    /// `action` is performed after relaying the new value to the wrapped binding.
+    ///
+    /// Use this variant when `action` needs to mutate main actor-isolated state, like a `@State`
+    /// property. The binding must be set from the main actor, setting it from any other context
+    /// traps at runtime.
+    nonisolated
+    func afterSetOnMainActor(action: @MainActor @Sendable @escaping (Value) -> ()) -> Self {
+        return .init {
+            self.wrappedValue
+        } set: { newValue in
+            self.wrappedValue = newValue
+            MainActor.assumeIsolated {
+                action(newValue)
+            }
         }
     }
 
