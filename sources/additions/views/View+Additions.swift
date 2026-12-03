@@ -309,7 +309,7 @@ private struct PreviewContent {
         currentValueFormat: .twoFractionals,
         boundsValueFormat: .arithmeticRoundedInteger)
 
-    let transformBinding = $transformedWidth.afterSet { _ in
+    let transformBinding = $transformedWidth.afterSetOnMainActor { _ in
         changeCounter += 1
     }
 
