@@ -319,12 +319,12 @@ private struct PreviewContent {
         (newWidth / 50).rounded() * 50
     }
 
-    Text("""
-        Binded:      \(twoFractionals: bindedWidth)
-        Transformed: \(twoFractionals: transformedWidth)
-        Counter:     \(changeCounter.description)
-        """
-    ).monospaced()
+    VStack(alignment: .leading) {
+        Text("Binded:      \(twoFractionals: bindedWidth)")
+        Text("Transformed: \(twoFractionals: transformedWidth)")
+        Text("Counter:     \(changeCounter.description)")
+    }
+    .monospaced()
     .contentTransition(.numericText(value: bindedWidth))
     .animation(.default.speed(2), value: bindedWidth)
 }
