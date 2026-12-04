@@ -229,23 +229,3 @@ private extension Group where Content: View {
     }
 
 }
-
-
-// FIXME: Move to GeometryAdditions.
-extension CGSize {
-
-    /// Creates a size with components along and across a given axis.
-    ///
-    /// - Parameters:
-    ///   - axis: The axis along which the components are interpreted.
-    ///   - along: The component along `axis`.
-    ///   - across: The component across `axis`.
-    /*@inlinable*/ nonisolated
-    /*public*/ init(on axis: Axis, along: CGFloat, across: CGFloat) {
-        switch axis {
-        case .horizontal: self.init(width: along,  height: across)
-        case .vertical:   self.init(width: across, height: along)
-        }
-    }
-
-}
