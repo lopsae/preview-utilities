@@ -1,9 +1,8 @@
 Release Notes
 =============
 
-v0.5.2 - Corner Geometry Properties & UniformSizeSymbol
------------------------------------
-In Development.
+v0.5.2 - Debug Corner Radii & UniformSizeSymbol
+-----------------------------------------------
 + Added support to print and visualize `concentricCornerRadii` with `DebugGeometryModifier`.
 + Publicized `DebugGeometryModifier.Configuration.GeometryProperties`
 + Publicized `IdentifiableShift`.
