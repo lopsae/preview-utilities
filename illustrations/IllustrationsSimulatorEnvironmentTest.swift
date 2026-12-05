@@ -1,8 +1,6 @@
 //
-//  TestingSimulatorEnvironmentTest.swift
 //  PreviewUtilities
-//
-//  Created by Maic Lopez Saenz on 2026-12-01.
+//  Created by Maic Lopez Saenz.
 //
 
 
