@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/lopsae/geometry-additions",
       "state" : {
-        "revision" : "d7f2b93905365a94ab178d2f4337ded804317945",
-        "version" : "0.6.2"
+        "branch" : "feature/additions-for-0.6.3",
+        "revision" : "827d4da31d6bc7230742e1fa4dd4b9bec81b8ca2"
       }
     }
   ],
