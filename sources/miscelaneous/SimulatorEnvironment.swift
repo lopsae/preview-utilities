@@ -13,6 +13,8 @@ import UIKit
 @MainActor
 public enum SimulatorEnvironment {
 
+    // FIXME: Simulator device name is unstable, can be "Clone 1 of ...". Print it, but do not use it for tests.
+
     /// Description of the device and OS running the current process.
     public static var description: String {
         let environment = ProcessInfo.processInfo.environment
