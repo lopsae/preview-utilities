@@ -1,0 +1,459 @@
+{
+  "abstract" : [
+    {
+      "text" : "Inherited from ",
+      "type" : "text"
+    },
+    {
+      "code" : "IdentifiableShift.Shift",
+      "type" : "codeVoice"
+    },
+    {
+      "text" : ".",
+      "type" : "text"
+    }
+  ],
+  "hierarchy" : {
+    "paths" : [
+      [
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities",
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/HeaderFooterContainerOptions"
+      ]
+    ]
+  },
+  "identifier" : {
+    "interfaceLanguage" : "swift",
+    "url" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/HeaderFooterContainerOptions\/Shift"
+  },
+  "kind" : "symbol",
+  "metadata" : {
+    "externalID" : "s:16PreviewUtilities28HeaderFooterContainerOptionsV5ShiftO",
+    "fragments" : [
+      {
+        "kind" : "keyword",
+        "text" : "enum"
+      },
+      {
+        "kind" : "text",
+        "text" : " "
+      },
+      {
+        "kind" : "identifier",
+        "text" : "Shift"
+      }
+    ],
+    "modules" : [
+      {
+        "name" : "PreviewUtilities"
+      }
+    ],
+    "navigatorTitle" : [
+      {
+        "kind" : "identifier",
+        "text" : "Shift"
+      }
+    ],
+    "role" : "symbol",
+    "roleHeading" : "Enumeration",
+    "symbolKind" : "enum",
+    "title" : "HeaderFooterContainerOptions.Shift"
+  },
+  "primaryContentSections" : [
+    {
+      "declarations" : [
+        {
+          "languages" : [
+            "swift"
+          ],
+          "platforms" : [
+            "iOS",
+            "iPadOS",
+            "Mac Catalyst"
+          ],
+          "tokens" : [
+            {
+              "kind" : "attribute",
+              "text" : "@"
+            },
+            {
+              "kind" : "attribute",
+              "preciseIdentifier" : "s:ScM",
+              "text" : "MainActor"
+            },
+            {
+              "kind" : "text",
+              "text" : " "
+            },
+            {
+              "kind" : "keyword",
+              "text" : "enum"
+            },
+            {
+              "kind" : "text",
+              "text" : " "
+            },
+            {
+              "kind" : "identifier",
+              "text" : "Shift"
+            }
+          ]
+        }
+      ],
+      "kind" : "declarations"
+    }
+  ],
+  "relationshipsSections" : [
+    {
+      "identifiers" : [
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/SelfIdentifiable",
+        "doc:\/\/PreviewUtilities\/s12CaseIterableP",
+        "doc:\/\/PreviewUtilities\/SQ",
+        "doc:\/\/PreviewUtilities\/SH",
+        "doc:\/\/PreviewUtilities\/s12IdentifiableP",
+        "doc:\/\/PreviewUtilities\/SY",
+        "doc:\/\/PreviewUtilities\/s8SendableP"
+      ],
+      "kind" : "relationships",
+      "title" : "Conforms To",
+      "type" : "conformsTo"
+    }
+  ],
+  "schemaVersion" : {
+    "major" : 0,
+    "minor" : 3,
+    "patch" : 0
+  },
+  "sections" : [
+
+  ],
+  "topicSections" : [
+    {
+      "anchor" : "Enumeration-Cases",
+      "generated" : true,
+      "identifiers" : [
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/HeaderFooterContainerOptions\/Shift\/fixedFooter",
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/HeaderFooterContainerOptions\/Shift\/fixedHeader",
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/HeaderFooterContainerOptions\/Shift\/padContent",
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/HeaderFooterContainerOptions\/Shift\/showDividers"
+      ],
+      "title" : "Enumeration Cases"
+    },
+    {
+      "anchor" : "Initializers",
+      "generated" : true,
+      "identifiers" : [
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/HeaderFooterContainerOptions\/Shift\/init(rawValue:)"
+      ],
+      "title" : "Initializers"
+    }
+  ],
+  "variants" : [
+    {
+      "paths" : [
+        "\/documentation\/previewutilities\/headerfootercontaineroptions\/shift"
+      ],
+      "traits" : [
+        {
+          "interfaceLanguage" : "swift"
+        }
+      ]
+    }
+  ]
+, 
+"references": {
+"doc://PreviewUtilities/SH": {
+  "identifier" : "doc:\/\/PreviewUtilities\/SH",
+  "title" : "Swift.Hashable",
+  "type" : "unresolvable"
+},
+"doc://PreviewUtilities/SQ": {
+  "identifier" : "doc:\/\/PreviewUtilities\/SQ",
+  "title" : "Swift.Equatable",
+  "type" : "unresolvable"
+},
+"doc://PreviewUtilities/SY": {
+  "identifier" : "doc:\/\/PreviewUtilities\/SY",
+  "title" : "Swift.RawRepresentable",
+  "type" : "unresolvable"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities": {
+  "abstract" : [
+    {
+      "text" : "Utilities for SwiftUI previews.",
+      "type" : "text"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities",
+  "kind" : "symbol",
+  "role" : "collection",
+  "title" : "PreviewUtilities",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/HeaderFooterContainerOptions": {
+  "abstract" : [
+
+  ],
+  "fragments" : [
+    {
+      "kind" : "keyword",
+      "text" : "struct"
+    },
+    {
+      "kind" : "text",
+      "text" : " "
+    },
+    {
+      "kind" : "identifier",
+      "text" : "HeaderFooterContainerOptions"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/HeaderFooterContainerOptions",
+  "kind" : "symbol",
+  "navigatorTitle" : [
+    {
+      "kind" : "identifier",
+      "text" : "HeaderFooterContainerOptions"
+    }
+  ],
+  "role" : "symbol",
+  "title" : "HeaderFooterContainerOptions",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/headerfootercontaineroptions"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/HeaderFooterContainerOptions/Shift": {
+  "abstract" : [
+
+  ],
+  "fragments" : [
+    {
+      "kind" : "keyword",
+      "text" : "enum"
+    },
+    {
+      "kind" : "text",
+      "text" : " "
+    },
+    {
+      "kind" : "identifier",
+      "text" : "Shift"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/HeaderFooterContainerOptions\/Shift",
+  "kind" : "symbol",
+  "navigatorTitle" : [
+    {
+      "kind" : "identifier",
+      "text" : "Shift"
+    }
+  ],
+  "role" : "symbol",
+  "title" : "HeaderFooterContainerOptions.Shift",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/headerfootercontaineroptions\/shift"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/HeaderFooterContainerOptions/Shift/fixedFooter": {
+  "abstract" : [
+
+  ],
+  "fragments" : [
+    {
+      "kind" : "keyword",
+      "text" : "case"
+    },
+    {
+      "kind" : "text",
+      "text" : " "
+    },
+    {
+      "kind" : "identifier",
+      "text" : "fixedFooter"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/HeaderFooterContainerOptions\/Shift\/fixedFooter",
+  "kind" : "symbol",
+  "role" : "symbol",
+  "title" : "HeaderFooterContainerOptions.Shift.fixedFooter",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/headerfootercontaineroptions\/shift\/fixedfooter"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/HeaderFooterContainerOptions/Shift/fixedHeader": {
+  "abstract" : [
+
+  ],
+  "fragments" : [
+    {
+      "kind" : "keyword",
+      "text" : "case"
+    },
+    {
+      "kind" : "text",
+      "text" : " "
+    },
+    {
+      "kind" : "identifier",
+      "text" : "fixedHeader"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/HeaderFooterContainerOptions\/Shift\/fixedHeader",
+  "kind" : "symbol",
+  "role" : "symbol",
+  "title" : "HeaderFooterContainerOptions.Shift.fixedHeader",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/headerfootercontaineroptions\/shift\/fixedheader"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/HeaderFooterContainerOptions/Shift/init(rawValue:)": {
+  "abstract" : [
+
+  ],
+  "fragments" : [
+    {
+      "kind" : "identifier",
+      "text" : "init"
+    },
+    {
+      "kind" : "text",
+      "text" : "?("
+    },
+    {
+      "kind" : "externalParam",
+      "text" : "rawValue"
+    },
+    {
+      "kind" : "text",
+      "text" : ": "
+    },
+    {
+      "kind" : "typeIdentifier",
+      "preciseIdentifier" : "s:Si",
+      "text" : "Int"
+    },
+    {
+      "kind" : "text",
+      "text" : ")"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/HeaderFooterContainerOptions\/Shift\/init(rawValue:)",
+  "kind" : "symbol",
+  "role" : "symbol",
+  "title" : "init(rawValue:)",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/headerfootercontaineroptions\/shift\/init(rawvalue:)"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/HeaderFooterContainerOptions/Shift/padContent": {
+  "abstract" : [
+
+  ],
+  "fragments" : [
+    {
+      "kind" : "keyword",
+      "text" : "case"
+    },
+    {
+      "kind" : "text",
+      "text" : " "
+    },
+    {
+      "kind" : "identifier",
+      "text" : "padContent"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/HeaderFooterContainerOptions\/Shift\/padContent",
+  "kind" : "symbol",
+  "role" : "symbol",
+  "title" : "HeaderFooterContainerOptions.Shift.padContent",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/headerfootercontaineroptions\/shift\/padcontent"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/HeaderFooterContainerOptions/Shift/showDividers": {
+  "abstract" : [
+
+  ],
+  "fragments" : [
+    {
+      "kind" : "keyword",
+      "text" : "case"
+    },
+    {
+      "kind" : "text",
+      "text" : " "
+    },
+    {
+      "kind" : "identifier",
+      "text" : "showDividers"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/HeaderFooterContainerOptions\/Shift\/showDividers",
+  "kind" : "symbol",
+  "role" : "symbol",
+  "title" : "HeaderFooterContainerOptions.Shift.showDividers",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/headerfootercontaineroptions\/shift\/showdividers"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/SelfIdentifiable": {
+  "abstract" : [
+    {
+      "text" : "Experimental protocol that provides a default implementation of ",
+      "type" : "text"
+    },
+    {
+      "code" : "Identifiable",
+      "type" : "codeVoice"
+    },
+    {
+      "text" : " by returning",
+      "type" : "text"
+    },
+    {
+      "text" : " ",
+      "type" : "text"
+    },
+    {
+      "text" : "itself.",
+      "type" : "text"
+    }
+  ],
+  "fragments" : [
+    {
+      "kind" : "keyword",
+      "text" : "protocol"
+    },
+    {
+      "kind" : "text",
+      "text" : " "
+    },
+    {
+      "kind" : "identifier",
+      "text" : "SelfIdentifiable"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/SelfIdentifiable",
+  "kind" : "symbol",
+  "navigatorTitle" : [
+    {
+      "kind" : "identifier",
+      "text" : "SelfIdentifiable"
+    }
+  ],
+  "role" : "symbol",
+  "title" : "SelfIdentifiable",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/selfidentifiable"
+},
+"doc://PreviewUtilities/s12CaseIterableP": {
+  "identifier" : "doc:\/\/PreviewUtilities\/s12CaseIterableP",
+  "title" : "Swift.CaseIterable",
+  "type" : "unresolvable"
+},
+"doc://PreviewUtilities/s12IdentifiableP": {
+  "identifier" : "doc:\/\/PreviewUtilities\/s12IdentifiableP",
+  "title" : "Swift.Identifiable",
+  "type" : "unresolvable"
+},
+"doc://PreviewUtilities/s8SendableP": {
+  "identifier" : "doc:\/\/PreviewUtilities\/s8SendableP",
+  "title" : "Swift.Sendable",
+  "type" : "unresolvable"
+}
+}
+}
