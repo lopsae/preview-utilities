@@ -29,6 +29,8 @@ hosting_base_path="/preview-utilities/${version}"
 output_path="../preview-utilities-docs/docs/${version}"
 
 swift package \
+    --triple arm64-apple-ios27.0-simulator \
+    --sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
     --allow-writing-to-directory "../preview-utilities-docs/docs" \
     generate-documentation \
     --target "PreviewUtilities" \
