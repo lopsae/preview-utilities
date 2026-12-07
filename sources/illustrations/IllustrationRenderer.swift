@@ -177,7 +177,7 @@ public struct IllustrationRenderer {
         scheme: ColorScheme,
         scale: CGFloat,
         illustration: () -> DocumentationIllustration
-    ) throws -> CGImage {
+    ) throws(RendererError) -> CGImage {
         throw RendererError.windowHierarchyStrategyUnavailable
     }
     #endif
