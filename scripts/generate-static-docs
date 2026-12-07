@@ -40,5 +40,5 @@ swift package \
     --hosting-base-path "${hosting_base_path}" \
     --output-path "${output_path}"
 
-./scripts/inject-version-badge "${output_path}" "${version}" "${hosting_base_path}"
+./scripts/inject-version-badge "${output_path}" "${version}" "PreviewUtilities ${version:1}" "${hosting_base_path}"
 
