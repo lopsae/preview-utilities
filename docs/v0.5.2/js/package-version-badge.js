@@ -1,5 +1,6 @@
 (function () {
     var VERSION = "v0.5.2";
+    var LABEL = "PreviewUtilities 0.5.2";
     var RELEASE_URL = "https://github.com/lopsae/preview-utilities/releases/tag/v0.5.2";
 
     function ensureBadge() {
@@ -10,7 +11,7 @@
             badge.href = RELEASE_URL;
             badge.target = "_blank";
             badge.rel = "noopener noreferrer";
-            badge.textContent = VERSION;
+            badge.textContent = LABEL;
         }
         return badge;
     }
