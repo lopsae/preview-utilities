@@ -13,13 +13,9 @@ import UIKit
 @MainActor
 public enum SimulatorEnvironment {
 
-    // FIXME: Simulator device name is unstable, can be "Clone 1 of ...". Print it, but do not use it for tests.
-
     /// Description of the device and OS running the current process.
     public static var description: String {
         let environment = ProcessInfo.processInfo.environment
-        // Set by the simulator; nil when running on a real device or on macOS.
-        let simulatorName = environment["SIMULATOR_DEVICE_NAME"]        // E.g. "iPhone 18 Pro".
         let simulatorModel = environment["SIMULATOR_MODEL_IDENTIFIER"]  // E.g. "iPhone19,2".
         let simulatorRuntime = environment["SIMULATOR_RUNTIME_VERSION"] // E.g. "27.0".
 
@@ -31,9 +27,20 @@ public enum SimulatorEnvironment {
 
         return """
             OS: \(os)
-            Simulator: \(simulatorName ?? "none") \
-            (\(simulatorModel ?? "Unknown model"), runtime \(simulatorRuntime ?? "Unknown runtime"))
+            Model: \(simulatorModel ?? "Unknown model")
+            Runtime: \(simulatorRuntime ?? "Unknown runtime")
             """
+    }
+
+    /// Name of the simulator.
+    ///
+    /// Returns `"Unknown"` when running on a device or macOS.
+    public static var name: String {
+        let environment = ProcessInfo.processInfo.environment
+        // Set by the simulator; nil when running on a real device or on macOS.
+        // E.g. "iPhone 18 Pro", or "Clone 1 of iPhone 18 Pro".
+        let simulatorName = environment["SIMULATOR_DEVICE_NAME"]
+        return simulatorName ?? "Unknown"
     }
 
 }

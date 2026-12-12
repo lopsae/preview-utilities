@@ -6,18 +6,23 @@
 
 import PreviewUtilities
 
+import OSLog
 import Testing
 
 
 struct IllustrationsSimulatorEnvironmentTest {
 
+    let logger: Logger = .init()
+
     /// Illustrations are expected to run in a specific simulator and operating system.
     ///
     /// Visual elements like fonts and spacing may differ in different environments.
     @Test func simulatorEnvironment() {
+        logger.info("Simulator Name: \(SimulatorEnvironment.name)")
         let expected = """
             OS: iOS 27.0
-            Simulator: iPhone 18 Pro (iPhone19,2, runtime 27.0)
+            Model: iPhone19,2
+            Runtime: 27.0
             """
         #expect(SimulatorEnvironment.description == expected)
     }
