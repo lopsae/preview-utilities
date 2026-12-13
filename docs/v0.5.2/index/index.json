@@ -5703,6 +5703,11 @@
                 "path" : "\/documentation\/previewutilities\/simulatorenvironment\/description",
                 "title" : "static var description: String",
                 "type" : "property"
+              },
+              {
+                "path" : "\/documentation\/previewutilities\/simulatorenvironment\/name",
+                "title" : "static var name: String",
+                "type" : "property"
               }
             ],
             "path" : "\/documentation\/previewutilities\/simulatorenvironment",
