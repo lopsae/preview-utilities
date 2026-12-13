@@ -20,14 +20,15 @@ import Foundation
 
 let arguments = CommandLine.arguments
 
-guard arguments.count == 4 else {
-    FileHandle.standardError.write(Data("Usage: inject-version-badge <output-path> <version> <hosting-base-path>\n".utf8))
+guard arguments.count == 5 else {
+    FileHandle.standardError.write(Data("Usage: inject-version-badge <output-path> <version> <label> <hosting-base-path>\n".utf8))
     exit(1)
 }
 
 let outputPath = arguments[1]
 let version = arguments[2]
-let hostingBasePath = arguments[3]
+let label = arguments[3]
+let hostingBasePath = arguments[4]
 let releaseURL = "https://github.com/lopsae/preview-utilities/releases/tag/\(version)"
 let marker = "package-version-badge-injected"
 
@@ -78,6 +79,7 @@ let cssContent = """
 let jsContent = """
 (function () {
     var VERSION = "\(version)";
+    var LABEL = "\(label)";
     var RELEASE_URL = "\(releaseURL)";
 
     function ensureBadge() {
@@ -88,7 +90,7 @@ let jsContent = """
             badge.href = RELEASE_URL;
             badge.target = "_blank";
             badge.rel = "noopener noreferrer";
-            badge.textContent = VERSION;
+            badge.textContent = LABEL;
         }
         return badge;
     }

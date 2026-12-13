@@ -105,6 +105,7 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
 
     var displayName: String { displayNameComponents.joined(separator: .space) }
     var hyphenatedName: String { displayNameComponents.joined(separator: .hyphen) }
+    var multilineName: String { displayNameComponents.joined(separator: .newLine) }
 
     /// The abbreviated name.
     ///
@@ -129,7 +130,10 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
     }
 
 
-    var forContent: SwiftUI.Alignment {
+    /// Alignment for floating content placed through a floating alignment.
+    ///
+    /// Aligns floating content towards the edge of the owner view where the content is aligned.
+    var alignmentForContent: SwiftUI.Alignment {
         switch self {
         case .inner(let innerAlignment): innerAlignment.swiftAlignment
         case .outer(let outerAlignment): outerAlignment.contentAlignment
@@ -137,7 +141,10 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
     }
 
 
-    var forText: SwiftUI.TextAlignment {
+    /// Alignment for text in floating content placed through a floating alignment.
+    ///
+    /// Aligns text towards the edge of the owner view where the content is aligned.
+    var alignmentForText: SwiftUI.TextAlignment {
         switch self {
         case .inner(let innerAlignment):
             return innerAlignment.horizontal.textAlignment
@@ -152,9 +159,8 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
     }
 
 
-    // TODO: rename to component
     /// Horizontal alignment component of the floating alignment.
-    var horizontal: HorizontalAlignment {
+    var horizontalComponent: HorizontalAlignment {
         switch self {
         case .inner(let innerAlignment): innerAlignment.horizontal
         case .outer(let outerAlignment): outerAlignment.horizontal
@@ -268,10 +274,10 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
 
     /// Returns all floating alignment with the given horizontal component.
     public static func allCases(
-        withHorizontal horizontalAlignment: HorizontalAlignment
+        withHorizontal horizontalComponent: HorizontalAlignment
     ) -> [FloatingAlignment] {
         allCases.filter { floatingAlignment in
-            floatingAlignment.horizontal == horizontalAlignment
+            floatingAlignment.horizontalComponent == horizontalComponent
         }
     }
 
@@ -702,21 +708,22 @@ extension FloatingAlignment {
 
 extension FloatingAlignment {
 
-    /// Container of alignments that can be applied to content aligned using a `FloatingAlignment`.
+    /// Container of alignments that can be applied to content aligned by `FloatingAlignment`.
     ///
-    /// Use the contained `content` and `text` alignments to align content to the appropriate edge
-    /// that the content will be leaning towards.
+    /// Use these alignments to align floating content towards the edge to which the `FloatingAlignment`
+    /// is aligned to.
     ///
-    /// For example, content aligned to ``FloatingAlignment/outerTrailing`` will use alignments
-    /// `SwiftUI/HorizontalAlignment/leading` for content,  and `SwiftUI/TextAlignment/leading` for
-    /// text, so that the content itself leans towards the trailing edge from the outside.
+    /// For example, floating content aligned to ``FloatingAlignment/outerTrailing`` will receive
+    /// `SwiftUI/HorizontalAlignment/leading` for its `content` alignment, and `SwiftUI/TextAlignment/leading`
+    /// for its `text` alignment. This aligns the floating content towards the trailing edge
+    /// of the owner content, from the outside.
     public nonisolated
     struct ContentAlignments {
         let content: SwiftUI.Alignment
         let text: SwiftUI.TextAlignment
         init(floatingAlignment: FloatingAlignment) {
-            content = floatingAlignment.forContent
-            text = floatingAlignment.forText
+            content = floatingAlignment.alignmentForContent
+            text = floatingAlignment.alignmentForText
         }
     }
 
@@ -737,20 +744,19 @@ private struct PreviewContent {
 // MARK: - Previews
 
 
-#Preview("All Alignments", traits: PreviewContent.layout) {
+// MARK: All Alignments
+#Preview("Default", traits: PreviewContent.layout) {
     ForEach(FloatingAlignment.HorizontalAlignment.allCases) { horizontalAlignment in
         DashedDivider()
         Text(horizontalAlignment.displayName, format: .capitalize)
-        Rectangle()
-            .fill(.teal.gradient.secondary)
-        .frame(width: 100, height: 100)
+        FilledRectangle(.teal.gradient.secondary, size: .square(of: 100))
         .overlay {
             let alignments = FloatingAlignment.allCases(withHorizontal: horizontalAlignment)
             ForEach(alignments) { alignment in
                 FloatingAlignedContainer(alignment: alignment, spacing: 2) { alignments in
                     Text.caption(verbatim:alignment.hyphenatedName).fixedSize()
                     .padding(2)
-                    .border(.mint.secondary)
+                    .background(.gray.tertiary)
                 }
             }
         }
@@ -758,4 +764,84 @@ private struct PreviewContent {
     }
 
     DashedDivider()
+}
+
+
+// MARK: Picker
+#Preview("Picker", traits: .headerFooter) {
+    @Previewable @State var alignment: FloatingAlignment = .bottom
+
+    FloatingAlignmentPicker(alignment: $alignment)
+
+    DashedDivider()
+
+    FilledRectangle(.teal.gradient.secondary, size: .square(of: 150))
+    .overlay {
+        FloatingAlignedContainer(alignment: alignment, spacing: 2) { alignments in
+            Text(verbatim: alignment.multilineName)
+            .fixedSize()
+            .padding(2)
+            .background(.quaternary)
+        }
+    }
+    .padding(.vertical, 80)
+}
+
+
+// MARK: SegmentedPickers
+#Preview("SegmentedPickers", traits: .headerFooter) {
+    @Previewable @State var positionKey: FloatingAlignment.Key = .outer
+    @Previewable @State var innerHorizontalAlignment: FloatingAlignment.HorizontalAlignment = .center
+    @Previewable @State var innerVerticalAlignment: FloatingAlignment.VerticalAlignment = .top
+
+    @Previewable @State var outerMajorAlignment: FloatingAlignment.OuterAlignment.Key = .top
+    @Previewable @State var outerMinorHorizontalAlignment: FloatingAlignment.HorizontalAlignment = .center
+    @Previewable @State var outerMinorVerticalAlignment: FloatingAlignment.OuterVerticalAlignment = .center
+
+    PreviewCaption("`FloatingAlignment` selector using segmented `Picker`s.")
+        .paragraph("Kept as reference, use `FloatingAlignmentPicker` instead.")
+
+    Group {
+        Picker("Position", selection: $positionKey, caseFormat: .rawValueCapitalized())
+
+        switch positionKey {
+        case .inner:
+            Picker("Horizontal Alignment", selection: $innerHorizontalAlignment, caseFormat: .rawValueCapitalized())
+            Picker("Vertical Alignment", selection: $innerVerticalAlignment, caseFormat: .rawValueCapitalized())
+
+        case .outer:
+            Picker("Outer Major Alignment", selection: $outerMajorAlignment, caseFormat: .rawValueCapitalized())
+
+            switch outerMajorAlignment {
+            case .top, .bottom:
+                Picker("Horizontal Minor Alignment", selection: $outerMinorHorizontalAlignment, caseFormat: .rawValueCapitalized())
+            case .leading, .trailing:
+                Picker("Vertical Minor Alignment", selection: $outerMinorVerticalAlignment, caseFormat: .rawValueCapitalized())
+            }
+        }
+    }
+    .pickerStyle(.segmented)
+
+    let alignment: FloatingAlignment = switch positionKey {
+    case .inner:
+        .inner(.init(horizontal: innerHorizontalAlignment, vertical: innerVerticalAlignment))
+    case .outer:
+        switch outerMajorAlignment {
+        case .top:      .outer(.top(     outerMinorHorizontalAlignment))
+        case .bottom:   .outer(.bottom(  outerMinorHorizontalAlignment))
+        case .leading:  .outer(.leading( outerMinorVerticalAlignment))
+        case .trailing: .outer(.trailing(outerMinorVerticalAlignment))
+        }
+    }
+
+    FilledRectangle(.teal.gradient.secondary, size: .square(of: 150))
+    .overlay {
+        FloatingAlignedContainer(alignment: alignment, spacing: 2) { alignments in
+            Text(verbatim: alignment.multilineName)
+            .fixedSize()
+            .padding(2)
+            .background(.quaternary)
+        }
+    }
+    .padding(.vertical, 80)
 }

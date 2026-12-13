@@ -9,6 +9,121 @@ public import SwiftUI
 
 extension Button {
 
+    /// Creates a button that generates its label from a localized string resource and a custom
+    /// icon.
+    ///
+    /// - Parameters:
+    ///   - key: The key for the button’s localized title, that describes the purpose of the
+    ///       button’s action.
+    ///   - action: The action to perform when the user triggers the button.
+    ///   - icon: The view to use as the button icon.
+    init<Icon>(
+        _ key: LocalizedStringKey,
+        action: @escaping VoidClosure,
+        @ViewBuilder icon: () -> Icon
+    ) where
+        Icon: View,
+        Label == SwiftUI.Label<Text, Icon>
+    {
+        self.init(
+            action: action,
+            label: { Label(key, icon: icon) }
+        )
+    }
+
+
+    /// Creates a button that generates its label from a localized string resource and a custom
+    /// icon.
+    ///
+    /// - Parameters:
+    ///   - key: The key for the button’s localized title, that describes the purpose of the
+    ///       button’s action.
+    ///   - action: The action to perform when the user triggers the button.
+    ///   - icon: The view to use as the button icon.
+    init<Icon>(
+        _ key: LocalizedStringKey,
+        action: @escaping VoidClosure,
+        icon: Icon
+    ) where
+        Icon: View,
+        Label == SwiftUI.Label<Text, Icon>
+    {
+        self.init(
+            action: action,
+            label: { Label(key, icon: icon) }
+        )
+    }
+
+
+    /// Creates a button that displays a custom label.
+    ///
+    /// This initializer overloads its parameters to autoclosures.
+    ///
+    /// - Parameters:
+    ///   - label: A view that describes the purpose of the button's `action`.
+    ///   - action: The action to perform when the user triggers the button.
+    init(
+        label: @autoclosure () -> Label,
+        action: @escaping VoidClosure
+    ) {
+        self.init(
+            action: action,
+            label: { label() }
+        )
+    }
+
+
+    /// Creates a button with a custom title and icon.
+    ///
+    /// - Parameters:
+    ///   - action: The action to perform when the user triggers the button.
+    ///   - key: The view to use as title of the button.
+    ///   - icon: The view to use as icon of the button.
+    init<Title, Icon>(
+        action: @escaping VoidClosure,
+        @ContentBuilder title: () -> Title,
+        @ContentBuilder icon: () -> Icon
+    ) where
+        Title: View,
+        Icon: View,
+        Label == SwiftUI.Label<Title, Icon>
+    {
+        self.init(
+            label: Label(title: title(), icon: icon()),
+            action: action
+        )
+    }
+
+
+    /// Creates a button with a custom title and icon.
+    ///
+    /// This initializer overloads its parameters to autoclosures.
+    ///
+    /// - Parameters:
+    ///   - action: The action to perform when the user triggers the button.
+    ///   - key: The view to use as title of the button.
+    ///   - icon: The view to use as icon of the button.
+    init<Title, Icon>(
+        action: @escaping VoidClosure,
+        title: @autoclosure () -> Title,
+        icon: @autoclosure () -> Icon
+    ) where
+        Title: View,
+        Icon: View,
+        Label == SwiftUI.Label<Title, Icon>
+    {
+        self.init(
+            action: action,
+            title: { title() },
+            icon: { icon() }
+        )
+    }
+
+}
+
+
+extension Button {
+
 
     // FUTURE: Would this work better as a button style? Likely no, because then that would exclude
     // other button styles like .iconOnly. Unless styles can be stacked together.
@@ -89,6 +204,23 @@ private struct PreviewContent {
 // MARK: - Previews
 
 
+#Preview("IconInit") {
+    Group {
+        Button("With Icon Closure", action: {}) {
+            FilledRectangle(.teal.gradient, size: .square(of: 20))
+        }
+
+        Button("With Icon Closure", action: {}) {
+            FilledRectangle(.teal.gradient, size: .square(of: 40))
+        }
+
+        Button("With Icon Value", action: {}, icon: Image(systemName: "ladybug"))
+        Button("With Icon Value", action: {}, icon: Image(systemName: "square"))
+    }
+    .debugAlignmentGuide(vertical: .firstTextBaseline)
+}
+
+
 #Preview("Default", traits: .headerFooter, PreviewContent.layout) {
     @Previewable @State var circleToggle: Bool = false
     @Previewable @State var guidepointToggle: Bool = false
@@ -107,7 +239,7 @@ private struct PreviewContent {
             .buttonStyle(.borderedProminent)
             .labelStyle(.iconOnly)
 
-        Button("Photo", constrainedSystemImage: "photo.badge.shield.exclamationmark", action: {})
+        Button("Heart", constrainedSystemImage: "heart.badge.bolt", action: {})
             .buttonStyle(.borderedProminent)
             .labelStyle(.iconOnly)
 
@@ -146,7 +278,7 @@ private struct PreviewContent {
                 .buttonStyle(.borderedProminent)
                 .labelStyle(.iconOnly)
 
-            Button("Photo", systemImage: "photo.badge.shield.exclamationmark", action: {})
+            Button("Heart", systemImage: "heart.badge.bolt", action: {})
                 .buttonStyle(.borderedProminent)
                 .labelStyle(.iconOnly)
         }
@@ -375,7 +507,7 @@ private struct PreviewContent {
         VStack {
             Text.caption("Constrained")
             Group {
-                let imageName = "photo.badge.shield.exclamationmark"
+                let imageName = "heart.badge.bolt"
                 Button("Align", constrainedSystemImage: imageName, action: {})
                     .buttonStyle(.borderedProminent)
                     .debugAlignmentGuide(vertical: .firstTextBaseline)
@@ -393,7 +525,7 @@ private struct PreviewContent {
         VStack {
             Text.caption("Constrained")
             Group {
-                let imageName = "envelope.badge.shield.half.filled"
+                let imageName = "clock.badge.airplane"
                 Button("Align", constrainedSystemImage: imageName, action: {})
                     .buttonStyle(.borderedProminent)
                     .debugAlignmentGuide(vertical: .firstTextBaseline)
@@ -435,12 +567,12 @@ private struct PreviewContent {
         VStack {
             Text.caption("Constrained")
             Group {
-                let imageName = "photo.badge.shield.exclamationmark"
-                Button("Off", constrainedSystemImage: imageName, action: {})
+                let imageName = "guidepoint.vertical"
+                Button("Vert", constrainedSystemImage: imageName, action: {})
                     .buttonStyle(.borderedProminent)
-                Button("Off", constrainedSystemImage: imageName, visibleConstraint: true, action: {})
+                Button("Vert", constrainedSystemImage: imageName, visibleConstraint: true, action: {})
                     .buttonStyle(.borderedProminent)
-                Button("Off", systemImage: imageName, action: {})
+                Button("Vert", systemImage: imageName, action: {})
                     .buttonStyle(.borderedProminent)
             }
             .font(.title)
@@ -455,11 +587,12 @@ private struct PreviewContent {
 
 // FUTURE: if used elsewhere consider moving to its own file and add previews to ascertain it works.
 
-/// View with an opacity modifier. Used instead of the `.opacity` modifier when a concrete type is
+/// View with an opacity modifier. Use instead of the `opacity` modifier when a concrete type is
 /// necessary.
 ///
-/// Used to provide a concrete-type for type-constraints in extended inits, since operators like
-/// `.opacity` often return an opaque `some View`.
+/// Provides a concrete type for type constraints. When extending initializers of generic types,
+/// the generic types **must** be constrained to concrete types know at build time. Modifiers
+/// like `opacity(_:)` cannot be used directly when those return an opaque `some View`.
 public struct ViewWithOpacity<Content>: View where Content: View {
     let content: () -> Content
     let opacity: Double?

@@ -17,12 +17,21 @@ import SwiftUI
 /// Text("black quartz", format: .capitalize) // Displays "Black Quartz"
 /// ```
 ///
+/// Or form a composite `FormatStyle` with another by using ``Foundation/FormatStyle/capitalized``:
+///
+/// ```swift
+/// Text("rose quartz", format: .firstWord.capitalized) // Displays "Rose"
+/// ```
+///
 /// ## Topics
 ///
 /// ### FormatStyle Extensions
 /// + ``Foundation/FormatStyle/capitalize``
 /// + ``Foundation/FormatStyle/capitalize(_:)``
 /// + ``Foundation/FormatStyle/capitalize(property:)``
+///
+/// ### FormatStyle Modifiers
+/// + ``Foundation/FormatStyle/capitalized``
 ///
 nonisolated
 public struct CapitalizeFormatStyle: FormatStyle, Sendable {
@@ -40,6 +49,9 @@ public struct CapitalizeFormatStyle: FormatStyle, Sendable {
 }
 
 
+// MARK: - Capitalize
+
+
 extension FormatStyle where Self == CapitalizeFormatStyle {
 
     /// Returns a format style that outputs a capitalized string.
@@ -49,10 +61,34 @@ extension FormatStyle where Self == CapitalizeFormatStyle {
     /// ```swift
     /// Text("black quartz", format: .capitalize) // Displays "Black Quartz"
     /// ```
-    public nonisolated
-    static var capitalize: Self { CapitalizeFormatStyle() }
+    nonisolated
+    public static var capitalize: Self { CapitalizeFormatStyle() }
 
 }
+
+
+// MARK: - Capitalized
+
+
+extension FormatStyle where Self: Sendable, FormatOutput == String {
+
+    /// Capitalizes the output of `self`.
+    ///
+    /// Returns a ``CompositeFormatStyle`` that joins `self` with ``CapitalizeFormatStyle`` to
+    /// capitalize the output of `self`.
+    ///
+    /// ```swift
+    /// Text("rose quartz", format: .firstWord.capitalized) // Displays "Rose"
+    /// ```
+    nonisolated
+    public var capitalized: CompositeFormatStyle<Self, CapitalizeFormatStyle> {
+        return CompositeFormatStyle(input: self, output: .capitalize)
+    }
+
+}
+
+
+// MARK: - Capitalize Input
 
 
 extension FormatStyle {
@@ -64,13 +100,13 @@ extension FormatStyle {
     /// ``CapitalizeFormatStyle`` to capitalize the output.
     ///
     /// ```swift
-    /// Text("black quartz", format: .capitalize(.firstWord)) // Displays "Black"
+    /// Text("black quartz", format: .capitalize(.lastWord)) // Displays "Quartz"
     /// ```
     ///
     /// - Parameters:
     ///   - input: The format style that produces a string from the input data.
-    public nonisolated
-    static func capitalize<InputStyle: FormatStyle>(
+    nonisolated
+    public static func capitalize<InputStyle: FormatStyle>(
         _ input: InputStyle
     ) -> Self
     where
@@ -80,6 +116,13 @@ extension FormatStyle {
         return .init(input: input, output: CapitalizeFormatStyle())
     }
 
+}
+
+
+// MARK: - Capitalize Property
+
+
+extension FormatStyle {
 
     /// Returns a composite format style that outputs a capitalized string value retrieved through a
     /// key path.
@@ -95,8 +138,8 @@ extension FormatStyle {
     /// ```
     ///
     /// - Parameter property: The key path to a string property to capitalize.
-    public nonisolated
-    static func capitalize<Input>(
+    nonisolated
+    public static func capitalize<Input>(
         property: KeyPath<Input, String> & Sendable
     ) -> Self
     where
@@ -125,13 +168,20 @@ private typealias Quartz = FormatStyleExamples.Quartz
 }
 
 
+#Playground("Capitalized") {
+    _ = Sphinx().formatted(.property(\.material).capitalized)
+}
+
+
 // MARK: - Previews
 
 
 #Preview("Snippets") {
     Text("black quartz", format: .capitalize) // Displays "Black Quartz"
 
-    Text("black quartz", format: .capitalize(.firstWord)) // Displays "Black"
+    Text("black quartz", format: .capitalize(.lastWord)) // Displays "Quartz"
+
+    Text("rose quartz", format: .firstWord.capitalized) // Displays "Rose"
 
     Text(Sphinx(), format: .capitalize(property: \.material)) // Displays "Quartz"
 }
