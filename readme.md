@@ -108,7 +108,7 @@ Circle()
 See the [Floating Caption documentation][docs-floating-caption-api] for more details.
 
 
-[docs-floating-caption-function]: https://lopsae.github.io/preview-utilities/v0.5.2/documentation/previewutilities/swiftuicore/view/floatingCaption(_:alignment:_:)
+[docs-floating-caption-function]: https://lopsae.github.io/preview-utilities/v0.5.2/documentation/previewutilities/swiftuicore/view/floatingcaption(_:alignment:_:)
 [docs-floating-caption-api]: https://lopsae.github.io/preview-utilities/v0.5.2/documentation/previewutilities/floating-caption-api
 
 
