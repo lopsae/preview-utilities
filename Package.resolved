@@ -1,13 +1,13 @@
 {
-  "originHash" : "30fdbc6aedff3a67a661f104b3bde1fd01eefdac13dec767a6477f7e6f8ce08d",
+  "originHash" : "78d8073275507341b4e4340181c7b5755a505382d0274b0a2807d6262ccae4c1",
   "pins" : [
     {
       "identity" : "geometry-additions",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/lopsae/geometry-additions",
       "state" : {
-        "branch" : "feature/additions-for-0.6.3",
-        "revision" : "8e1b7308f66783887e0dcced92bd923d52ddce58"
+        "branch" : "develop",
+        "revision" : "dbd05a68cae75b6304c128eeec257c5c7f9ae36d"
       }
     },
     {
