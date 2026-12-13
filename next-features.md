@@ -22,11 +22,6 @@ For 0.5.3
 + Add debugGeometry support for containerCornerInsets, reserved regions, and content margins.
 
 
-For 0.5.2
----------
-+ Add container shape capabilities to debugGeometry. 
-
-
 For future versions
 -------------------
 + Update CaptionRectangle to use its own traits, instead of FloatingCaption traits, also expose alignment as a parameter.
