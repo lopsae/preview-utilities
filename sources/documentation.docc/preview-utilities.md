@@ -26,12 +26,20 @@ A collection of modifiers, views, extensions, and other utilities for building p
 + ``DashedDivider``
 + ``VisibleSpacer``
 + ``TaskView``
++ ``UniformSizeSymbol``
 + ``HiddenParentOverlay``
 + ``HistoricValue``
 + ``TaggedText``
 + ``TaggedView``
 + ``ViewWithOpacity``
++ ``FixedFrameGroup``
 
+
+### Paths and Shapes
++ ``AxialLine``
++ ``PathShape``
++ ``Segment``
++ ``Paths``
 
 ### Image Generation
 + ``MainActorImageGenerator``

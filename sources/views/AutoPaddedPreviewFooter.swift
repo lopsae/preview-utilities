@@ -10,7 +10,7 @@ import SwiftUI
 /// Previous implementation of PreviewFooter that uses an experimental approach to automatically
 /// pad itself depending on the current safe-areas around the view.
 ///
-/// This aproach involves using `GeometryReaders` to measure the current padding, and using that
+/// This approach involves using `GeometryReaders` to measure the current padding, and using that
 /// value as a minimal safe-area padding, which means, changes to the padding or safe area produce
 /// a view state change that could produce further changes to the padding or safe area. This is
 /// prone to infinite view update loops and this discouraged.

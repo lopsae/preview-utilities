@@ -7,7 +7,7 @@
 import SwiftUI
 
 
-/// A annotation mark that spans a length and points toward a describing label.
+/// An annotation mark that spans a length and points toward a describing label.
 ///
 /// A caliper draws a bar along one edge of its frame and a stem from the middle of the bar to the
 /// opposite edge. The stem points away from the bar, toward the label that describes the spanned
@@ -22,28 +22,8 @@ struct Caliper: Shape {
 
     nonisolated func path(in rect: CGRect) -> Path {
         Path { path in
-            switch barEdge {
-            case .leading:
-                rect.leadingSegment
-                    .add(to: &path)
-                rect.horizontalBisectorSegment
-                    .add(to: &path)
-            case .trailing:
-                rect.trailingSegment
-                    .add(to: &path)
-                rect.horizontalBisectorSegment
-                    .add(to: &path)
-            case .top:
-                rect.topSegment
-                    .add(to: &path)
-                rect.verticalBisectorSegment
-                    .add(to: &path)
-            case .bottom:
-                rect.bottomSegment
-                    .add(to: &path)
-                rect.verticalBisectorSegment
-                    .add(to: &path)
-            }
+            rect.segment(at: barEdge).add(to: &path)
+            rect.bisectorSegment(along: barEdge.axis).add(to: &path)
         }
     }
 
@@ -78,19 +58,20 @@ extension View {
         }
 
         let mark = Caliper(barEdge: barEdge)
-            .stroke(.primary)
-            .frame(size: size)
+        .stroke(.primary)
+        .frame(size: size)
 
         // FUTURE: can this be laid-out with a generic Layout and the direction?
-        switch barEdge {
-        case .leading:
-            HStack(spacing: spacing) { mark; self }
-        case .trailing:
-            HStack(spacing: spacing) { self; mark }
-        case .top:
-            VStack(spacing: spacing) { mark; self }
-        case .bottom:
-            VStack(spacing: spacing) { self; mark }
+        let labelAndMark = Group { self; mark }
+
+        let layout: AnyLayout = .stack(along: barEdge.axis, spacing: spacing)
+        layout {
+            switch barEdge {
+            case .top, .leading:
+                labelAndMark.reversed()
+            case .bottom, .trailing:
+                labelAndMark
+            }
         }
     }
 
@@ -113,12 +94,45 @@ extension View {
                 verticalSpacing: spacingSize.height
             ) { contentAlignments in
                 Text.caption(key)
-                    .fixedSize()
-                    .multilineTextAlignment(contentAlignments.text)
-                    .frame(length: span, along: edge.axis.orthogonal, alignment: .center)
-                    .caliper(to: edge, span: span, stem: stem)
+                .fixedSize()
+                .frame(length: span, along: edge.axis.orthogonal, alignment: .center)
+                .caliper(to: edge, span: span, stem: stem)
             }
         }
+    }
+
+
+    /// Overlays on the owner view the given label and caliper from an edge.
+    ///
+    /// Span and stem length are provided as fixed values.
+    @ContentBuilder
+    func caliperLabel(
+        _ key: LocalizedStringKey,
+        from edge: Edge,
+        span: CGFloat = 12,
+        stem: CGFloat = 16,
+        alignment: FloatingAlignment? = nil,
+        spacing along: CGFloat = 4,
+        across: CGFloat = .zero
+    ) -> some View {
+        let edgeAlignment: FloatingAlignment = switch edge {
+        case .top:      .outerTop
+        case .leading:  .outerLeading
+        case .bottom:   .outerBottom
+        case .trailing: .outerTrailing
+        }
+
+        // FUTURE: caliper label span could take the owner view length, with size modifications
+        // similar to the traits used in debugAlignmentGuides.
+
+        self.caliperLabel(
+            key,
+            to: edge.opposite,
+            span: span,
+            stem: stem,
+            alignment: alignment ?? edgeAlignment,
+            spacingSize: .init(on: edge.axis, along: along, across: across)
+        )
     }
 
 }
@@ -165,7 +179,7 @@ private struct PreviewContent {
     .fill(.gray.gradient.tertiary)
     .frame(squareOf: 100)
     .caliperLabel(
-        "Top Caliper", to: .top,
+        "Top\nCaliper", to: .top,
         span: 40, stem: 20,
         alignment: .outerBottom,
         spacingSize: .square(of: 4)
@@ -177,7 +191,7 @@ private struct PreviewContent {
         spacingSize: .square(of: 4)
     )
     .caliperLabel(
-        "Bottom Caliper", to: .bottom,
+        "Bottom\nCaliper", to: .bottom,
         span: 40, stem: 20,
         alignment: .outerTop,
         spacingSize: .square(of: 4)
@@ -188,4 +202,30 @@ private struct PreviewContent {
         alignment: .outerLeading,
         spacingSize: .square(of: 4)
     )
+    .expandingWidthFrame(height: 220)
+
+    DashedDivider()
+
+    RoundedRectangle(cornerRadius: 8)
+    .fill(.gray.gradient.tertiary)
+    .frame(squareOf: 100)
+    .caliperLabel("From\nTop",       from: .top)
+    .caliperLabel("From\nLeading",  from: .leading)
+    .caliperLabel("From\nBottom",    from: .bottom)
+    .caliperLabel("From\nTrailing", from: .trailing)
+    .expandingWidthFrame(height: 220)
+}
+
+
+// MARK: - Experimental
+
+
+private extension Group where Content: View {
+
+    func reversed() -> some View {
+        Group<_>(subviews: self) { subviews in
+            ForEach(subviews.reversed()) { $0 }
+        }
+    }
+
 }

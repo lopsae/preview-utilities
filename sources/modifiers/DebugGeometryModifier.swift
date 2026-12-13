@@ -55,6 +55,10 @@ public import SwiftUI
 ///
 /// ![Visual components of the debug geometry overlay.](debug-geometry-components)
 ///
+/// When the owner view is affected by a container shape, the inner stroke curves to show the
+/// current corner radii.
+///
+/// ![Debug geometry overlay showing the effect of a container shape.](debug-geometry-container-shape)
 ///
 /// ### Caption Alignment
 ///
@@ -102,13 +106,19 @@ public struct DebugGeometryModifier: ViewModifier {
     }
 
 
+    // MARK: Body
+
     @_documentation(visibility: internal)
     public func body(content: Content) -> some View {
-        content.overlay {
+        content.overlay(alignment: .topLeading) {
             GeometryReader { geometry in
-                safeAreaRects(geometry: geometry)
-                if configuration.areBordersEnabled {
+                if configuration.safeAreasVisibility.isEqual(toAny: .visible, .automatic) {
+                    safeAreaRects(geometry: geometry)
+                }
+                if configuration.outerBorderVisibility.isEqual(toAny: .visible, .automatic) {
                     outerStrokeRect(geometry: geometry)
+                }
+                if configuration.innerBorderVisibility.isEqual(toAny: .visible, .automatic) {
                     innerStrokeRect(geometry: geometry)
                 }
                 originReticuleRects(geometry: geometry)
@@ -125,7 +135,7 @@ public struct DebugGeometryModifier: ViewModifier {
     @ViewBuilder
     private func safeAreaRects(geometry: GeometryProxy) -> some View {
         let size = geometry.size
-        let boundedBordersWidth = configuration.bordersWidth.clamped(to: Self.minBordersWidth...)
+        let boundedBordersWidth = configuration.outerBorderWidth.clamped(to: Self.minBordersWidth...)
 
         // When content view is smaller that `bordersWidth*2` the safe areas are still drawn with a
         // thickness of `bordersWidth*2` to remain visible, and offset to stay centered with the
@@ -142,26 +152,28 @@ public struct DebugGeometryModifier: ViewModifier {
         let bottomInset   = geometry.safeAreaInsets.bottom
         let trailingInset = geometry.safeAreaInsets.trailing
 
-        let fillShapeStyle = safeAreasShapeStyle
+        let shapeStyle = configuration.safeAreasStyle ?? defaultSafeAreasShapeStyle
+
+        // TODO: This could be drawn directly with paths, so that sizing is precise even at zero sizes.
 
         // Top.
         if topInset != .zero {
             Rectangle()
-            .fill(fillShapeStyle)
+            .fill(shapeStyle)
             .frame(width: minWidth, height: topInset)
             .offset(x: xOffset, y: -topInset)
         }
         // Leading.
         if leadingInset != .zero {
             Rectangle()
-            .fill(fillShapeStyle)
+            .fill(shapeStyle)
             .frame(width: leadingInset, height: minHeight)
             .offset(x: -leadingInset, y: yOffset)
         }
         // Bottom.
         if bottomInset != .zero {
             Rectangle()
-            .fill(fillShapeStyle)
+            .fill(shapeStyle)
             .frame(width: minWidth, height: bottomInset)
             .offset(x: xOffset, y: size.height)
         }
@@ -169,7 +181,7 @@ public struct DebugGeometryModifier: ViewModifier {
         // Trailing.
         if trailingInset != .zero {
             Rectangle()
-            .fill(fillShapeStyle)
+            .fill(shapeStyle)
             .frame(width: trailingInset, height: minHeight)
             .offset(x: size.width, y: yOffset)
         }
@@ -180,20 +192,21 @@ public struct DebugGeometryModifier: ViewModifier {
 
     @ViewBuilder
     private func outerStrokeRect(geometry: GeometryProxy) -> some View {
-        let localFrame = geometry.frame(in: .local)
-        let correctedFrame = correctZeroRect(localFrame)
-        let boundedBordersWidth = configuration.bordersWidth.clamped(to: Self.minBordersWidth...)
+        let boundedSize = boundedZeroSize(geometry.size)
+        let boundedBorderWidth = configuration.outerBorderWidth.clamped(to: Self.minBordersWidth...)
+        let shapeStyle = configuration.outerBorderStyle ?? defaultOuterStrokeShapeStyle
 
+        // TODO: This could be drawn directly with paths, so that sizing is precise even at zero sizes.
         Rectangle()
-            // Stroke draws over the rectangle boundary, half inside half outside.
-            // Drawn outset to sit outside the view's boundaries.
-            .inset(by: -boundedBordersWidth/2)
-            .stroke(outerStrokeShapeStyle, lineWidth: boundedBordersWidth)
-            // Setting this frame is important to force the view to draw. If `content` size is too
-            // close to zero, that same size will be adopted by this view through the overlay, and
-            // nothing in the view will draw, including paths larger that the view. This frame prevents
-            // the size of this view from reaching the minimum known size for getting drawn.
-            .frame(size: correctedFrame.size)
+        // Stroke draws over the rectangle boundary, half inside half outside.
+        // Drawn outset to sit outside the view's boundaries.
+        .inset(by: -boundedBorderWidth/2)
+        .stroke(shapeStyle, lineWidth: boundedBorderWidth)
+        // Setting this frame is important to force the view to draw. If `content` size is too
+        // close to zero, that same size will be adopted by this view through the overlay, and
+        // nothing in the view will draw, including paths larger that the view. This frame prevents
+        // the size of this view from reaching the minimum known size for getting drawn.
+        .frame(size: boundedSize)
     }
 
 
@@ -201,57 +214,28 @@ public struct DebugGeometryModifier: ViewModifier {
 
     @ViewBuilder
     private func innerStrokeRect(geometry: GeometryProxy) -> some View {
-        let boundedBordersWidth = configuration.bordersWidth.clamped(to: Self.minBordersWidth...)
+        let boundedBorderWidth = configuration.innerBorderWidth.clamped(to: Self.minBordersWidth...)
         // When content view is smaller that `bordersWidth*2` the lineWidth used is reduced to
         // allow drawing at smaller sizes, otherwise strokes smaller that half the half the side
         // of the rectangle are NOT drawn.
-        let correctedLineWidth = min(geometry.size.minComponent, boundedBordersWidth * 2) / 2.0
+        let correctedLineWidth = min(geometry.size.minComponent, boundedBorderWidth * 2) / 2.0
 
+        let shapeStyle = configuration.innerBorderStyle ?? defaultInnerStrokeShapeStyle
         let strokeStyle = StrokeStyle(
             lineWidth: correctedLineWidth, lineCap: .butt,
-            dash: [boundedBordersWidth * 3, boundedBordersWidth * 2]
+            dash: [boundedBorderWidth * 3, boundedBorderWidth * 2]
         )
 
-        PhasedRect(phase: boundedBordersWidth)
-            .strokeBorder(innerStrokeShapeStyle, style: strokeStyle)
-    }
-
-    /// Rectangle shape with a phased start.
-    ///
-    /// When a dashed stroke style is used in a regular rectangle, the top-leading corner always
-    /// shows a gap in the dash pattern, since that is the point the path starts and ends.
-    ///
-    /// This shape phases the start point in the _y_ component, allowing the dashed pattern to draw
-    /// property in all corners.
-    nonisolated
-    private struct PhasedRect: InsettableShape {
-        let phase: CGFloat
-        let inset: CGFloat
-
-        init(phase: CGFloat, inset: CGFloat = .zero) {
-            self.phase = phase
-            self.inset = inset
+        if configuration.innerBorderFollowsConcentricCorners,
+           let cornerRadii = geometry.backport.concentricCornerRadii.unwrappedValue,
+           cornerRadii != .zero
+        {
+            UnevenRoundedRectangle(cornerRadii: cornerRadii)
+            .strokeBorder(shapeStyle, style: strokeStyle)
+        } else {
+            PhasedRect(phase: boundedBorderWidth * 1.5)
+            .strokeBorder(shapeStyle, style: strokeStyle)
         }
-
-        func inset(by amount: CGFloat) -> Self {
-            .init(phase: phase, inset: inset + amount)
-        }
-
-        func path(in rect: CGRect) -> Path {
-            let insetRect = rect.inset(by: inset)
-            var path = Path()
-
-            let yOffset = (insetRect.minY + phase).clamped(to: ...insetRect.maxY)
-
-            path.move(to: insetRect.topLeadingPoint.adding(y: yOffset))
-            path.addLine(to: insetRect.topLeadingPoint)
-            path.addLine(to: insetRect.topTrailingPoint)
-            path.addLine(to: insetRect.bottomTrailingPoint)
-            path.addLine(to: insetRect.bottomLeadingPoint)
-            path.closeSubpath()
-            return path
-        }
-
     }
 
 
@@ -259,20 +243,20 @@ public struct DebugGeometryModifier: ViewModifier {
 
     @ViewBuilder
     private func originReticuleRects(geometry: GeometryProxy) -> some View {
-        let thickness: CGFloat = 1
-        let boundedLength = configuration.bordersWidth.clamped(to: Self.minReticuleLength...)
-        // `+ thickness` to correctly center the reticule, specially at very small sizes.
-        let reticuleLength = (boundedLength * 2) + thickness
+        let boundedSize = boundedZeroSize(geometry.size)
+        // TODO: Add to tests reticule size with different border widths and visibilities.
+        let strokeWidth: CGFloat = .one
+        let borderWidth = configuration.outerBorderVisibility == .hidden ?
+            .one : configuration.outerBorderWidth
+        let boundedLength = borderWidth.clamped(to: Self.minReticuleLength...)
+        // `+ thickness/2` to correctly center the reticule, specially at very small sizes.
+        let reticuleLength = (boundedLength) + strokeWidth/2
 
-        Rectangle()
-        .fill(.red)
-        .frame(width: thickness, height: reticuleLength)
-        .offset(y: -boundedLength)
-
-        Rectangle()
-        .fill(.red)
-        .frame(width: reticuleLength, height: thickness)
-        .offset(x: -boundedLength)
+        let adjustedOrigin: CGPoint = .init(both: strokeWidth/2)
+        let strokeStyle = StrokeStyle(lineWidth: strokeWidth, lineCap: .butt)
+        Paths.crosshair(at: adjustedOrigin, length: reticuleLength)
+        .stroke(.red, style: strokeStyle)
+        .frame(size: boundedSize)
     }
 
 
@@ -288,62 +272,76 @@ public struct DebugGeometryModifier: ViewModifier {
                 horizontalSpacing: spacing.width,
                 verticalSpacing: spacing.height,
             ) { alignments in
-                // Spacing derived from the contained Text elements, which so far works well.
+                // Spacing is derived from the contained Text elements, which so far works well.
                 VStack(alignment: alignments.content.horizontal) {
+                    // TODO: Recheck if for origin, global or local is needed. Seems like global
+                    // is the only useful one, since local would always be zero.
+                    // TODO: Recheck if for size, global or local is needed. When effects like scale
+                    // are applied, the size is using the global size, which is also scaled.
                     let globalFrame = geometry.frame(in: .global)
-                    let fractionLength: FloatingPointFormatStyle<Double> = .fractionLength(2)
+                    let twoFractionals: FloatingPointFormatStyle<Double> = .twoFractionals
 
                     // Caption.
                     switch configuration.captionSource {
-                    case .localizedKey(let localizedStringKey):
-                        Text(localizedStringKey)
+                    case .some(let textSource):
+                        textSource.text
                         .font(.caption)
-                        .multilineTextAlignment(alignments.text)
-                    case .verbatim(let string):
-                        Text(verbatim: string)
-                        .font(.caption)
-                        .multilineTextAlignment(alignments.text)
                     case .none:
                         EmptyView()
                     }
 
                     // Width, Height, or Size.
                     if configuration.geometryProperties.contains(.size) {
-                        let formattedWidth = globalFrame.width.formatted(fractionLength)
-                        let formattedHeight = globalFrame.height.formatted(fractionLength)
+                        let formattedWidth = globalFrame.width.formatted(twoFractionals)
+                        let formattedHeight = globalFrame.height.formatted(twoFractionals)
                         Text("size: \(formattedWidth), \(formattedHeight)")
                     } else if configuration.geometryProperties.contains(.width) {
-                        let formattedWidth = globalFrame.width.formatted(fractionLength)
+                        let formattedWidth = globalFrame.width.formatted(twoFractionals)
                         Text("width: \(formattedWidth)")
                     } else if configuration.geometryProperties.contains(.height) {
-                        let formattedHeight = globalFrame.height.formatted(fractionLength)
+                        let formattedHeight = globalFrame.height.formatted(twoFractionals)
                         Text("height: \(formattedHeight)")
                     }
 
                     // Origin.
                     if configuration.geometryProperties.contains(.origin) {
-                        let formattedX = globalFrame.origin.x.formatted(fractionLength)
-                        let formattedY = globalFrame.origin.y.formatted(fractionLength)
+                        let formattedX = globalFrame.origin.x.formatted(twoFractionals)
+                        let formattedY = globalFrame.origin.y.formatted(twoFractionals)
                         Text("origin: \(formattedX), \(formattedY)")
                     }
 
                     // SafeAreaInsets.
                     if configuration.geometryProperties.contains(.safeAreaInsets) {
-                        Text("safeAreaInsets:\n\(geometry.safeAreaInsets, format: .previewPrintout)")
-                        .multilineTextAlignment(alignments.text)
+                        Text("safeAreaInsets:\n\(geometry.safeAreaInsets, format: .edgeInsetsDebugString)")
+                    }
+
+                    // ConcentricCornerRadii
+                    if configuration.geometryProperties.contains(.concentricCornerRadii) {
+                        let label = "cornerRadii"
+                        switch geometry.backport.concentricCornerRadii {
+                        case .available(.some(let cornerRadii)):
+                            Text("\(label):\n\(cornerRadii, format: .concentricRadiiDebugString)")
+                        case .available(.none):
+                            Text("\(label): none")
+                        case .unavailable:
+                            Text("\(label): unavailable")
+                        }
                     }
                 } // Group
                 .font(.caption.monospaced())
                 .foregroundStyle(.secondary)
                 .fixedSize()
-                .border(configuration.drawsCaptionBorder ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.clear))
+                .border(.if(configuration.drawsCaptionBorder, then: .tertiary, else: .clear))
             }// FloatingAlignedContainer
         } // if
     }
 
 
-    /// Returns a rectangle that has a width and height of at least `0.5` each. `Rectangle`s and
-    /// other views with sizes close to zero may not get drawn.
+    /// Returns a size with a width and height of at least `0.5` each.
+    ///
+    /// Views at sizes close to zero are not drawn. This function returns the minimum size for the
+    /// debug overlay components, so that they are still draw even if the owner view size reaches
+    /// zero.
     ///
     /// Minimum size at which a `Rectangle` is found to be drawn:
     /// + `0.17` in iPhone 17 Pro simulator; however this was found to jump to `0.35` when running
@@ -351,18 +349,29 @@ public struct DebugGeometryModifier: ViewModifier {
     /// + `0.25` in macOS 26 in preview canvas.
     /// + `0.39` when preview in an iPad Pro 11-inch M4.
     ///
-    /// Given the inconsistency, the minimal value of `0.5` was chosen as a compromise.
-    private func correctZeroRect(_ rect: CGRect) -> CGRect {
-        let minSideLength: Double = 0.5
-        var mutableRect = rect
-        mutableRect.size.width  = max(minSideLength, rect.width)
-        mutableRect.size.height = max(minSideLength, rect.height)
-        return mutableRect
+    /// Given the inconsistency, the minimal value of `0.5` was chosen as a safe value.
+    private func boundedZeroSize(_ size: CGSize) -> CGSize {
+        // TODO: when all elements are drawn through paths, this can return 1 as a safe minimum size.
+        let minimumLength: Double = 0.5
+        return size.mappingComponents { $0.clamped(to: minimumLength...) }
     }
 
 
     private var captionSpacing: CGSize {
-        let boundedBordersWidth = configuration.bordersWidth.clamped(to: Self.minBordersWidth...)
+        let outerAlignment = configuration.captionAlignment.outerAlignment
+
+        let borderWidth: CGFloat
+        if outerAlignment == nil {
+            // Inner caption.
+            borderWidth = configuration.innerBorderVisibility == .hidden
+                ? .one : configuration.innerBorderWidth
+        } else {
+            // Outer caption.
+            borderWidth = configuration.outerBorderVisibility == .hidden
+                ? .one : configuration.outerBorderWidth
+        }
+
+        let boundedBordersWidth = borderWidth.clamped(to: Self.minBordersWidth...)
 
         // At most, the caption sits 4 points away from the borders.
         let maxSpacingFromBoundary = boundedBordersWidth + 4
@@ -374,7 +383,7 @@ public struct DebugGeometryModifier: ViewModifier {
         var horizontalSpacing = horizontalSpacingFromBoundary
         var verticalSpacing = verticalSpacingFromBoundary
 
-        if let outerAlignment = configuration.captionAlignment.outerAlignment {
+        if let outerAlignment {
             // For outer alignment with top/bottom major, the caption is always aligned 2 points
             // from the edge of the content. Otherwise it looks misaligned.
             if outerAlignment.key.isEqual(toAny: .top, .bottom) {
@@ -386,13 +395,14 @@ public struct DebugGeometryModifier: ViewModifier {
                 verticalSpacing = 0
             }
         }
-        return CGSize(width: horizontalSpacing, height: verticalSpacing)
+
+        return [horizontalSpacing, verticalSpacing]
     }
 
 
     // MARK: Fill Styles
 
-    private var safeAreasShapeStyle: AnyShapeStyle {
+    private var defaultSafeAreasShapeStyle: AnyShapeStyle {
         let shapeStyle: any ShapeStyle = switch colorScheme {
         case .light:      .green.tertiary
         case .dark:       .green.secondary
@@ -402,21 +412,21 @@ public struct DebugGeometryModifier: ViewModifier {
     }
 
 
-    private var outerStrokeShapeStyle: AnyShapeStyle {
+    private var defaultInnerStrokeShapeStyle: AnyShapeStyle {
         let shapeStyle: any ShapeStyle = switch colorScheme {
-        case .light:      .blue.tertiary
-        case .dark:       .blue.secondary
-        @unknown default: .blue.tertiary
+        case .light:      .red.tertiary
+        case .dark:       .red.secondary
+        @unknown default: .red.tertiary
         }
         return AnyShapeStyle(shapeStyle)
     }
 
 
-    private var innerStrokeShapeStyle: AnyShapeStyle {
+    private var defaultOuterStrokeShapeStyle: AnyShapeStyle {
         let shapeStyle: any ShapeStyle = switch colorScheme {
-        case .light:      .red.tertiary
-        case .dark:       .red.secondary
-        @unknown default: .red.tertiary
+        case .light:      .blue.tertiary
+        case .dark:       .blue.secondary
+        @unknown default: .blue.tertiary
         }
         return AnyShapeStyle(shapeStyle)
     }
@@ -478,33 +488,6 @@ extension View {
 }
 
 
-// MARK: - EdgeInsetPreviewFormatStyle
-
-
-struct EdgeInsetPreviewFormatStyle: FormatStyle {
-
-    func format(_ value: EdgeInsets) -> String {
-        let fractionLength: FloatingPointFormatStyle<Double> = .fractionLength(2)
-        let formattedTop      = value.top.formatted(fractionLength)
-        let formattedLeading  = value.leading.formatted(fractionLength)
-        let formattedBottom   = value.bottom.formatted(fractionLength)
-        let formattedTrailing = value.trailing.formatted(fractionLength)
-        return """
-            tp:\(formattedTop), ld:\(formattedLeading)
-            bt:\(formattedBottom), tr:\(formattedTrailing)
-            """
-    }
-
-}
-
-
-extension FormatStyle where Self == EdgeInsetPreviewFormatStyle {
-    internal static var previewPrintout: EdgeInsetPreviewFormatStyle {
-        EdgeInsetPreviewFormatStyle()
-    }
-}
-
-
 // MARK: - PreviewContent
 
 
@@ -519,7 +502,7 @@ private struct PreviewContent {
 
     static func star(_ fill: some ShapeStyle) -> some View {
         StarShape(points: 6, concaveVertexRatio: 0.8)
-            .fill(fill)
+        .fill(fill)
     }
 
 }
@@ -535,22 +518,27 @@ private struct PreviewContent {
 }
 
 
+// MARK: Configuration
+
 #Preview("Configuration", traits: .fixedHeaderFooter, PreviewContent.layout) {
-    @Previewable @State var useSmallContent: Bool = false
+    @Previewable @State var useLargeContent: Bool = true
+    @Previewable @State var useContainerShape: Bool = true
     @Previewable @State var traitOptions: [(
-        label: String,
+        label: LocalizedStringKey,
         trait: DebugGeometryModifier.Configuration.Trait,
         enabled: Bool
     )] = [
-        ("Hidden",          .hidden,                                false),
-        ("Caption",         .caption("Caption\nwith `formatting`"), false),
-        ("Hairline",        .hairline,                              false),
-        ("Width",           .width,                                 true),
-        ("Height",          .height,                                false),
-        ("Origin",          .origin,                                false),
-        ("SafeArea Insets", .safeAreaInsets,                        false),
-        ("All Geometry",    .allGeometry,                           false),
-        ("Outer Alignment", .outerAlignment,                        false)
+        ("Hidden",         .hidden,                  false),
+        ("Caption",        .caption("Caption"),      false),
+        ("Hairline",       .hairline,                false),
+        ("Width",          .width,                   true),
+        ("Height",         .height,                  false),
+        ("Origin",         .origin,                  false),
+        ("SafeAreas",      .safeAreas,               false),
+        ("CornerRadii",    .cornerRadii,             true),
+        ("All Geometry",   .allGeometry,             false),
+        ("Ignore Corners", .ignoreConcentricCorners, false),
+        ("Outer Align.",   .outerAlignment,          false)
     ]
 
     let traits = traitOptions.compactMap { traitTuple in
@@ -559,98 +547,176 @@ private struct PreviewContent {
             : nil
     }
 
-    VStack {
+    LazyVGrid(
+        columns: .repeating(.flexible, count: 2),
+        alignment: .leading,
+        spacing: 4.0
+    ) {
         ForEach(traitOptions.indexed(), id: \.index) { index, optionTuple in
             Toggle(optionTuple.label, isOn: $traitOptions[index].enabled)
         }
 
-        DashedDivider()
-
-        Toggle("Use Small Content", isOn: $useSmallContent)
+        Section {
+            Toggle("Large Content", isOn: $useLargeContent)
+            Toggle("Container Shape", isOn: $useContainerShape)
+        } header: {
+            DashedDivider()
+            .padding(.vertical, 4)
+        }
     }
+    .toggleStyle(.roundCheckmark)
 
     DashedDivider()
 
-    if useSmallContent {
+    if useLargeContent {
+        PreviewContent.star(.pink.secondary)
+        .debugGeometry(traits: traits)
+        .containerShape(useContainerShape ? .roundedRect(even: 37, odd: 25) : .zeroCornerRect)
+        .safeAreaPadding(.init(horizontal: 50, vertical: 80))
+    } else {
         VisibleSpacer()
         Text("Preview text")
-            .foregroundStyle(.quaternary)
-            .monospaced()
-            .debugGeometry(traits: traits)
-            .safeAreaPadding(20)
+        .foregroundStyle(.quaternary)
+        .monospaced()
+        .debugGeometry(traits: traits)
+        .containerShape(useContainerShape ? .roundedRect(radius: 20): .zeroCornerRect)
+        .safeAreaPadding(20)
         VisibleSpacer()
-    } else {
-        PreviewContent.star
-            .debugGeometry(traits: traits)
-            .safeAreaPadding(.init(horizontal: 50, vertical: 80))
     }
 
 }
 
 
-#Preview("Alignments", traits: .fixedHeaderFooter, PreviewContent.layout) {
-    @Previewable @State var useSmallContent: Bool = false
-    @Previewable @State var bordersWidth: Double = 5
+// MARK: Styles
 
-    @Previewable @State var positionKey: FloatingAlignment.Key = .outer
-    @Previewable @State var innerHorizontalAlignment: FloatingAlignment.HorizontalAlignment = .center
-    @Previewable @State var innerVerticalAlignment: FloatingAlignment.VerticalAlignment = .top
+#Preview("Styles", traits: .fixedHeaderFooter, PreviewContent.layout) {
+    @Previewable @State var alignment: FloatingAlignment = .top
+    @Previewable @State var innerBorderWidth: Double = 4
+    @Previewable @State var outerBorderWidth: Double = 4
+    @Previewable @State var useContainerShape: Bool = true
 
-    @Previewable @State var outerMajorAlignment: FloatingAlignment.OuterAlignment.Key = .top
-    @Previewable @State var outerMinorHorizontalAlignment: FloatingAlignment.HorizontalAlignment = .center
-    @Previewable @State var outerMinorVerticalAlignment: FloatingAlignment.OuterVerticalAlignment = .center
+    @Previewable @State var styleTraitOptions: [(
+        label: LocalizedStringKey,
+        trait: DebugGeometryModifier.Configuration.Trait,
+        enabled: Bool
+    )] = [
+        ("Inner Style",     .innerBorderStyle(.green), false),
+        ("Outer Style",     .outerBorderStyle(.brown), false),
+        ("SafeAreas Style", .safeAreasStyle(.indigo),  false),
+    ]
+
+    @Previewable @State var visibilityTraitOptions: [(
+        id: Int,
+        label: LocalizedStringKey,
+        trait: DebugGeometryModifier.Configuration.Trait,
+        enabled: Bool
+    )] = [
+        (20, "Hide Inner", .hideInnerBorder, false),
+        (21, "Hide Outer", .hideOuterBorder, false),
+    ]
 
     let defaultTraits: [DebugGeometryModifier.Configuration.Trait] = [
-        .allGeometry,
-        .caption("Caption\nwith `formatting`")
+        .caption("Caption\nwith `formatting`"),
+        .alignment(alignment),
+        .concentricCornerRadii,
+        .innerBorderWidth(innerBorderWidth),
+        .outerBorderWidth(outerBorderWidth),
     ]
 
     let makeTraits: () -> [DebugGeometryModifier.Configuration.Trait] = {
-        var traits: [DebugGeometryModifier.Configuration.Trait] = defaultTraits + [.bordersWidth(bordersWidth)]
+        var traits: [DebugGeometryModifier.Configuration.Trait] = defaultTraits
 
-        let positionTrait: DebugGeometryModifier.Configuration.Trait
-        switch positionKey {
-        case .inner:
-            positionTrait = .alignment(.inner(.init(horizontal: innerHorizontalAlignment, vertical: innerVerticalAlignment)))
-        case .outer:
-            let outerAlignment: FloatingAlignment.OuterAlignment = switch outerMajorAlignment {
-            case .top:      .top(     outerMinorHorizontalAlignment)
-            case .bottom:   .bottom(  outerMinorHorizontalAlignment)
-            case .leading:  .leading( outerMinorVerticalAlignment)
-            case .trailing: .trailing(outerMinorVerticalAlignment)
-            }
-            positionTrait = .alignment(.outer(outerAlignment))
+        let styleTraits = styleTraitOptions.compactMap { traitTuple in
+            return traitTuple.enabled
+                ? traitTuple.trait
+                : nil
         }
-        traits.append(positionTrait)
+        let visibilityTraits = visibilityTraitOptions.compactMap { traitTuple in
+            return traitTuple.enabled
+                ? traitTuple.trait
+                : nil
+        }
+        traits.append(contentsOf: styleTraits)
+        traits.append(contentsOf: visibilityTraits)
         return traits
     }
 
     let traits = makeTraits()
 
     VStack {
-        Picker("Position", selection: $positionKey, caseFormat: .rawValueCapitalized())
-            .pickerStyle(.segmented)
+        FloatingAlignmentPicker(alignment: $alignment)
 
-        switch positionKey {
-        case .inner:
-            Picker("Horizontal Alignment", selection: $innerHorizontalAlignment, caseFormat: .rawValueCapitalized())
-                .pickerStyle(.segmented)
-            Picker("Vertical Alignment", selection: $innerVerticalAlignment, caseFormat: .rawValueCapitalized())
-                .pickerStyle(.segmented)
+        LazyVGrid(
+            columns: .repeating(.flexible, count: 2),
+            alignment: .leading,
+            spacing: 4.0
+        ) {
+            ForEach($styleTraitOptions.indexed(), id: \.index) { index, $optionTuple in
+                Toggle(optionTuple.label, isOn: $optionTuple.enabled)
+            }
 
-        case .outer:
-            Picker("Outer Major Alignment", selection: $outerMajorAlignment, caseFormat: .rawValueCapitalized())
-                .pickerStyle(.segmented)
+            Section {
+                // All Views in the grid share the ids. If this group uses index as id, the
+                // collision with the above prevents these toggles from displaying.
+                // FUTURE: this grid of trait options could be a UI component for generic Traits.
+                ForEach(visibilityTraitOptions.indexed(), id: \.element.id) { index, optionTuple in
+                    Toggle(optionTuple.label, isOn: $visibilityTraitOptions[index].enabled)
+                }
+            } header: {
+                DashedDivider()
+                .padding(.vertical, 4)
+            }
 
-            switch outerMajorAlignment {
-            case .top, .bottom:
-                Picker("Horizontal Minor Alignment", selection: $outerMinorHorizontalAlignment, caseFormat: .rawValueCapitalized())
-                    .pickerStyle(.segmented)
-            case .leading, .trailing:
-                Picker("Vertical Minor Alignment", selection: $outerMinorVerticalAlignment, caseFormat: .rawValueCapitalized())
-                    .pickerStyle(.segmented)
+            Section {
+                Toggle("Container Shape", isOn: $useContainerShape)
+            } header: {
+                DashedDivider()
+                .padding(.vertical, 4)
             }
         }
+        .toggleStyle(.roundCheckmark)
+
+        Slider.captioned(
+            "Inner Border Width", value: $innerBorderWidth, in: 0...30,
+            currentValueFormat: .fractionLength(2),
+            boundsValueFormat: .arithmeticRoundedInteger)
+        Slider.captioned(
+            "Outer Border Width", value: $outerBorderWidth, in: 0...30,
+            currentValueFormat: .fractionLength(2),
+            boundsValueFormat: .arithmeticRoundedInteger)
+    }
+    .sliderThumbVisibility(.hidden)
+
+    DashedDivider()
+
+    VisibleSpacer()
+
+    PreviewContent.star(.pink.tertiary)
+    .frame(squareOf: 140)
+    .debugGeometry(traits: traits)
+    .containerShape(useContainerShape ? .roundedRect(even: 37, odd: 25) : .zeroCornerRect)
+    .safeAreaPadding(.horizontal, 40)
+    .zIndex(.one)
+
+    VisibleSpacer()
+}
+
+
+// MARK: Alignments
+
+#Preview("Alignments", traits: .fixedHeaderFooter, PreviewContent.layout) {
+    @Previewable @State var alignment: FloatingAlignment = .outerTop
+    @Previewable @State var bordersWidth: Double = 5
+    @Previewable @State var useSmallContent: Bool = false
+
+    let traits: DebugGeometryModifier.Configuration.Trait = .traits([
+        .caption("Caption\nwith `formatting`"),
+        .alignment(alignment),
+        .size, .origin
+    ])
+
+    VStack {
+        FloatingAlignmentPicker(alignment: $alignment)
 
         Slider.captioned(
             "Borders Width", value: $bordersWidth, in: 0...30,
@@ -667,81 +733,149 @@ private struct PreviewContent {
         Text("Preview text")
             .foregroundStyle(.quaternary)
             .monospaced()
-            .debugGeometry(traits: traits)
+            .debugGeometry(traits)
             .safeAreaPadding(20)
         VisibleSpacer()
     } else {
-        PreviewContent.star
-        .debugGeometry(traits: traits)
+        PreviewContent.star(.pink.tertiary)
+        .debugGeometry(traits)
         .safeAreaPadding(.init(horizontal: 100, vertical: 120))
     }
-
 }
 
 
-#Preview("Zero size", traits: .fixedHeader, PreviewContent.layout) {
-    @Previewable @State var bordersWidth: Double = 5
+// MARK: ZeroSize
+
+#Preview("ZeroSize", traits: .fixedHeader, PreviewContent.layout) {
+    @Previewable @State var useContainerShape: Bool = false
+    @Previewable @State var bordersWidth: Double = 4
     @Previewable @State var widthIndex: Double = .zero
     @Previewable @State var heightIndex: Double = .zero
     @Previewable @State var width: Double = .zero
     @Previewable @State var height: Double = .zero
 
-    let values: [Double] = Array(
-        [
-            stride(from: 0.0, to: 2.0, by: 0.1),
-            stride(from: 2.0, to: 16.0, by: 1.0),
-            stride(from: 20.0, to: 101.0, by: 10.0)
-        ]
-        .joined()
-    )
+    let values: [Double] = [
+        (0...0.9) .stride(by: 0.1),
+        (1...1.9) .stride(by: 0.2),
+        (2...15)  .stride(by: 1),
+        (20...40) .stride(by: 5)
+    ].joined().toArray
 
     VStack {
+        Toggle("Container Shape", isOn: $useContainerShape)
         Slider.captioned(
             "Line Width", value: $bordersWidth, in: 0...15,
-            valueFormat: .arithmeticRoundedInteger)
-
+            currentValueFormat: .twoFractionals,
+            boundsValueFormat: .arithmeticRoundedInteger)
         Slider(
             "Width", collection: values,
             value: $widthIndex, mapped: $width,
             currentMappedFormat: .fractionLength(1),
-            boundsMappedFormat: .fractionLength(1)
-        )
+            boundsMappedFormat: .arithmeticRoundedInteger)
         Slider(
             "Height", collection: values,
             value: $heightIndex, mapped: $height,
             currentMappedFormat: .fractionLength(1),
-            boundsMappedFormat: .fractionLength(1)
-        )
-
-        Text("Size: \(width, format: .fractionLength(1)),\(height, format: .fractionLength(1))")
+            boundsMappedFormat: .arithmeticRoundedInteger)
+        Text("Size: \(width, format: .fractionLength(1)), \(height, format: .fractionLength(1))")
             .monospaced()
     }
+    .sliderThumbVisibility(.hidden)
 
-    PreviewContent.star
-        .frame(
-            width: width,
-            height: height
+    DashedDivider()
+
+    let debugContent = PreviewContent.star(.pink.secondary)
+    .frame(size: [width, height])
+    .debugGeometry(
+        .size,
+        .alignment(.outerBottom),
+        .bordersWidth(bordersWidth)
+    )
+    .containerShape(useContainerShape ? .roundedRect(radius: 15) : .zeroCornerRect)
+    .safeAreaPadding(.init(horizontal: 40, vertical: 30))
+    .border(.gray.tertiary)
+
+    debugContent.scaledLayout(3)
+
+    DashedDivider()
+
+    debugContent
+
+}
+
+
+// MARK: OffsetRadii
+
+#Preview("OffsetRadii", traits: .fixedHeaderFooter) {
+    @Previewable @State var horizontalOffset: CGFloat = .zero
+    @Previewable @State var verticalOffset: CGFloat = .zero
+    @Previewable @State var heightSplit: CGFloat = .zero
+
+    Slider.captioned(
+        "Horizontal Offset", value: $horizontalOffset, in: -50...50,
+        currentValueFormat: .twoFractionals,
+        boundsValueFormat: .arithmeticRoundedInteger)
+    Slider.captioned(
+        "Vertical Offset", value: $verticalOffset, in: -50...50,
+        currentValueFormat: .twoFractionals,
+        boundsValueFormat: .arithmeticRoundedInteger)
+    Slider.captioned(
+        "Height Split", value: $heightSplit, in: -70...70,
+        currentValueFormat: .twoFractionals,
+        boundsValueFormat: .arithmeticRoundedInteger)
+
+    HStack {
+        Button("Reset") {
+            horizontalOffset = .zero
+            verticalOffset =   .zero
+            heightSplit =      .zero
+        }
+    }
+    .buttonStyle(.bordered)
+
+    DashedDivider()
+
+    VisibleSpacer()
+
+    RoundedPositionLayout {
+        let width: CGFloat = 200
+        let baseHeight: CGFloat = 80
+
+        VStack(spacing: 10) {
+            FilledRectangle(.gray.tertiary, size: [width, baseHeight + heightSplit])
+            .debugGeometry(
+                .height,
+                .cornerRadii,
+                .bordersWidth(2),
+                .innerBorderStyle(.orange)
+            )
+            .offset(x: horizontalOffset, y: verticalOffset)
+
+            FilledRectangle(.gray.tertiary, size: [width, baseHeight - heightSplit])
+            .debugGeometry(
+                .height,
+                .cornerRadii,
+                .bordersWidth(2),
+                .innerBorderStyle(.orange)
+            )
+            .offset(x: horizontalOffset, y: verticalOffset)
+        }
+        .padding(10)
+        .debugGeometry(
+            .cornerRadii,
+            .alignment(.outerBottomLeading),
+            .bordersWidth(2),
+            .innerBorderStyle(.yellow),
+            .innerBorderStyle(.gray.secondary)
         )
-        .debugGeometry(.bordersWidth(bordersWidth), .allGeometry, .alignment(.outerBottomLeading))
-        .safeAreaPadding(.init(horizontal: 50, vertical: 30))
-        .border(.gray.tertiary)
+        .containerShape(.roundedRect(radii: [12, 15, 27, 29]))
+    }
+
+    VisibleSpacer()
 }
 
 
-
-#Preview("SafeAreas", traits: .headerFooter(.showDividers), PreviewContent.layout) {
-    PreviewContent.star
-        .debugGeometry(.allGeometry, .outerAlignment)
-        .safeAreaPadding(.init(
-            top:      20,
-            leading:  30,
-            bottom:   40,
-            trailing: 50
-        ))
-        .border(.gray.tertiary)
-        .padding(.vertical)
-}
-
+// MARK: ColorSchemes
 
 #Preview("ColorSchemes", traits: .headerFooter(.showDividers), PreviewContent.layout) {
     let content = HStack {
@@ -775,81 +909,44 @@ private struct PreviewContent {
         Button("Increment", systemImage: "ladybug") {
             counter += 1
         }
-        .buttonStyle(.borderedProminent)
+        .buttonStyle(.popCapsule)
+        .labelStyle(.uniformIcon)
         .padding()
     }
     .debugGeometry(.allGeometry)
 }
 
 
-#Preview("Grouped Alignments", traits: PreviewContent.layout) {
-    ForEach(FloatingAlignment.HorizontalAlignment.allCases) { horizontalAlignment in
-        DashedDivider()
-        Text(horizontalAlignment.displayName, format: .capitalize)
+// MARK: CaptionAlignments
 
-        PreviewContent.star
-        .frame(size: [100, 130])
-        .overlay {
-            let alignments = FloatingAlignment.allCases(withHorizontal: horizontalAlignment)
-            ForEach(alignments) { alignment in
-                ClearRectangle()
-                .debugGeometry(
-                    .width, .caption(verbatim: alignment.hyphenatedName),
-                    .alignment(alignment)
-                )
-            }
-        }
-        .padding(.vertical, 30)
-    }
-    DashedDivider()
-}
-
-
-#Preview("Caption Alignment", traits: .fixedHeader, PreviewContent.layout) {
+#Preview("CaptionAlignments", traits: .headerFooter, PreviewContent.layout) {
     @Previewable @State var bordersWidth: Double = 5
 
     Slider.captioned(
         "Borders Width", value: $bordersWidth, in: 0...30,
-        currentValueFormat: .fractionLength(2),
+        currentValueFormat: .twoFractionals,
         boundsValueFormat: .arithmeticRoundedInteger)
 
-    ForEach(FloatingAlignment.HorizontalAlignment.allCases) { horizontalAlignment in
-        DashedDivider()
-        Text(horizontalAlignment.displayName, format: .capitalize)
-
-        PreviewContent.star(.pink.gradient.tertiary)
-        .frame(squareOf: 100)
-        .overlay {
-            let alignments = FloatingAlignment.allCases(withHorizontal: horizontalAlignment)
-            ForEach(alignments) { alignment in
-                // TODO: Maybe implement borderVisibility trait, to allow only one border to draw, but keeping caption spacing.
-//                let noBorderTrait = alignment.innerAlignment?.vertical == .center
-//                    ? DebugGeometryModifier.Configuration.Trait.empty
-//                    : .noBorders
-                ClearRectangle()
-                .debugGeometry(
-                    .caption("Ag"), .alignment(alignment),
-                    .drawsCaptionBorder, .bordersWidth(bordersWidth)
-                )
-            }
-        }
-        .debugAlignmentGuide(horizontal: horizontalAlignment.swiftAlignment, .extendedLength(50))
-        .debugAlignmentGuide(vertical: .top,    .extendedLength(100))
-        .debugAlignmentGuide(vertical: .bottom, .extendedLength(100))
-        .padding(.vertical, 20)
-    }
     DashedDivider()
-}
 
-
-
-extension Hashable {
-
-    nonisolated
-    func isEqual(toAny others: Self...) -> Bool {
-        let set = Set(others)
-        return set.contains(self)
+    PreviewContent.star(.pink.gradient.tertiary)
+    .frame(squareOf: 100)
+    .overlay {
+        ForEach(FloatingAlignment.allCases) { alignment in
+            ClearRectangle()
+            .debugGeometry(
+                .bordersWidth(bordersWidth),
+                .caption("Ag"), .alignment(alignment),
+                .drawsCaptionBorder, .clearStylesExceptOnCenter
+            )
+        }
     }
-
+    .debugAlignmentGuide(horizontal: .leading,  .extendedLength(50))
+    .debugAlignmentGuide(horizontal: .center,   .extendedLength(50))
+    .debugAlignmentGuide(horizontal: .trailing, .extendedLength(50))
+    .debugAlignmentGuide(vertical: .top,    .extendedLength(80))
+    .debugAlignmentGuide(vertical: .center, .extendedLength(80))
+    .debugAlignmentGuide(vertical: .bottom, .extendedLength(80))
+    .padding(.vertical, 40)
+    .scaledLayout(2)
 }
-

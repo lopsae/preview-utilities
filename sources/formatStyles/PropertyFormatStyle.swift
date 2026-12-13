@@ -13,7 +13,7 @@ import SwiftUI
 // has to be marked `& Sendable`. See examples here and in the `onGeometryChange<Property>(keyPath:` extension.
 
 
-/// A format style that outputs a string property retrieved through a key path.
+/// A format style that outputs a string property specified by a key path.
 ///
 /// Use this format style through the `FormatStyle` extension ``Foundation/FormatStyle/property(_:)``:
 ///
@@ -59,6 +59,7 @@ struct PropertyFormatStyle<Input: Sendable>: FormatStyle, Sendable {
     /// `PropertyFormatStyle` cannot be meaningfully encoded/decoded. This function stores a dummy
     /// value and succeeds.
     public func encode(to encoder: any Encoder) throws {
+        // TODO: Consider throwing EncodingError.invalidValue.
         var container = encoder.singleValueContainer()
         try container.encode("PropertyFormatStyle")
     }

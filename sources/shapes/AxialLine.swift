@@ -4,20 +4,26 @@
 //
 
 
-import SwiftUI
+public import SwiftUI
 
 
-/// Line drawn along the given axis, within the bounds of the view.
+/// Line drawn along a given axis, within the bounds of the view.
 ///
-/// This view size expands along the given axis, and takes the line width across.
-struct AxialLine<Style: ShapeStyle>: View {
+/// This view expands along the given axis and uses the line width as its size length across
+/// the axis. For example an horizontal line will expand horizontally, and will have a height equal
+/// to the line width specified in the line stroke style.
+///
+/// The line is always drawn strictly within the boundaries of the view. For protruding line caps
+/// the line path is shortened to keep the drawn shape bounded. If there is not enough space to draw
+/// the line within the view bounds, no line is drawn.
+public struct AxialLine<Style: ShapeStyle>: View {
 
     let axis: Axis
     let style: Style
     let strokeStyle: StrokeStyle
 
 
-    init(
+    public init(
         _ axis: Axis,
         style: Style,
         strokeStyle: StrokeStyle
@@ -27,7 +33,7 @@ struct AxialLine<Style: ShapeStyle>: View {
         self.strokeStyle = strokeStyle
     }
 
-    init(
+    public init(
         _ axis: Axis,
         style: Style,
         lineWidth: CGFloat,
@@ -44,8 +50,9 @@ struct AxialLine<Style: ShapeStyle>: View {
     }
 
 
-    var body: some View {
-        LineShape(axis, extendToEdges: strokeStyle.lineCap.extendsToEdges)
+    @_documentation(visibility: internal)
+    public var body: some View {
+        LineShape(axis, padCaps: strokeStyle.lineCap.isProtruding)
         .stroke(style, style: strokeStyle)
         .frame(length: strokeStyle.lineWidth, along: axis.orthogonal)
     }
@@ -57,30 +64,42 @@ extension AxialLine {
 
     /// Shape with a line drawn along the given axis, in the middle of its bounds.
     ///
-    /// The line path extends along the axis in the middle of the shape bounds. The start and end
-    /// points are offset half the length of the shape bounds across the given axis to accommodate
-    /// stroke styles like `CGLineCap/round` which drawing extends beyond the end of the path start
-    /// and ends. The offset allows the drawing of the stroke happens entirely within the shape
-    /// bounds.
+    /// The line path extends along the axis in the middle of the shape bounds.
     ///
-    /// To extend the line path to the edges of the shape, enable ``extendToEdges``.
+    /// When `padCaps` is enabled, the start and end points are offset half the length of the shape
+    /// bounds across the given axis to accommodate stroke styles like `CGLineCap/round` which
+    /// drawing protrudes beyond the end of the path start and end. The offset allows the drawing of
+    /// the stroke to stay bounded within the shape bounds.
+    ///
+    /// When `padCaps` is disabled, the start and end points of the line will touch the edges of the
+    /// shape bounds.
     nonisolated
     struct LineShape: Shape {
         let axis: Axis
-        let extendToEdges: Bool
+        let padCaps: Bool
 
-        init(_ axis: Axis, extendToEdges: Bool = false) {
+        init(_ axis: Axis, padCaps: Bool = false) {
             self.axis = axis
-            self.extendToEdges = extendToEdges
+            self.padCaps = padCaps
         }
 
         func path(in rect: CGRect) -> Path {
-            let halfPerpendicular = rect.size.length(along: axis.orthogonal) / 2
-            let distanceToEdge = extendToEdges ? .zero : halfPerpendicular
-            let length = rect.size.length(along: axis) - distanceToEdge * 2
+            let halfAcross = rect.size.length(along: axis.orthogonal) / 2
+            let distanceToEdge = padCaps ?  halfAcross : .zero
+            let lengthAlong = rect.size.length(along: axis)
 
-            let startPoint = CGPoint(on: axis, along: distanceToEdge, across: halfPerpendicular)
-            let endPoint = startPoint.offset(along: axis, by: length)
+            // Available length should be greater that the distance to edge. Drawing a line with a
+            // length of zero results in artifacts for certain line caps.
+            if distanceToEdge * 2 >= lengthAlong {
+                // Not enough space to fit the line.
+                return .init()
+            }
+
+            let lineLength = lengthAlong - distanceToEdge * 2
+
+            let startPoint = CGPoint(on: axis, along: distanceToEdge, across: halfAcross)
+                .adding(point: rect.origin)
+            let endPoint = startPoint.adding(lineLength, along: axis)
 
             var path = Path()
             path.move(to: startPoint)
@@ -92,49 +111,14 @@ extension AxialLine {
 }
 
 
-private extension CGPoint {
-
-    nonisolated
-    init(on axis: Axis, along: CGFloat, across: CGFloat) {
-        switch axis {
-        case .horizontal: self.init(x: along,  y: across)
-        case .vertical:   self.init(x: across, y: along)
-        }
-    }
-
-    nonisolated
-    func offset(along axis: Axis, by distance: CGFloat) -> Self {
-        switch axis {
-        case .horizontal: self.adding(x: distance)
-        case .vertical:   self.adding(y: distance)
-        }
-    }
-
-}
-
-
-private extension CGSize {
-
-    nonisolated
-    func length(along axis: Axis) -> CGFloat {
-        switch axis {
-        case .horizontal:
-            width
-        case .vertical:
-            height
-        }
-    }
-
-}
-
-
 private extension CGLineCap {
 
-    var extendsToEdges: Bool {
+    /// Indicates if the line cap extends beyond the end of the path when drawn.
+    var isProtruding: Bool {
         switch self {
-        case .butt:   true
-        case .round:  false
-        case .square: false
+        case .butt:   false
+        case .round:  true
+        case .square: true
         @unknown default: false
         }
     }
@@ -173,6 +157,8 @@ private struct PreviewContent {
 }
 
 
+// MARK: LineCaps
+
 #Preview("LineCaps", traits: .spacing(30), .fixedHeaderFooter, PreviewContent.layout) {
     let lineWidth: CGFloat = 40
     VStack(items: CGLineCap.allCases, spacing: 30) { lineCap in
@@ -192,6 +178,33 @@ private struct PreviewContent {
             alignment: .outerBottomTrailing,
             .captionStyle(.green), .borderStyle(.green.tertiary),
             .borderWidth(4)
+        )
+    }
+
+    VisibleSpacer()
+}
+
+
+// MARK: SmallSize
+
+#Preview("SmallSize", traits: .spacing(40), .fixedHeaderFooter, PreviewContent.layout) {
+    @Previewable @State var fixedLength: CGFloat = 30
+
+    Slider.captioned(
+        "Fixed Length", value: $fixedLength, in: 0...100,
+        currentValueFormat: .twoFractionals,
+        boundsValueFormat: .arithmeticRoundedInteger)
+
+    ForEach(hashing: Axis.allCases) { axis in
+        let stack = AnyLayout.stack(along: axis.orthogonal, spacing: 10)
+        stack(hashing: CGLineCap.allCases) { lineCap in
+            AxialLine(axis, style: .red, lineWidth: 30, lineCap: lineCap)
+        }
+        .frame(length: fixedLength, along: axis)
+        .floatingCaption(
+            verbatim: axis.displayName.capitalized,
+            alignment: .outerBottom, .colorStyle(.green),
+            .borderWidth(2), .size
         )
     }
 

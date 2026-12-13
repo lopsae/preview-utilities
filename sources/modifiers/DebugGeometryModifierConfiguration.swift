@@ -26,19 +26,46 @@ extension DebugGeometryModifier {
         /// The caption displayed along the geometry properties.
         var captionSource: TextSource? = nil
 
-        /// The visibility of the inner and outer borders.
-        var areBordersEnabled: Bool = true
+        /// The visibility of the inner borders.
+        var innerBorderVisibility: Visibility = .visible
 
-        /// The width of the inner and outer borders.
+        /// The width of the inner border.
         ///
         /// Defaults to `4`, a quarter of the default iOS padding.
-        var bordersWidth: CGFloat = 4
+        var innerBorderWidth: CGFloat = 4
+
+        /// The style of the inner border.
+        var innerBorderStyle: AnyShapeStyle? = nil
+
+        /// Enables the inner border to follow the container concentric corners.
+        ///
+        /// When set to `false`, the inner border is always draw as a plain rectangle ignoring
+        /// concentric rounded corners. Concentric corners radii are still displayed normally in the
+        /// debug caption.
+        var innerBorderFollowsConcentricCorners: Bool = true
+
+        /// The visibility of the outer border.
+        var outerBorderVisibility: Visibility = .visible
+
+        /// The width of the outer border.
+        ///
+        /// Defaults to `4`, a quarter of the default iOS padding.
+        var outerBorderWidth: CGFloat = 4
+
+        /// The style of the outer border.
+        var outerBorderStyle: AnyShapeStyle? = nil
+
+        /// The visibility of the safe area insets rectangles.
+        var safeAreasVisibility: Visibility = .visible
+
+        /// The style of the safe area insets rectangles.
+        var safeAreasStyle: AnyShapeStyle? = nil
 
         /// The geometry properties displayed in the debug caption.
         var geometryProperties: GeometryProperties = .empty
 
         /// The alignment of the debug caption.
-        var captionAlignment: FloatingAlignment = .inner(.topLeading)
+        var captionAlignment: FloatingAlignment = .topLeading
 
         /// Enables a border around the debug caption.
         ///
@@ -77,26 +104,32 @@ extension DebugGeometryModifier {
 
 extension DebugGeometryModifier.Configuration {
 
+    nonisolated
+    public struct GeometryProperties: OptionSet, IdentifiableShift, Sendable {
+        public let rawValue: Int
 
-    // TODO: could use IdentifiableShift
-
-    // Extends `Sendable` based in other `OptionSet`s present in SwiftUI, like `ContentShapeKinds`
-    // and `PinnedScrollableViews`.
-    struct GeometryProperties: OptionSet, Sendable {
-        let rawValue: Int
-
-        nonisolated init(rawValue: Int) {
+        nonisolated
+        public init(rawValue: Int) {
             self.rawValue = rawValue
         }
 
-        static let empty: Self =          .init(rawValue: .zero)
-        static let width: Self =          .init(shiftedBy: 0)
-        static let height: Self =         .init(shiftedBy: 1)
-        static let origin: Self =         .init(shiftedBy: 2)
-        static let safeAreaInsets: Self = .init(shiftedBy: 3)
+        public enum Shift: Int, CaseIterable, SelfIdentifiable {
+            case width = 0,
+                 height,
+                 origin,
+                 safeAreaInsets,
+                 concentricCornerRadii
+        }
+
+        static let empty:                 Self = .init(rawValue: .zero)
+        static let width:                 Self = .init(shift: .width)
+        static let height:                Self = .init(shift: .height)
+        static let origin:                Self = .init(shift: .origin)
+        static let safeAreaInsets:        Self = .init(shift: .safeAreaInsets)
+        static let concentricCornerRadii: Self = .init(shift: .concentricCornerRadii)
 
         static let size: Self = [.width, .height]
-        static let allGeometry: Self = [.width, .height, .origin, .safeAreaInsets]
+        static let allGeometry: Self = [.width, .height, .origin, .safeAreaInsets, .concentricCornerRadii]
     }
 
 }
@@ -110,7 +143,7 @@ extension DebugGeometryModifier.Configuration {
     /// Customizations that can be applied to the configuration of a `DebugGeometryModifier`.
     ///  
     /// Traits are passed to ``SwiftUICore/View/debugGeometry(_:)`` or any [sibling function](doc:debug-geometry-api#View-Extensions)
-    /// to build the [`Configuration`](doc:DebugGeometryModifier/Configuration) of a debug overlay.
+    /// to build the [`Configuration`](doc:DebugGeometryModifier/Configuration) of a geometry overlay.
     ///
     /// The traits are applied in order to a default configuration. Later traits may override
     /// earlier ones depending on the configuration each trait modifies.
@@ -118,9 +151,12 @@ extension DebugGeometryModifier.Configuration {
     ///
     /// ## Topics
     ///
-    /// ### Geometry Traits
+    /// ### Geometry Properties Traits
     /// + ``allGeometry``
     /// + ``safeAreaInsets``
+    /// + ``safeAreas``
+    /// + ``concentricCornerRadii``
+    /// + ``cornerRadii``
     /// + ``origin``
     /// + ``size``
     /// + ``height``
@@ -129,9 +165,19 @@ extension DebugGeometryModifier.Configuration {
     /// ### Visual Traits
     /// + ``visible(_:)``
     /// + ``hidden``
-    /// + ``bordersWidth(_:)``
+    /// + ``hideBorders``
     /// + ``hairline``
-    /// + ``noBorders``
+    /// + ``bordersWidth(_:)``
+    /// + ``hideInnerBorder``
+    /// + ``innerBorderWidth(_:)``
+    /// + ``innerBorderStyle(_:)``
+    /// + ``hideOuterBorder``
+    /// + ``outerBorderWidth(_:)``
+    /// + ``outerBorderStyle(_:)``
+    /// + ``ignoreConcentricCorners``
+    /// + ``followConcentricCorners``
+    /// + ``hideSafeAreas``
+    /// + ``safeAreasStyle(_:)``
     ///
     /// ### Caption Traits
     /// + ``caption(_:)``
@@ -143,8 +189,14 @@ extension DebugGeometryModifier.Configuration {
     /// ### Utility Traits
     /// + ``empty``
     /// + ``drawsCaptionBorder``
+    /// + ``clearStyles``
+    /// + ``clearStylesExceptOnCenter``
     ///
+    nonisolated
     public enum Trait: Sendable {
+
+        /// Applies the associated mutating closure.
+        case mutate(@Sendable (inout DebugGeometryModifier.Configuration) -> Void)
 
         /// Applies the associated modifier.
         case modifier(any Modifier)
@@ -155,6 +207,8 @@ extension DebugGeometryModifier.Configuration {
 
         func apply(to configuration: inout DebugGeometryModifier.Configuration) {
             switch self {
+            case .mutate(let closure):
+                closure(&configuration)
             case .modifier(let modifier):
                 modifier.update(configuration: &configuration)
             case .traits(let traits):
@@ -164,32 +218,12 @@ extension DebugGeometryModifier.Configuration {
             }
         }
 
+
         /// A trait that performs no changes.
         public static let empty: Trait = .traits([])
 
-        /// Hides all elements of the geometry overlay.
-        public static let hidden: Trait = .modifier(VisibilityModifier(isVisible: false))
 
-        /// Sets the visibility of the geometry overlay.
-        /// - Parameter isVisible: Indicates if the geometry overlay is visible.
-        public static func visible(_ isVisible: Bool) -> Trait {
-            .modifier(VisibilityModifier(isVisible: isVisible))
-        }
-
-        /// Hides the geometry overlay borders.
-        public static let noBorders: Trait = .modifier(HideBordersModifier())
-
-        /// Sets the geometry overlay borders to a width of `1`.
-        public static let hairline: Trait = .modifier(HairlineModifier())
-
-        /// Sets the inner and outer borders to the given width.
-        ///
-        /// The geometry overlay always draws with a minimal width of `1`, even if the width is set to
-        /// zero through this trait. To hide the borders use ``noBorders``.
-        /// - Parameter bordersWidth: Width of the debug overlay borders.
-        public static func bordersWidth(_ bordersWidth: CGFloat) -> Trait {
-            .modifier(BordersWidthModifier(bordersWidth: bordersWidth))
-        }
+        // MARK: Geometry Properties Traits
 
         /// Prints the width of the owner view in the debug caption.
         public static let width: Trait = .modifier(GeometryPropertiesModifier(property: .width))
@@ -203,11 +237,128 @@ extension DebugGeometryModifier.Configuration {
         /// Prints the safe area insets applied to the owner view in the debug caption.
         public static let safeAreaInsets: Trait = .modifier(GeometryPropertiesModifier(property: .safeAreaInsets))
 
+        /// Prints the safe area insets applied to the owner view in the debug caption.
+        ///
+        /// Alias of ``safeAreaInsets``.
+        public static let safeAreas: Trait = .safeAreaInsets
+
+        /// Prints the concentric corner radii applied to the owner view in the debug caption.
+        public static let concentricCornerRadii: Trait = .modifier(GeometryPropertiesModifier(property: .concentricCornerRadii))
+
+        /// Prints the concentric corner radii applied to the owner view in the debug caption.
+        ///
+        /// Alias of ``concentricCornerRadii``.
+        public static let cornerRadii: Trait = .concentricCornerRadii
+
         /// Prints the width and height of the owner view in the debug caption.
         public static let size: Trait = .modifier(GeometryPropertiesModifier(property: .size))
 
         /// Prints all supported geometry properties in the debug caption.
         public static let allGeometry: Trait = .modifier(GeometryPropertiesModifier(property: .allGeometry))
+
+
+        // MARK: Visual Traits
+
+        /// Sets the visibility of the geometry overlay.
+        ///
+        /// - Parameter isVisible: Indicates if the geometry overlay is visible.
+        public static func visible(_ isVisible: Bool) -> Trait {
+            .modifier(VisibilityModifier(isVisible: isVisible))
+        }
+
+        /// Hides all elements of the geometry overlay.
+        public static let hidden: Trait = .modifier(VisibilityModifier(isVisible: false))
+
+        /// Hides the inner and outer borders.
+        public static let hideBorders: Trait = .mutate { configuration in
+            configuration.innerBorderVisibility = .hidden
+            configuration.outerBorderVisibility = .hidden
+        }
+
+        /// Sets the inner and outer borders to a width of `1`.
+        public static let hairline: Trait = .mutate { configuration in
+            configuration.innerBorderWidth = .one
+            configuration.outerBorderWidth = .one
+        }
+
+        /// Sets the inner and outer borders to the given width.
+        ///
+        /// The geometry overlay always draws its borders with a minimal width of `1`, even if the
+        /// width is set to a lower value through this trait. To hide the borders use ``hideBorders``.
+        ///
+        /// - Parameter bordersWidth: The width of the inner and outer borders.
+        public static func bordersWidth(_ bordersWidth: CGFloat) -> Trait {
+            .mutate { configuration in
+                configuration.innerBorderWidth = bordersWidth
+                configuration.outerBorderWidth = bordersWidth
+            }
+        }
+
+        /// Hides the inner border.
+        public static let hideInnerBorder: Trait = .mutate { configuration in
+            configuration.innerBorderVisibility = .hidden
+        }
+
+        /// Sets the inner border width.
+        ///
+        /// The geometry overlay always draws its borders with a minimal width of `1`, even if the
+        /// width is set to a lower value through this trait. To hide the inner border use ``hideInnerBorder``.
+        ///
+        /// - Parameter width: The width of the inner border.
+        public static func innerBorderWidth(_ width: CGFloat) -> Trait {
+            .mutate { $0.innerBorderWidth = width }
+        }
+
+        /// Sets the inner border fill style.
+        public static func innerBorderStyle(_ style: some ShapeStyle) -> Trait {
+            .mutate { $0.innerBorderStyle = AnyShapeStyle(style) }
+        }
+
+        /// Hides the outer border.
+        public static let hideOuterBorder: Trait = .mutate { configuration in
+            configuration.outerBorderVisibility = .hidden
+        }
+
+        /// Sets the outer border width.
+        ///
+        /// The geometry overlay always draws its borders with a minimal width of `1`, even if the
+        /// width is set to a lower value through this trait. To hide the outer border use ``hideOuterBorder``.
+        ///
+        /// - Parameter width: The width of the outer border.
+        public static func outerBorderWidth(_ width: CGFloat) -> Trait {
+            .mutate { $0.outerBorderWidth = width }
+        }
+
+        /// Sets the outer border style.
+        public static func outerBorderStyle(_ style: some ShapeStyle) -> Trait {
+            .mutate { $0.outerBorderStyle = AnyShapeStyle(style) }
+        }
+
+        /// Forces the inner border to draw as a plain rectangle ignoring concentric rounded corners.
+        ///
+        /// Concentric corners radii are still displayed normally in the debug caption.
+        public static let ignoreConcentricCorners: Trait = .mutate { configuration in
+            configuration.innerBorderFollowsConcentricCorners = false
+        }
+
+        /// Enables the inner border to follow the concentric rounded corners applied to the owner
+        /// view.
+        public static let followConcentricCorners: Trait = .mutate { configuration in
+            configuration.innerBorderFollowsConcentricCorners = true
+        }
+
+        /// Hides the safe area insets rectangles.
+        public static let hideSafeAreas: Trait = .mutate { configuration in
+            configuration.safeAreasVisibility = .hidden
+        }
+
+        /// Sets the fill style of the safe area insets rectangles.
+        public static func safeAreasStyle(_ style: some ShapeStyle) -> Trait {
+            .mutate { $0.safeAreasStyle = AnyShapeStyle(style) }
+        }
+
+
+        // MARK: Caption Traits
 
         /// Prints the given localized string in the debug caption.
         /// 
@@ -245,10 +396,36 @@ extension DebugGeometryModifier.Configuration {
         /// The default outer alignment is ``FloatingAlignment/outerTopLeading``.
         public static let outerAlignment: Trait = .modifier(CaptionAlignmentModifier(alignment: .outerTopLeading))
 
+
+        // MARK: Utility Traits
+
         /// Enables drawing a border around the debug caption.
         ///
         /// Used internally for alignment visualization and debugging.
-        public static var drawsCaptionBorder: Trait { .modifier(EnableCaptionBorder()) }
+        public static let drawsCaptionBorder: Trait = .modifier(EnableCaptionBorder())
+
+        /// Sets to `clear` the fill style of the safe area inset rectangles, inner and outer
+        /// borders.
+        ///
+        /// This keeps the borders invisible, while still applying the edge spacing for the debug
+        /// caption.
+        public static let clearStyles: Trait = .mutate { configuration in
+            let clear = AnyShapeStyle(.clear)
+            configuration.innerBorderStyle = clear
+            configuration.outerBorderStyle = clear
+            configuration.safeAreasStyle   = clear
+        }
+
+        /// Applies the `clearStyles` trait, only for the `center` caption alignment.
+        ///
+        /// This trait checks the current configuration alignment, and applies the ``clearStyles``
+        /// trait if the alignment is ``FloatingAlignment/center``.
+        ///
+        /// Used internally for alignment visualization and debugging.
+        public static let clearStylesExceptOnCenter: Trait = .mutate { configuration in
+            if configuration.captionAlignment == .center { return }
+            clearStyles.apply(to: &configuration)
+        }
 
     }
 }
@@ -263,6 +440,7 @@ extension DebugGeometryModifier.Configuration {
     ///
     /// Applies an update to a geometry overlay configuration. Used by ``DebugGeometryModifier/Configuration/Trait``
     /// instances as building blocks for a configuration instance.
+    nonisolated
     public protocol Modifier: Sendable {
         func update(configuration: inout DebugGeometryModifier.Configuration)
     }
@@ -278,28 +456,6 @@ extension DebugGeometryModifier.Configuration {
         let source: TextSource
         func update(configuration: inout DebugGeometryModifier.Configuration) {
             configuration.captionSource = source
-        }
-    }
-
-    struct HideBordersModifier: Modifier {
-        func update(configuration: inout DebugGeometryModifier.Configuration) {
-            configuration.areBordersEnabled = false
-            configuration.bordersWidth = 1
-        }
-    }
-
-    struct HairlineModifier: Modifier {
-        func update(configuration: inout DebugGeometryModifier.Configuration) {
-            configuration.areBordersEnabled = true
-            configuration.bordersWidth = 1
-        }
-    }
-
-    struct BordersWidthModifier: Modifier {
-        let bordersWidth: CGFloat
-        func update(configuration: inout DebugGeometryModifier.Configuration) {
-            configuration.areBordersEnabled = true
-            configuration.bordersWidth = bordersWidth
         }
     }
 

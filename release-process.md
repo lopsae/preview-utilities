@@ -37,7 +37,7 @@ Verify build documentation:
 ```
 
 + In the documentation worktree, commit and push to a `documentation/vN.E.W` branch.
-+ Run the documentation build in GitHub for this branch. `N.E.W` documentation should be available afterwards.
++ Run the GitHub workflow `Deploy to GitHub Pages` with branch `documentation/vN.E.W`. `N.E.W` documentation should be available afterwards.
 
 
 ### Other Documents

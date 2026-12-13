@@ -1,18 +1,69 @@
 Release Notes
 =============
 
-v0.5.1
-------
-+ Publicized static properties of `String` for common strings, like `empty` and `space`.
-+ Publicized additions to `Text.Layout`.
+v0.5.2 - Debug Corner Radii & UniformSizeSymbol
+-----------------------------------------------
++ Added support to print and visualize `concentricCornerRadii` with `DebugGeometryModifier`.
++ Publicized `DebugGeometryModifier.Configuration.GeometryProperties`
++ Publicized `IdentifiableShift`.
++ Publicized `StrokeStyle.dividerDash` and `StrokeStyle.dashed`.
++ Publicized `AxialLine`.
++ Publicized `Edge/axis`.
++ Updated `DebugGeometryModifier.Configuration.GeometryProperties` to implement `IdentifiableShift`.
++ Updated `FloatingAlignedContainer` to apply `multilineTextAlignment` to its content.
++ Added `Paths.arrow`.
++ Moved `Path(crosshair:)` to `Paths.crosshair`.
++ Added `PathShape`.
++ Added `FilledRectangle`.
++ Added `PopCapsule` and `SymbolToggle`.
++ Added `PopCapsuleButtonStyle`, `PopCapsuleIconButtonStyle`, and `PopCapsuleIconLabelStyle`. 
++ Added `UniformSizeSymbol`.
++ Added `AnimationPlayback`.
++ Added `ViewTemplate`.
++ Added `ScaledLayout`, `RoundedPositionLayout`, and `CeilingSizeLayout`.
++ Added `FloatingPointFormatStyle.twoFractionals`.
++ Added `FloatingAlignmentPicker`.
++ Added `GeometryProxyFormatStyles` containing `ConcentricCornerRadiiDebugString` and `EdgeInsetsDebugString`.
++ Added `DebugGeometryModifier.Configuration.Trait/mutate` case.
++ Added `Edge/opposite`, `rotated`, and `counterRotated`.
++ Added `UniformSizeSymbolLabelStyle` and `LabelStyle.uniformIcon`.
++ Added `RoundCheckmarkToggleStyle` and `ToggleStyle.roundCheckmark`.
++ Added `Button.init(_:icon:)` and `Label.init(_:icon:)`.
++ Added `FormatStyle/then(_:)`, and `FormatStyle/capitalized`.
++ Added `String.newLine` and `tab`.
++ Added `AnyShapeStyle.if(_:then:else:)`.
++ Added `AnyLayout.stack(along:spacing:)`.
++ Added `Layout/callAsFunction(hashing:content:)`.
++ Added `SimulatorEnvironment`.
++ For `DebugGeometryModifier.Configuration`:
+    + Updated `areBordersEnabled` to `innerBorderVisibility` and `outerBorderVisibility`.
+    + Updated `bordersWidth` to `innerBorderWidth` and `outerBorderWidth`.
+    + Added `innerBorderStyle` and `outerBorderStyle`.
+    + Added `safeAreasVisibility` and `safeAreasStyle`.
++ For `DebugGeometryModifier.Configuration.Trait`:
+    + Added `hideInnerBorder`, `innerBorderWidth(_:)`, `innerBorderStyle(_:)`.
+    + Added `hideOuterBorder`, `outerBorderWidth(_:)`, `outerBorderStyle(_:)`.
+    + Added `ignoreConcentricCorners`, `followConcentricCorners`.
+    + Added `hideSafeAreas`, `safeAreasStyle(_:)`.
+    + Updated `hairline` to update only borders widths.
+    + Updated `noBorder` to update only borders visibility.
++ Updated `DebugGeometryModifier.Configuration.GeometryProperties` to implement `IdentifiableShift`.
+
+
+
+v0.5.1 - Alignment Parameter for Floating Caption
+-------------------------------------------------
+Released 2026 October 30th.
 + Added convenience initializers for `Path` to draw rectangles and crosshairs.
 + Added `alignment` parameter to `View/floatingCaption` functions.
 + Added `CaptionRectangleTrait`.
++ Added experimental `HorizontalRelativeAlignment`.
++ Publicized static properties of `String` for common strings, like `empty` and `space`.
++ Publicized additions to `Text.Layout`.
 + Removed `ZeroSpacingPreviewModifier` and `PaddingSpacingPreviewModifier`.
 + Removed deprecated `BidirectionalCollection/beforeEndIndex`.
 + Renamed `AlignmentWithDefault` to `AlignmentWithCenter`.
 + Renamed function `VStack/maxWidth` to `expandingWidth`.
-+ Added experimental `HorizontalRelativeAlignment`.
 
 
 
