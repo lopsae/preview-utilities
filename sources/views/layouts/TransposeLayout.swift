@@ -10,7 +10,7 @@ import SwiftUI
 /// A custom layout that transposes the width and height of its subviews.
 ///
 /// This layout swaps the width and height in both the size proposal sent to the subviews and the
-/// resulting size reported back to the parent. This enables the geometry of the rotated view to
+/// resulting size reported to the container view. This enables the geometry of the rotated view to
 /// participate with the layout system.
 ///
 /// This layout does not modify how the views are presented. Apply the `.rotationEffect` modifier to
@@ -192,3 +192,9 @@ private struct PreviewContent {
 
 
 
+// FIXME: Add snapshot tests for:
+// Transposed text with limited width
+// Transposed text with fixed size
+// Transposed rectangle with constrained width or heigth
+// Rectangle with height fixed inside layout, and height fixed outside layout.
+// With Width.
