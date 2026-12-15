@@ -170,16 +170,28 @@ where
 
 // MARK: - Traits
 
-// This trait implementation is an experimental configuration object solely based on an
-// enumeration, in contrast to a structure containing all properties like
+// This trait implementation is an experimental configuration object solely based on a collection of
+// enumeration values, in contrast to a structure containing all properties like
 // `DebugGeometryModifier.Configuration`.
+//
+// This approach is chosen for the following reasons:
+// + CaptionRectangle is designed to have its styles defined through generics. A configuration
+//   object cannot support generic styles, since the style would be locked to a specific type.
+// + CaptionRectangle keeps some of its configuration directly on its instance, and the traits
+//   are intended as additional modifications that can be defined through the existence of the
+//   trait, or the last value of a trait.
+//
+// In general, a ``ConfigurationTrait`` is preferable in almost all cases. This implementation is
+// kept as an example of an alternate structure.
 
 /// Customizations that can be applied to a `CaptionRectangle`.
 public enum CaptionRectangleTrait: IdentifiableCase {
 
+    // FIXME: rename to displayWidth.
     /// Prints the width of the owner view along the text caption.
     case width
 
+    // FIXME: rename to displayWidth.
     /// Prints the height of the owner view along the text caption.
     case height
 
@@ -225,14 +237,6 @@ public enum CaptionRectangleTrait: IdentifiableCase {
 
 // MARK: - Trait Collection
 
-// For case with an associated value, there needs to be a helper function to extract the last
-// value of that case. This means that traits of a given type cannot be additive or build on top
-// of each other.
-
-// The behaviour of the trait becomes either one of presence: A trait is activated if it is present
-// in the collection of traits.
-// Or by overwrite: the last present trait is the active configuration.
-
 extension Sequence where Element == CaptionRectangleTrait {
 
     func flattenTraits() -> [Element] {
@@ -246,6 +250,14 @@ extension Sequence where Element == CaptionRectangleTrait {
 
 }
 
+
+// For case with an associated value, there needs to be a helper function to extract the last
+// value of that case. This means that traits of a given type cannot be additive or build on top
+// of each other.
+
+// The behaviour of the trait becomes either one of presence: A trait is activated if it is present
+// in the collection of traits.
+// Or by overwrite: the last present trait is the active configuration.
 
 extension BidirectionalCollection where Element == CaptionRectangleTrait {
 
