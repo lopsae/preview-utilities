@@ -9,6 +9,7 @@ In Development
 
 v0.5.2 - Debug Corner Radii & UniformSizeSymbol
 -----------------------------------------------
+Released 2026 December 13th.
 + Added support to print and visualize `concentricCornerRadii` with `DebugGeometryModifier`.
 + Publicized `DebugGeometryModifier.Configuration.GeometryProperties`
 + Publicized `IdentifiableShift`.
