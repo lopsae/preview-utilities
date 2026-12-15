@@ -8,26 +8,37 @@ public import SwiftUI
 
 
 /// Rectangle view configured with stroke, fill, floating caption, and optionally fixed size.
-public struct CaptionRectangle<Fill: ShapeStyle, Stroke: ShapeStyle>: View {
-    let localizationKey: LocalizedStringKey
-    let fill: Fill
-    let stroke: Stroke
+public struct CaptionRectangle<FillStyle, StrokeStyle>: View
+where
+    FillStyle: ShapeStyle,
+    StrokeStyle: ShapeStyle
+{
+
+    let captionSource: TextSource?
+    let fill: FillStyle
+    let stroke: StrokeStyle
     let width: CGFloat?
     let height: CGFloat?
     let borderWidth: CGFloat
     let flatTraits: [CaptionRectangleTrait]
 
 
+    // FIXME: Rethink inits:
+    /// key, alignment, color, width, height, traits
+    /// verbatim
+    /// key, alignment, color, size, traits
+
+
     public init(
-        _ localizationKey: LocalizedStringKey,
-        fill: Fill = .gray.gradient.tertiary,
-        stroke: Stroke = .tertiary,
+        _ localizedKey: LocalizedStringKey,
+        fill: FillStyle = .gray.gradient.tertiary,
+        stroke: StrokeStyle = .tertiary,
         borderWidth: CGFloat = 1,
         width: CGFloat? = nil,
         height: CGFloat? = nil,
         traits: some Sequence<CaptionRectangleTrait>
     ) {
-        self.localizationKey = localizationKey
+        self.captionSource = .localizedKey(localizedKey)
         self.fill        = fill
         self.stroke      = stroke
         self.width       = width
@@ -38,47 +49,48 @@ public struct CaptionRectangle<Fill: ShapeStyle, Stroke: ShapeStyle>: View {
 
 
     public init(
-        _ localizationKey: LocalizedStringKey,
-        fill: Fill = .gray.gradient.tertiary,
-        stroke: Stroke = .tertiary,
+        _ localizedKey: LocalizedStringKey,
+        fill: FillStyle = .gray.gradient.tertiary,
+        stroke: StrokeStyle = .tertiary,
         borderWidth: CGFloat = 1,
         width: CGFloat? = nil,
         height: CGFloat? = nil,
         traits: CaptionRectangleTrait...
     ) {
         self.init(
-            localizationKey, fill: fill, stroke: stroke, borderWidth: borderWidth,
+            localizedKey, fill: fill, stroke: stroke, borderWidth: borderWidth,
             width: width, height: height, traits: traits)
     }
 
 
     public init(
-        _ localizationKey: LocalizedStringKey,
-        fill: Fill = .gray.gradient.tertiary,
-        stroke: Stroke = .tertiary,
+        _ localizedKey: LocalizedStringKey,
+        fill: FillStyle = .gray.gradient.tertiary,
+        stroke: StrokeStyle = .tertiary,
         borderWidth: CGFloat = 1,
         size: CGSize,
         traits: CaptionRectangleTrait...
     ) {
         self.init(
-            localizationKey, fill: fill, stroke: stroke, borderWidth: borderWidth,
+            localizedKey, fill: fill, stroke: stroke, borderWidth: borderWidth,
             width: size.width, height: size.height,
             traits: traits)
     }
 
 
     public init(
-        _ localizationKey: LocalizedStringKey,
+        _ localizedKey: LocalizedStringKey,
         color: Color,
         borderWidth: CGFloat = 1,
         width: CGFloat? = nil,
         height: CGFloat? = nil,
         traits: CaptionRectangleTrait...
     )
-        where Fill == AnyShapeStyle, Stroke == AnyShapeStyle
+        where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
     {
+//        let gradient =
         self.init(
-            localizationKey,
+            localizedKey,
             fill: AnyShapeStyle(color.gradient.tertiary),
             stroke: AnyShapeStyle(color.secondary),
             borderWidth: borderWidth,
@@ -87,16 +99,16 @@ public struct CaptionRectangle<Fill: ShapeStyle, Stroke: ShapeStyle>: View {
 
 
     public init(
-        _ localizationKey: LocalizedStringKey,
+        _ localizedKey: LocalizedStringKey,
         color: Color,
         borderWidth: CGFloat = 1,
         size: CGSize,
         traits: CaptionRectangleTrait...
     )
-        where Fill == AnyShapeStyle, Stroke == AnyShapeStyle
+        where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
     {
         self.init(
-            localizationKey,
+            localizedKey,
             fill: AnyShapeStyle(color.gradient.tertiary),
             stroke: AnyShapeStyle(color.secondary),
             borderWidth: borderWidth,
@@ -118,10 +130,12 @@ public struct CaptionRectangle<Fill: ShapeStyle, Stroke: ShapeStyle>: View {
                 : 2
             FloatingAlignedContainer(alignment: alignment, spacing: spacing) { alignments in
                 VStack(alignment: alignments.content.horizontal) {
-                    // TODO: Add support for verbatim and no caption. See `TextSource`.
-                    Text(localizationKey)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    // Caption.
+                    if let captionSource {
+                        captionSource.text
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    }
 
                     // TODO: Code shared with FloatingCaption and DebugGeometry. Think to DRY.
                     // Maybe a style for geometryProxy?
