@@ -1,6 +1,12 @@
 Release Notes
 =============
 
+v0.5.3 - CaptionRectangle Traits
+--------------------------------
+In Development
+
+
+
 v0.5.2 - Debug Corner Radii & UniformSizeSymbol
 -----------------------------------------------
 + Added support to print and visualize `concentricCornerRadii` with `DebugGeometryModifier`.
