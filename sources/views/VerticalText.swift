@@ -6,6 +6,8 @@
 
 import SwiftUI
 
+// FIXME: Is this still needed with transposeLayout?
+
 
 /// Experimental view that displays a vertical text, reading either upwards or downwards.
 ///
@@ -53,7 +55,8 @@ struct VerticalText: View {
 
 
     var body: some View {
-        TransposeLayout {
+        // FIXME: use direction?
+        TransposeLayout(orientation: .downward) {
             content
             .rotationEffect(direction.angle)
         }

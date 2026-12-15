@@ -173,7 +173,8 @@ private struct PreviewContent {
                 .fill(.red.secondary)
                 .frame(width: 4)
 
-                TransposeLayout {
+                // FIXME: Use transposeLayout instead.
+                TransposeLayout(orientation: .downward) {
                     Text("Leading")
                     .font(.caption)
                     .foregroundStyle(.red)

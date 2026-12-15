@@ -6,6 +6,9 @@
 
 import SwiftUI
 
+// FUTURE: Can the layout expose the firstBaseLine and lastBaseline alignments through custom
+// horizontal alignment properties?
+
 
 /// A custom layout that transposes the width and height of its subviews.
 ///
@@ -20,14 +23,17 @@ import SwiftUI
 nonisolated
 struct TransposeLayout: Layout {
 
+    // FIXME: change to isTransposed and default to true.
+    let orientation: TransposeOrientation
+
     func sizeThatFits(
         proposal: ProposedViewSize,
         subviews: Subviews,
         cache: inout ()
     ) -> CGSize {
-        let transposedProposal = proposal.transposed
+        let transposedProposal = orientation.isTransposed ? proposal.transposed : proposal
         let size = subviews.envelopingSize(for: transposedProposal)
-        return size.transposed
+        return orientation.isTransposed ? size.transposed : size
     }
 
 
@@ -37,10 +43,59 @@ struct TransposeLayout: Layout {
         subviews: Subviews,
         cache: inout ()
     ) {
-        let transposedProposal = ProposedViewSize(bounds.size.transposed)
+        let transposedSize = orientation.isTransposed ? bounds.size.transposed : bounds.size
+        let transposedProposal = ProposedViewSize(transposedSize)
         subviews.placeAll(at: bounds.centerPoint, anchor: .center, proposal: transposedProposal)
     }
 
+}
+
+
+// MARK: - View Extension
+
+
+extension View {
+
+    /// Transposes the view interaction with the layout, and applies a rotation effect.
+    func transposeLayout(_ orientation: TransposeOrientation) -> some View {
+        TransposeLayout(orientation: orientation) { self }
+            .rotationEffect(orientation.rotationAngle, anchor: .center)
+    }
+
+}
+
+
+nonisolated
+enum TransposeOrientation: CaseIterable {
+    case normal
+    case downward
+    case inverse
+    case upward
+
+    var rotationAngle: Angle {
+        switch self {
+        case .normal:   .zero
+        case .downward: .turn(1/4)
+        case .inverse:  .turn(-1/2)
+        case .upward:   .turn(-1/4)
+        }
+    }
+
+    var isTransposed: Bool {
+        switch self {
+        case .normal, .inverse:  false
+        case .upward, .downward: true
+        }
+    }
+
+    var displayName: String {
+        switch self {
+        case .normal:   "normal"
+        case .downward: "downward"
+        case .inverse:  "inverse"
+        case .upward:   "upward"
+        }
+    }
 }
 
 
@@ -75,7 +130,7 @@ private struct PreviewContent {
         currentValueFormat: .fractionLength(2),
         boundsValueFormat: .arithmeticRoundedInteger)
 
-    TransposeLayout {
+    TransposeLayout(orientation: .downward) {
         CaptionRectangle(
             "Wide", color: .brown, size: .init(width: wideWidth, height: 100),
             traits: .alignment(.topLeading))
@@ -89,7 +144,7 @@ private struct PreviewContent {
     DashedDivider()
     Text.caption("Transposed View")
 
-    TransposeLayout {
+    TransposeLayout(orientation: .downward) {
         CaptionRectangle(
             "Wide", color: .brown, size: .init(width: wideWidth, height: 100),
             traits: .alignment(.topLeading)
@@ -104,6 +159,8 @@ private struct PreviewContent {
     .maxSizeFrame()
 }
 
+
+// MARK: Text
 
 #Preview("Text", traits: .fixedHeaderFooter, PreviewContent.layout) {
     @Previewable @State var wordCount: Double = 10
@@ -133,7 +190,7 @@ private struct PreviewContent {
     VisibleSpacer()
 
     let textString = Strings.loremIpsum(words: wordCount.rounded().asInt)
-    TransposeLayout {
+    TransposeLayout(orientation: .downward) {
         Text(verbatim: textString)
     }
     .debugGeometry(.size, .alignment(.outerBottom))
@@ -144,7 +201,7 @@ private struct PreviewContent {
     DashedDivider()
     Text.caption("Transposed Text")
 
-    TransposeLayout {
+    TransposeLayout(orientation: .downward) {
         Text(verbatim: textString)
     }
     .rotationEffect(.turn(1/4))
@@ -156,6 +213,8 @@ private struct PreviewContent {
     VisibleSpacer()
 }
 
+
+// MARK: Interactive
 
 #Preview("Interactive", traits: .fixedHeaderFooter, PreviewContent.layout) {
     @Previewable @State var string: String = Strings.loremIpsum(words: 5)
@@ -175,7 +234,7 @@ private struct PreviewContent {
         }
     }
 
-    TransposeLayout {
+    TransposeLayout(orientation: .downward) {
         view
     }
     .debugGeometry(.size, .alignment(.outerBottom))
@@ -184,10 +243,50 @@ private struct PreviewContent {
     DashedDivider()
     Text.caption("Transposed Views")
 
-    TransposeLayout { view }
+    TransposeLayout(orientation: .downward) { view }
     .rotationEffect(.turn(1/4))
     .debugGeometry(.size, .alignment(.outerBottom))
     .maxSizeFrame()
+}
+
+
+// MARK: Transpose
+
+#Preview("Transpose", traits: .spacing(30)) {
+    ForEach(hashing: TransposeOrientation.allCases) { orientation in
+        Text("Sphinx of\nBlack Quartz")
+        .transposeLayout(orientation)
+        .floatingCaption(verbatim: orientation.displayName.capitalized, alignment: .outerBottomTrailing, .colorStyle(.cyan))
+    }
+    .font(.title)
+}
+
+
+#Preview("Animated", traits: .spacing(30)) {
+    @Previewable @State var orientation: TransposeOrientation = .upward
+
+    ForEach(hashing: TransposeOrientation.allCases) { targetOrientation in
+        Button(targetOrientation.displayName.capitalized) {
+            withAnimation {
+                orientation = targetOrientation
+            }
+        }
+    }
+
+    VStack {
+        Image(systemName: "rainbow")
+        HStack {
+            Image(systemName: "tortoise.fill")
+            Text("Sphinx of\nBlack Quartz")
+            .transposeLayout(orientation)
+            .floatingCaption(verbatim: orientation.displayName.capitalized, alignment: .outerTrailingUnder, .colorStyle(.cyan))
+            Image(systemName: "hare.fill")
+        }
+        Image(systemName: "mountain.2")
+    }
+
+    .font(.title)
+
 }
 
 
