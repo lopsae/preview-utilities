@@ -68,7 +68,7 @@ struct CaptionRectangleSnapshots {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
                 let stroke: Color = alignment == .center ? .pink : .clear
-                // TODO: Needs verbatim.
+                // FIXME: Needs verbatim.
                 CaptionRectangle("\(alignment.abbreviatedName)", fill: .clear, stroke: stroke, traits: .alignment(alignment))
             }
         }
@@ -77,7 +77,7 @@ struct CaptionRectangleSnapshots {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
                 let stroke: Color = alignment == .center ? .pink : .clear
-                // TODO: Needs verbatim.
+                // FIXME: Needs verbatim.
                 CaptionRectangle("\(alignment.abbreviatedName)", fill: .clear, stroke: stroke, traits: .alignment(alignment), .drawsCaptionBorder)
             }
         }
@@ -86,7 +86,7 @@ struct CaptionRectangleSnapshots {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
                 let stroke: Color = alignment == .center ? .pink : .clear
-                // TODO: Needs verbatim.
+                // FIXME: Needs verbatim.
                 CaptionRectangle("\(alignment.abbreviatedName)", fill: .clear, stroke: stroke, borderWidth: 4, traits: .alignment(alignment))
             }
         }
