@@ -19,9 +19,9 @@ where
     let captionSource: TextSource?
     let fill: FillStyle
     let stroke: StrokeStyle
-    let width: CGFloat?
-    let height: CGFloat?
+    let framing: Framing
     let flatTraits: [CaptionRectangleTrait]
+
 
     // FIXME: Rethink inits:
     /// key, alignment, color, width, height, traits
@@ -33,19 +33,18 @@ where
     // FIXME: Use framing for new inits.
     // FIXME: Deprecate older inits.
 
+    // FIXME: Add default framing value.
     public init(
         _ localizedKey: LocalizedStringKey,
         fill: FillStyle = .gray.gradient.tertiary,
         stroke: StrokeStyle = .tertiary,
-        width: CGFloat? = nil,
-        height: CGFloat? = nil,
+        frame framing: Framing,
         traits: some Sequence<CaptionRectangleTrait>
     ) {
         self.captionSource = .localizedKey(localizedKey)
         self.fill        = fill
         self.stroke      = stroke
-        self.width       = width
-        self.height      = height
+        self.framing     = framing
         self.flatTraits = traits.flattenTraits()
     }
 
@@ -54,15 +53,13 @@ where
         verbatim string: String,
         fill: FillStyle = .gray.gradient.tertiary,
         stroke: StrokeStyle = .tertiary,
-        width: CGFloat? = nil,
-        height: CGFloat? = nil,
+        frame framing: Framing,
         traits: some Sequence<CaptionRectangleTrait>
     ) {
         self.captionSource = .verbatim(string)
         self.fill        = fill
         self.stroke      = stroke
-        self.width       = width
-        self.height      = height
+        self.framing     = framing
         self.flatTraits = traits.flattenTraits()
     }
 
@@ -70,8 +67,7 @@ where
     public init(
         _ localizedKey: LocalizedStringKey,
         color: Color,
-        width: CGFloat? = nil,
-        height: CGFloat? = nil,
+        frame framing: Framing,
         traits: CaptionRectangleTrait...
     )
         where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
@@ -80,7 +76,7 @@ where
             localizedKey,
             fill: AnyShapeStyle(color.gradient.tertiary),
             stroke: AnyShapeStyle(color.secondary),
-            width: width, height: height,
+            frame: framing,
             traits: traits
         )
     }
@@ -89,8 +85,7 @@ where
     public init(
         verbatim string: String,
         color: Color,
-        width: CGFloat? = nil,
-        height: CGFloat? = nil,
+        frame framing: Framing,
         traits: CaptionRectangleTrait...
     )
         where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
@@ -99,47 +94,10 @@ where
             verbatim: string,
             fill: AnyShapeStyle(color.gradient.tertiary),
             stroke: AnyShapeStyle(color.secondary),
-            width: width, height: height,
+            frame: framing,
             traits: traits
         )
     }
-
-
-    public init(
-        _ localizedKey: LocalizedStringKey,
-        color: Color,
-        size: CGSize,
-        traits: CaptionRectangleTrait...
-    )
-        where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
-    {
-        self.init(
-            localizedKey,
-            fill: AnyShapeStyle(color.gradient.tertiary),
-            stroke: AnyShapeStyle(color.secondary),
-            width: size.width, height: size.height,
-            traits: traits
-        )
-    }
-
-
-    public init(
-        verbatim string: String,
-        color: Color,
-        size: CGSize,
-        traits: CaptionRectangleTrait...
-    )
-        where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
-    {
-        self.init(
-            verbatim: string,
-            fill: AnyShapeStyle(color.gradient.tertiary),
-            stroke: AnyShapeStyle(color.secondary),
-            width: size.width, height: size.height,
-            traits: traits
-        )
-    }
-
 
 
     // FIXME: Delete older inits:
@@ -156,8 +114,7 @@ where
         self.captionSource = .localizedKey(localizedKey)
         self.fill        = fill
         self.stroke      = stroke
-        self.width       = width
-        self.height      = height
+        self.framing = .init(width: width, height: height)
         let collectedTraits: [CaptionRectangleTrait] = [
             .borderWidth(borderWidth),
             .traits(traits)
@@ -215,6 +172,7 @@ where
     }
 
 
+    @available(*, deprecated, message: "Use initializers with `frame` parameter.")
     public init(
         _ localizedKey: LocalizedStringKey,
         color: Color,
@@ -240,7 +198,7 @@ where
         RoundedRectangle(cornerRadius: Defaults.cornerRadius)
         .fill(fill)
         .strokeBorder(stroke, lineWidth: borderWidth)
-        .frame(width: width, height: height)
+        .frame(framing: framing)
         .geometryReaderOverlay { geometry in
             let alignment = flatTraits.alignment ?? .center
             let spacing: CGFloat = alignment.key == .inner
@@ -458,31 +416,31 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
     CaptionRectangle(
         "Top Leading\nCaption",
         color: .mint,
-        size: [150, 100],
+        frame: [150, 100],
         traits: .alignment(.topLeading), .height)
 
     CaptionRectangle(
         "Bottom Trailing\nCaption",
         color: .mint,
-        size: [150, 100],
+        frame: [150, 100],
         traits: .alignment(.bottomTrailing), .height)
 
     CaptionRectangle(
         "Leading Top\nCaption",
         color: .mint,
-        size: [150, 100],
+        frame: [150, 100],
         traits: .alignment(.outerLeadingTop), .height)
 
     CaptionRectangle(
         "Trailing\nCaption",
         color: .mint,
-        size: [150, 100],
+        frame: [150, 100],
         traits: .alignment(.outerTrailing), .height)
 
     CaptionRectangle(
         "Leading Under\nCaption",
         color: .mint,
-        size: [150, 100],
+        frame: [150, 100],
         traits: .alignment(.outerLeadingUnder), .height)
 }
 
