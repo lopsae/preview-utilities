@@ -15,14 +15,6 @@ import Testing
 @Suite(.snapshotTesting)
 struct TransposedLayoutSnapshots {
 
-    // FIXME: Add snapshot tests for:
-    // Transposed text with limited width
-    // Transposed text with fixed size
-    // Transposed rectangle with constrained width or height
-    // Rectangle with height fixed inside layout, and height fixed outside layout.
-    // With Width.
-    // Snapshot multiple views.
-
     @Test func layout() {
         Snapshots.assertView("default", colorSchemes: .all) {
             TransposedLayout {
@@ -45,8 +37,8 @@ struct TransposedLayoutSnapshots {
     }
 
 
-    @Test func transposed() {
-        Snapshots.assertView("transposedText") {
+    @Test func text() {
+        Snapshots.assertView("transposed") {
             HStack(spacing: 10) {
                 Text("Sphinx of Black Quartz, Judge my Vow.")
                 .transposeLayout(.downward)
@@ -60,7 +52,7 @@ struct TransposedLayoutSnapshots {
             .border(.gray.secondary, width: 2)
         }
 
-        Snapshots.assertView("nonTransposedText") {
+        Snapshots.assertView("nonTransposed") {
             VStack(spacing: 10) {
                 Text("Sphinx of Black Quartz, Judge my Vow.")
                 .transposeLayout(.normal)
@@ -74,7 +66,7 @@ struct TransposedLayoutSnapshots {
             .border(.gray.secondary, width: 2)
         }
 
-        Snapshots.assertView("transposedFixedText") {
+        Snapshots.assertView("transposedFixed") {
             HStack(spacing: 10) {
                 Text("Sphinx of Black Quartz,\nJudge my Vow.")
                 .fixedSize()
@@ -90,7 +82,7 @@ struct TransposedLayoutSnapshots {
             .border(.gray.secondary, width: 2)
         }
 
-        Snapshots.assertView("nonTransposedFixedText") {
+        Snapshots.assertView("nonTransposedFixed") {
             VStack(spacing: 10) {
                 Text("Sphinx of Black Quartz,\nJudge my Vow.")
                 .fixedSize()
@@ -106,5 +98,11 @@ struct TransposedLayoutSnapshots {
             .border(.gray.secondary, width: 2)
         }
     }
+
+    // FIXME: Add snapshot tests for:
+    // Transposed rectangle with constrained width or height
+    // Rectangle with height fixed inside layout, and height fixed outside layout.
+    // With Width.
+    // Snapshot multiple views.
 
 }
