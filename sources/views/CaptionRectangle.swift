@@ -14,20 +14,135 @@ where
     StrokeStyle: ShapeStyle
 {
 
+    typealias Defaults = CaptionRectangleDefaults
+
     let captionSource: TextSource?
     let fill: FillStyle
     let stroke: StrokeStyle
     let width: CGFloat?
     let height: CGFloat?
-    let borderWidth: CGFloat
     let flatTraits: [CaptionRectangleTrait]
-
 
     // FIXME: Rethink inits:
     /// key, alignment, color, width, height, traits
     /// verbatim
     /// key, alignment, color, size, traits
 
+    // FIXME: Document inits.
+
+    // FIXME: Use framing for new inits.
+    // FIXME: Deprecate older inits.
+
+    public init(
+        _ localizedKey: LocalizedStringKey,
+        fill: FillStyle = .gray.gradient.tertiary,
+        stroke: StrokeStyle = .tertiary,
+        width: CGFloat? = nil,
+        height: CGFloat? = nil,
+        traits: some Sequence<CaptionRectangleTrait>
+    ) {
+        self.captionSource = .localizedKey(localizedKey)
+        self.fill        = fill
+        self.stroke      = stroke
+        self.width       = width
+        self.height      = height
+        self.flatTraits = traits.flattenTraits()
+    }
+
+
+    public init(
+        verbatim string: String,
+        fill: FillStyle = .gray.gradient.tertiary,
+        stroke: StrokeStyle = .tertiary,
+        width: CGFloat? = nil,
+        height: CGFloat? = nil,
+        traits: some Sequence<CaptionRectangleTrait>
+    ) {
+        self.captionSource = .verbatim(string)
+        self.fill        = fill
+        self.stroke      = stroke
+        self.width       = width
+        self.height      = height
+        self.flatTraits = traits.flattenTraits()
+    }
+
+
+    public init(
+        _ localizedKey: LocalizedStringKey,
+        color: Color,
+        width: CGFloat? = nil,
+        height: CGFloat? = nil,
+        traits: CaptionRectangleTrait...
+    )
+        where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
+    {
+        self.init(
+            localizedKey,
+            fill: AnyShapeStyle(color.gradient.tertiary),
+            stroke: AnyShapeStyle(color.secondary),
+            width: width, height: height,
+            traits: traits
+        )
+    }
+
+
+    public init(
+        verbatim string: String,
+        color: Color,
+        width: CGFloat? = nil,
+        height: CGFloat? = nil,
+        traits: CaptionRectangleTrait...
+    )
+        where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
+    {
+        self.init(
+            verbatim: string,
+            fill: AnyShapeStyle(color.gradient.tertiary),
+            stroke: AnyShapeStyle(color.secondary),
+            width: width, height: height,
+            traits: traits
+        )
+    }
+
+
+    public init(
+        _ localizedKey: LocalizedStringKey,
+        color: Color,
+        size: CGSize,
+        traits: CaptionRectangleTrait...
+    )
+        where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
+    {
+        self.init(
+            localizedKey,
+            fill: AnyShapeStyle(color.gradient.tertiary),
+            stroke: AnyShapeStyle(color.secondary),
+            width: size.width, height: size.height,
+            traits: traits
+        )
+    }
+
+
+    public init(
+        verbatim string: String,
+        color: Color,
+        size: CGSize,
+        traits: CaptionRectangleTrait...
+    )
+        where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
+    {
+        self.init(
+            verbatim: string,
+            fill: AnyShapeStyle(color.gradient.tertiary),
+            stroke: AnyShapeStyle(color.secondary),
+            width: size.width, height: size.height,
+            traits: traits
+        )
+    }
+
+
+
+    // FIXME: Delete older inits:
 
     public init(
         _ localizedKey: LocalizedStringKey,
@@ -43,8 +158,11 @@ where
         self.stroke      = stroke
         self.width       = width
         self.height      = height
-        self.borderWidth = borderWidth
-        self.flatTraits  = traits.flattenTraits()
+        let collectedTraits: [CaptionRectangleTrait] = [
+            .borderWidth(borderWidth),
+            .traits(traits)
+        ]
+        self.flatTraits = collectedTraits.flattenTraits()
     }
 
 
@@ -88,7 +206,6 @@ where
     )
         where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
     {
-//        let gradient =
         self.init(
             localizedKey,
             fill: AnyShapeStyle(color.gradient.tertiary),
@@ -119,7 +236,8 @@ where
 
     @_documentation(visibility: internal)
     public var body: some View {
-        RoundedRectangle(cornerRadius: SpacingDefaults.padding / 3)
+        let borderWidth: CGFloat = flatTraits.borderWidth ?? Defaults.borderWidth
+        RoundedRectangle(cornerRadius: Defaults.cornerRadius)
         .fill(fill)
         .strokeBorder(stroke, lineWidth: borderWidth)
         .frame(width: width, height: height)
@@ -137,7 +255,7 @@ where
                         .foregroundStyle(.secondary)
                     }
 
-                    // TODO: Code shared with FloatingCaption and DebugGeometry. Think to DRY.
+                    // FIXME: Code shared with FloatingCaption and DebugGeometry. Think to DRY.
                     // Maybe a style for geometryProxy?
 
                     // Width, Height, or Size.
@@ -164,6 +282,18 @@ where
             } // FloatingAlignedContainer
         } // geometryReaderOverlay
     }
+
+}
+
+
+// MARK: - Defaults
+
+
+// FIXME: Document.
+enum CaptionRectangleDefaults {
+
+    static let borderWidth: CGFloat = .one
+    static let cornerRadius: CGFloat = 16/3 // FIXME: Update to 8
 
 }
 
@@ -198,20 +328,23 @@ public enum CaptionRectangleTrait: IdentifiableCase {
     /// Aligns the caption to the given floating alignment.
     case alignment(FloatingAlignment)
 
+    // FIXME: Document.
+    case borderWidth(CGFloat)
+
     /// Enables drawing a border around the caption.
     ///
     /// Used internally for alignment visualization and debugging.
     case drawsCaptionBorder
 
     /// Applies the associated traits.
-    case traits([Self])
+    case traits(any Sequence<Self>/* [Self]*/)
 
 
     /// Enumeration to identify each trait case.
     @_documentation(visibility: internal)
     public enum Case {
         case width, height
-        case alignment
+        case alignment, borderWidth
         case drawsCaptionBorder
         case traits
     }
@@ -224,12 +357,13 @@ public enum CaptionRectangleTrait: IdentifiableCase {
         case .width:              .width
         case .height:             .height
         case .alignment:          .alignment
+        case .borderWidth:        .borderWidth
         case .drawsCaptionBorder: .drawsCaptionBorder
         case .traits:             .traits
         }
     }
 
-    /// Prints the width and height of the owner view along the text caption.
+    /// Displays the width and height of the owner view along the text caption.
     public static let size: Self = .traits([.width, .height])
 
 }
@@ -263,8 +397,17 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
 
     var alignment: FloatingAlignment? {
         let caseInstance = lastCase(.alignment)
-        if case .alignment(let alignment) = caseInstance {
-            return alignment
+        if case .alignment(let value) = caseInstance {
+            return value
+        }
+        return nil
+    }
+
+
+    var borderWidth: CGFloat? {
+        let caseInstance = lastCase(.borderWidth)
+        if case .borderWidth(let value) = caseInstance {
+            return value
         }
         return nil
     }
