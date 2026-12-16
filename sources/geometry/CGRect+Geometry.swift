@@ -9,6 +9,7 @@ public import CoreFoundation
 public import SwiftUI
 
 
+nonisolated
 extension CGRect: Pathable {
 
     // FIXME: Recheck if this need documentation.

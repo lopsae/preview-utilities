@@ -40,4 +40,38 @@ struct PathableSnapshots {
         }
     }
 
+    @Test func anyPathable() {
+        let pathables: [any Pathable] = [
+            Path(rect: .init(origin: [30, 30], size: [60, 60])),
+            [CGPoint(x: 140, y: 30), [110, 90], [170, 90], [140, 30]],
+            Segment(start: [30, 110], end: [90, 170]),
+            Segment(start: [30, 170], end: [90, 110])
+        ]
+
+        Snapshots.assertView("addPathable") {
+            PathShape { rect, path in
+                for pathable in pathables {
+                    path.addPathable(pathable)
+                }
+            }
+            .stroke(.primary, style: .solid(2))
+        }
+
+        Snapshots.assertView("addTo") {
+            PathShape { rect, path in
+                let pathables: [any Pathable] = [
+                    Path(rect: .init(origin: [30, 30], size: [60, 60])),
+                    [CGPoint(x: 140, y: 30), [110, 90], [170, 90], [140, 30]],
+                    Segment(start: [30, 110], end: [90, 170]),
+                    Segment(start: [30, 170], end: [90, 110])
+                ]
+
+                for pathable in pathables {
+                    pathable.add(to: &path)
+                }
+            }
+            .stroke(.primary, style: .solid(2))
+        }
+    }
+
 }

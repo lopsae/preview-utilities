@@ -40,6 +40,7 @@ extension Path {
 // MARK: - Pathable
 
 
+nonisolated
 extension Path: Pathable {
 
     // FIXME: Recheck if this need documentation.

@@ -9,13 +9,15 @@ public import SwiftUI
 
 // FIXME: Document.
 nonisolated
-public protocol Pathable {
+public protocol Pathable: Sendable {
 
     // FIXME: Consider if `path` could be a convenience property that calls add(to) with a new path.
     // FIXME: If implemented, Path will likely still override this function with { self }, make sure to test
     // a type erased Path as Pathable, to make sure it does not call the Pathable implementation and cause an infinite loop.
     var path: Path { get }
 
+    // returns self to allow for method chaining.
+    @discardableResult
     func add(to container: inout Path) -> Self
 
 }
