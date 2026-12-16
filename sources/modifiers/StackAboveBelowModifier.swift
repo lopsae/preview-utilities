@@ -97,26 +97,26 @@ private struct PreviewContent {
 
 
 #Preview("StackAbove", traits: .paddingSpacing, .headerFooter, PreviewContent.layout) {
-    CaptionRectangle("Parent", color: .brown, size: .square(of: 100))
+    CaptionRectangle("Parent", color: .brown, frame: .square(of: 100))
     .stackAbove {
         Text("Stacked above (default)")
     }
 
-    CaptionRectangle("Parent", color: .brown, size: .square(of: 100))
-        .stackAbove(spacing: .zero) {
+    CaptionRectangle("Parent", color: .brown, frame: .square(of: 100))
+    .stackAbove(spacing: .zero) {
         Text("Stacked above (zero)")
     }
 }
 
 
 #Preview("StackBelow", traits: .paddingSpacing, .headerFooter, PreviewContent.layout) {
-    CaptionRectangle("Parent", color: .brown, size: .square(of: 100))
+    CaptionRectangle("Parent", color: .brown, frame: .square(of: 100))
     .stackBelow {
         Text("Stacked below (default)")
     }
 
-    CaptionRectangle("Parent", color: .brown, size: .square(of: 100))
-        .stackBelow(spacing: .zero) {
+    CaptionRectangle("Parent", color: .brown, frame: .square(of: 100))
+    .stackBelow(spacing: .zero) {
         Text("Stacked below (zero)")
     }
 }

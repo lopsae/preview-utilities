@@ -56,7 +56,7 @@ private struct PreviewContent {
         currentValueFormat: .fractionLength(2),
         boundsValueFormat: .arithmeticRoundedInteger)
 
-    CaptionRectangle("Fixed Size Content", color: .pink, size: .square(of: contentLength), traits: .size)
+    CaptionRectangle("Fixed Size Content", color: .pink, frame: .square(of: contentLength), traits: .size)
     .frame(minWidth: minFrameLength, minHeight: minFrameLength, alignment: .center)
     .floatingCaption("Min Frame", .size, .colorStyle(.blue), .alignment(.bottomLeading))
     .frame(width: fixedFrameLength, height: fixedFrameLength, alignment: .center)
@@ -107,7 +107,7 @@ private struct PreviewContent {
         currentValueFormat: .fractionLength(2),
         boundsValueFormat: .arithmeticRoundedInteger)
 
-    CaptionRectangle("Fixed Size Content", color: .pink, size: .square(of: contentLength), traits: .size)
+    CaptionRectangle("Fixed Size Content", color: .pink, frame: .square(of: contentLength), traits: .size)
     .frame(minWidth: minFrameLength, maxWidth: maxFrameLength, minHeight: minFrameLength, maxHeight: maxFrameLength, alignment: .center)
     .floatingCaption("MinMax Frame", .size, .colorStyle(.blue), .alignment(.bottomLeading))
     .overlay {

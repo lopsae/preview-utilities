@@ -86,10 +86,10 @@ private struct PreviewContent {
 
     ExampleZStack {
         CaptionRectangle(
-            "Wide", color: .brown, size: .init(width: wideWidth, height: 100),
+            "Wide", color: .brown, frame: [wideWidth, 100],
             traits: .alignment(.topLeading))
         CaptionRectangle(
-            "Tall", color: .yellow, size: .init(width: 100, height: tallHeight),
+            "Tall", color: .yellow, frame: [100, tallHeight],
             traits: .alignment(.topTrailing))
     }
     .debugGeometry(.size, .alignment(.outerBottom))

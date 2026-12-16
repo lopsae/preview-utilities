@@ -71,7 +71,7 @@ private struct PreviewContent {
             .foregroundStyle(.tertiary)
 
         CaptionRectangle(
-            "Aligned to\nlast baseline", color: .teal, size: [100, 50],
+            "Aligned to\nlast baseline", color: .teal, frame: [100, 50],
             traits: .alignment(.bottomTrailing)
         ).alignmentGuide(.lastTextBaseline, moveTo: .top)
 
