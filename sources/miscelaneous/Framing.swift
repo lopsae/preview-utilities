@@ -1,0 +1,145 @@
+//
+//  PreviewUtilities
+//  Created by Maic Lopez Saenz.
+//
+
+
+import SwiftUI
+
+// TODO: replace FrameSize, and Framing in tests.
+
+
+/// Experimental structure to represent the possible frame constraints.
+///
+/// See also `FrameSize` in `FilledRectangle`, and `Framing` in Unit Tests parallel implementations.
+///
+/// One difference is that at `FrameSize` expanding is called `unconstrained` since there it is
+/// intended to signify the frame is unconstrained, irrelevant of the content.
+///
+/// Here it is labeled `expanding` since it is assumed the content will be an expanding rect.
+private struct Framing {
+
+    enum Length {
+        case fixed(CGFloat)
+        case expanding
+        case unconstrained
+
+        var lengths: (max: CGFloat?, ideal: CGFloat?, min: CGFloat?) {
+            switch self {
+            case .fixed(let value): (max: value,     ideal: value, min: value)
+            case .expanding:        (max: .infinity, ideal: nil,   min: nil)
+            case .unconstrained:    (max: nil,       ideal: nil,   min: nil)
+            }
+        }
+    }
+
+    var width: Length
+    var height: Length
+
+    init(
+        width: Length = .unconstrained,
+        height: Length = .unconstrained
+    ) {
+        self.width  = width
+        self.height = height
+    }
+
+    static func width(_ value: CGFloat) -> Self {
+        .init(width: .fixed(value))
+    }
+
+    static func height(_ value: CGFloat) -> Self {
+        .init(height: .fixed(value))
+    }
+
+    static let unconstrained:   Self = .init(width: .unconstrained, height: .unconstrained)
+    static let expandingWidth:  Self = .init(width: .expanding, height: .unconstrained)
+    static let expandingHeight: Self = .init(width: .unconstrained, height: .expanding)
+    static let expandingSize:   Self = .init(width: .expanding, height: .expanding)
+}
+
+
+private extension View {
+
+    // FIXME: Add alignment parameter.
+    func frame(framing: Framing) -> some View {
+        // FIXME: Figure out a better name.
+        let widthLengths  = framing.width.lengths
+        let heightLengths = framing.height.lengths
+
+        return self.frame(
+            minWidth: widthLengths.min,
+            idealWidth: widthLengths.ideal,
+            maxWidth: widthLengths.max,
+            minHeight: heightLengths.min,
+            idealHeight: heightLengths.ideal,
+            maxHeight: heightLengths.max,
+            alignment: .center
+        )
+    }
+
+}
+
+
+#Preview("Default", traits: .spacing(20)) {
+    HStack {
+        Rectangle()
+        .fill(.yellow)
+        .frame(framing: .width(40))
+        .frame(width: 100, height: 100)
+        .floatingCaption("Fixed Width", alignment: .outerBottomTrailing, .colorStyle(.brown))
+
+        Rectangle()
+        .fill(.yellow)
+        .frame(framing: .height(40))
+        .frame(width: 100, height: 100)
+        .floatingCaption("Fixed Height", alignment: .outerBottomTrailing, .colorStyle(.brown))
+
+        Rectangle()
+        .fill(.yellow)
+        .frame(framing: .unconstrained)
+        .frame(width: 100, height: 100)
+        .floatingCaption("Unconstrained", alignment: .outerBottomTrailing, .colorStyle(.brown))
+    }
+
+    HStack {
+        Text(Strings.sphinxOfBlackQuartz.capitalized)
+        .border(.yellow.secondary)
+        .frame(framing: .width(40))
+        .frame(width: 100, height: 100)
+        .floatingCaption("Fixed Width", alignment: .outerBottomTrailing, .colorStyle(.brown))
+
+        Text(Strings.sphinxOfBlackQuartz.capitalized)
+        .border(.yellow.secondary)
+        .frame(framing: .height(40))
+        .frame(width: 100, height: 100)
+        .floatingCaption("Fixed Height", alignment: .outerBottomTrailing, .colorStyle(.brown))
+
+        Text(Strings.sphinxOfBlackQuartz.capitalized)
+        .border(.yellow.secondary)
+        .frame(framing: .unconstrained)
+        .frame(width: 100, height: 100)
+        .floatingCaption("Unconstrained", alignment: .outerBottomTrailing, .colorStyle(.brown))
+    }
+
+    Text("Sphinx of Black Quartz")
+    .border(.yellow.secondary)
+    .frame(framing: .expandingWidth)
+    .border(.orange)
+    .frame(width: 300, height: 100)
+    .floatingCaption("Expanding Width", alignment: .outerBottomTrailing, .colorStyle(.brown))
+
+    Text("Sphinx of Black Quartz")
+    .border(.yellow.secondary)
+    .frame(framing: .expandingHeight)
+    .border(.orange)
+    .frame(width: 300, height: 100)
+    .floatingCaption("Expanding Height", alignment: .outerBottomTrailing, .colorStyle(.brown))
+
+    Text("Sphinx of Black Quartz")
+    .border(.yellow.secondary)
+    .frame(framing: .expandingSize)
+    .border(.orange)
+    .frame(width: 300, height: 100)
+    .floatingCaption("Expanding Size", alignment: .outerBottomTrailing, .colorStyle(.brown))
+}
