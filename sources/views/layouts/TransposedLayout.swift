@@ -4,11 +4,12 @@
 //
 
 
-import SwiftUI
+public import SwiftUI
 
 // FUTURE: Can the layout expose the firstBaseLine and lastBaseline alignments through custom
 // horizontal alignment properties?
 
+// FIXME: Update docs.
 
 /// A custom layout that transposes the width and height of its subviews.
 ///
@@ -21,15 +22,15 @@ import SwiftUI
 ///
 /// The subviews are arranged in the same manner as a centered `ZStack`.
 nonisolated
-struct TransposedLayout: Layout {
+public struct TransposedLayout: Layout {
 
     let isTransposed: Bool
 
-    init(isTransposed: Bool = true) {
+    public init(isTransposed: Bool = true) {
         self.isTransposed = isTransposed
     }
 
-    func sizeThatFits(
+    public func sizeThatFits(
         proposal: ProposedViewSize,
         subviews: Subviews,
         cache: inout ()
@@ -40,7 +41,7 @@ struct TransposedLayout: Layout {
     }
 
 
-    func placeSubviews(
+    public func placeSubviews(
         in bounds: CGRect,
         proposal: ProposedViewSize,
         subviews: Subviews,
@@ -60,7 +61,7 @@ struct TransposedLayout: Layout {
 extension View {
 
     /// Transposes the view layout negotiations, and applies a rotation effect.
-    func transposeLayout(_ orientation: TransposeOrientation) -> some View {
+    public func transposeLayout(_ orientation: TransposeOrientation) -> some View {
         TransposedLayout(isTransposed: orientation.isTransposed) {
             self
         }.rotationEffect(orientation.rotationAngle, anchor: .center)
@@ -69,15 +70,16 @@ extension View {
 }
 
 
+// FIXME: Document.
 nonisolated
-enum TransposeOrientation: String, CaseIterable, SelfIdentifiable {
+public enum TransposeOrientation: String, CaseIterable, SelfIdentifiable, Sendable {
 
     case normal
     case downward
     case inverse
     case upward
 
-    var rotationAngle: Angle {
+    public var rotationAngle: Angle {
         switch self {
         case .normal:   .zero
         case .downward: .turn(1/4)
@@ -86,14 +88,14 @@ enum TransposeOrientation: String, CaseIterable, SelfIdentifiable {
         }
     }
 
-    var isTransposed: Bool {
+    public var isTransposed: Bool {
         switch self {
         case .normal, .inverse:  false
         case .upward, .downward: true
         }
     }
 
-    var displayName: String { rawValue }
+    public var displayName: String { rawValue }
 }
 
 
