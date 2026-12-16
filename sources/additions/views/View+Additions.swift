@@ -10,6 +10,7 @@ public import SwiftUI
 
 // MARK: - Frame Extensions
 
+// FIXME: Rename functions to expanding..., deprecate previous functions.
 
 extension View {
 

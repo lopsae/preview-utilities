@@ -385,7 +385,7 @@ private struct PreviewContent {
             .buttonStyle(.borderedProminent)
             .labelStyle(.iconOnly)
 
-            // TODO: Bring specialized Button(icon) init from separate project.
+            // FIXME: Bring specialized Button(icon) init from separate project.
             Button(action: {}) {
                 Label(title: { Text("Offcenter") }, icon: { Image(.moduleCatalog(.envelopeOffcenterBadgeTopTrailing)) } )
             }

@@ -41,6 +41,8 @@ private struct ScaledLayout: Layout {
 
 extension View {
 
+    // FIXME: rename to scaleLayout.
+
     /// Scales the view and makes it occupy its scaled size in layout.
     func scaledLayout(_ scale: CGFloat) -> some View {
         ScaledLayout(scale: scale) {
