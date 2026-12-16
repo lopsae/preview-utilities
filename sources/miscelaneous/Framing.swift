@@ -4,9 +4,11 @@
 //
 
 
-import SwiftUI
+public import SwiftUI
 
 // FIXME: replace FrameSize, and Framing in tests.
+// FIXME: Document.
+// FIXME: Publicize inits and accessors.
 
 
 /// Experimental structure to represent the possible frame constraints.
@@ -17,12 +19,16 @@ import SwiftUI
 /// intended to signify the frame is unconstrained, irrelevant of the content.
 ///
 /// Here it is labeled `expanding` since it is assumed the content will be an expanding rect.
-private struct Framing {
+public struct Framing {
 
     enum Length {
         case fixed(CGFloat)
         case expanding
         case unconstrained
+
+        init(_ value: CGFloat?) {
+            self = value.map { .fixed($0) } ?? .unconstrained
+        }
 
         var lengths: (max: CGFloat?, ideal: CGFloat?, min: CGFloat?) {
             switch self {
@@ -44,12 +50,28 @@ private struct Framing {
         self.height = height
     }
 
+    init(
+        width: CGFloat?,
+        height: CGFloat?
+    ) {
+        self.width  = .init(width)
+        self.height = .init(height)
+    }
+
     static func width(_ value: CGFloat) -> Self {
         .init(width: .fixed(value))
     }
 
     static func height(_ value: CGFloat) -> Self {
         .init(height: .fixed(value))
+    }
+
+    static func size(_ value: CGSize) -> Self {
+        .init(width: .fixed(value.width), height: .fixed(value.height))
+    }
+
+    static func square(of value: CGFloat) -> Self {
+        .size(.square(of: value))
     }
 
     static let unconstrained:   Self = .init(width: .unconstrained, height: .unconstrained)
@@ -59,7 +81,29 @@ private struct Framing {
 }
 
 
-private extension View {
+extension Framing: ExpressibleByArrayLiteral {
+
+    /// Creates a fixed size framing from a two-element array literal.
+    ///
+    /// Uses the first element of the array as the _width_ fixed length, and the second as _height_.
+    ///
+    /// - Parameter elements: A two-element array literal containing the framing fixed lengths.
+    ///
+    /// - Note:
+    /// The array literal **must** contain two elements; otherwise the call will trigger a
+    /// precondition failure.
+    public init(arrayLiteral elements: CGFloat...) {
+        precondition(
+            elements.count == 2,
+            "Framing expressed as an array literal must have exactly 2 elements: \(elements)"
+        )
+        self.init(width: .fixed(elements[0]), height: .fixed(elements[1]))
+    }
+
+}
+
+
+extension View {
 
     // FIXME: Add alignment parameter.
     func frame(framing: Framing) -> some View {
@@ -79,6 +123,12 @@ private extension View {
     }
 
 }
+
+
+// MARK: - Previews
+
+
+// FIXME: Add snapshots based in these previews.
 
 
 #Preview("Default", traits: .spacing(20)) {
