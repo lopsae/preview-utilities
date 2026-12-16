@@ -96,6 +96,9 @@ public enum TransposeOrientation: String, CaseIterable, SelfIdentifiable, Sendab
     }
 
     public var displayName: String { rawValue }
+
+    public static let allTransposed: [Self] = [.downward, .upward]
+    public static let allNonTransposed: [Self] = [.normal, .inverse]
 }
 
 

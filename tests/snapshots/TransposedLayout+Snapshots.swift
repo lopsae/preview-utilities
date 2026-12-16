@@ -4,7 +4,7 @@
 //
 
 
-//@_spi(ItemStacks)
+@_spi(ItemStacks)
 import PreviewUtilities
 
 import SwiftUI
@@ -37,7 +37,7 @@ struct TransposedLayoutSnapshots {
     }
 
 
-    @Test func text() {
+    @Test func texts() {
         Snapshots.assertView("transposed") {
             HStack(spacing: 10) {
                 Text("Sphinx of Black Quartz, Judge my Vow.")
@@ -95,6 +95,30 @@ struct TransposedLayoutSnapshots {
                 .border(.yellow.secondary, width: 2)
             }
             .frame(size: .square(of: 150))
+            .border(.gray.secondary, width: 2)
+        }
+    }
+
+    @Test func rects() {
+        Snapshots.assertView("transposedExpandingWidth") {
+            HStack(items: TransposeOrientation.allTransposed, spacing: 10) { orientation in
+                Rectangle()
+                .fill(.yellow)
+                .frame(height: 40)
+                .transposeLayout(orientation)
+            }
+            .frame(size: .square(of: 120))
+            .border(.gray.secondary, width: 2)
+        }
+
+        Snapshots.assertView("transposedExpandingHeight") {
+            VStack(items: TransposeOrientation.allTransposed, spacing: 10) { orientation in
+                Rectangle()
+                .fill(.yellow)
+                .frame(width: 40)
+                .transposeLayout(orientation)
+            }
+            .frame(size: .square(of: 120))
             .border(.gray.secondary, width: 2)
         }
     }
