@@ -10,7 +10,10 @@ public import SwiftUI
 
 
 extension CGRect: Pathable {
-    var path: Path { Path(self) }
+
+    // FIXME: Recheck if this need documentation.
+    public var path: Path { Path(self) }
+
 }
 
 

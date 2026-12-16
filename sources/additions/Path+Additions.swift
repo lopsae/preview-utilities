@@ -26,20 +26,34 @@ extension Path {
 
 extension Path {
 
-    nonisolated
-    mutating func addPath(_ pathable: some Pathable) {
-        addPath(pathable.path)
+    /// Creates a path containing a rectangle.
+    ///
+    /// Equivalent to `Path(_:CGRect)` with a labeled parameter.
+    @inlinable nonisolated
+    public init(rect: CGRect) {
+        self.init(rect)
     }
+
+}
+
+
+// MARK: - Pathable
+
+
+extension Path: Pathable {
+
+    // FIXME: Recheck if this need documentation.
+    public var path: Path { self }
 
 }
 
 
 extension Path {
 
-    /// Creates a path containing a rectangle.
-    @inlinable nonisolated
-    public init(rect: CGRect) {
-        self.init(rect)
+    // FIXME: Document.
+    nonisolated
+    public mutating func addPathable(_ pathable: some Pathable) {
+        addPath(pathable.path)
     }
 
 }

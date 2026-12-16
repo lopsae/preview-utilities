@@ -6,7 +6,7 @@
 
 public import CoreFoundation
 public import GeometryAdditions
-import SwiftUI
+public import SwiftUI
 
 
 extension CGPoint {
@@ -37,7 +37,8 @@ extension CGPoint {
 nonisolated
 extension Array: Pathable where Element == CGPoint {
 
-    var path: Path {
+    // FIXME: Recheck if this need documentation.
+    public var path: Path {
         .init { path in add(to: &path) }
     }
 
@@ -46,7 +47,7 @@ extension Array: Pathable where Element == CGPoint {
     /// The first point is used to begin a new subpath, and the rest to add lines. The new subpath
     /// is not closed nor ended.
     @discardableResult
-    func add(to container: inout Path) -> Array<CGPoint> {
+    public func add(to container: inout Path) -> Array<CGPoint> {
         guard let firstPoint = first else { return self }
 
         container.move(to: firstPoint)
@@ -65,7 +66,7 @@ extension Path {
     /// The first point is used to begin a new subpath, and the rest to add lines.
     nonisolated
     mutating func addPath(points: CGPoint...) {
-        addPath(points)
+        addPathable(points)
     }
 
 }

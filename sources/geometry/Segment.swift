@@ -34,12 +34,15 @@ public struct Segment {
 
 nonisolated
 extension Segment: Pathable {
-    var path: Path {
+
+    // FIXME: Recheck if this need documentation.
+    public var path: Path {
         .init { path in
             path.move(to: start)
             path.addLine(to: end)
         }
     }
+
 }
 
 

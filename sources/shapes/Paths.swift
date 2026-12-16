@@ -29,8 +29,8 @@ extension Paths {
         return .init { path in
             let hSegment = point.adding(x: -length).segmentToOffset(x: length*2)
             let vSegment = point.adding(y: -length).segmentToOffset(y: length*2)
-            path.addPath(hSegment)
-            path.addPath(vSegment)
+            path.addPathable(hSegment)
+            path.addPathable(vSegment)
         }
 
     }
