@@ -105,6 +105,15 @@ struct TransposedLayoutSnapshots {
                 Rectangle()
                 .fill(.yellow)
                 .frame(height: 40)
+                .overlay { Text.caption("expanding width") }
+                .overlayPath(stroke: .orange, strokeStyle: .solid(2)) { rect, path in
+                    path.addPath(
+                        Paths.arrow(tip: rect.leadingCenterPoint, towards: .leading, size: .square(of: 10))
+                    )
+                    path.addPath(
+                        Paths.arrow(tip: rect.trailingCenterPoint, towards: .trailing, size: .square(of: 10))
+                    )
+                }
                 .transposeLayout(orientation)
             }
             .frame(size: .square(of: 120))
@@ -116,6 +125,18 @@ struct TransposedLayoutSnapshots {
                 Rectangle()
                 .fill(.yellow)
                 .frame(width: 40)
+                .overlay {
+                    Text.caption("expanding height")
+                    .transposeLayout(.upward)
+                }
+                .overlayPath(stroke: .orange, strokeStyle: .solid(2)) { rect, path in
+                    path.addPath(
+                        Paths.arrow(tip: rect.topCenterPoint, towards: .top, size: .square(of: 10))
+                    )
+                    path.addPath(
+                        Paths.arrow(tip: rect.bottomCenterPoint, towards: .bottom, size: .square(of: 10))
+                    )
+                }
                 .transposeLayout(orientation)
             }
             .frame(size: .square(of: 120))
@@ -128,5 +149,43 @@ struct TransposedLayoutSnapshots {
     // Rectangle with height fixed inside layout, and height fixed outside layout.
     // With Width.
     // Snapshot multiple views.
+
+}
+
+
+// FIXME: Move to library.
+extension View {
+
+    func overlayPath<FillShapeStyle, StrokeShapeStyle>(
+        fill: FillShapeStyle = .clear,
+        stroke: StrokeShapeStyle = .clear,
+        strokeStyle: StrokeStyle = .init(),
+        pathMutator: @escaping PathShape.PathMutator
+    ) -> some View
+    where
+        FillShapeStyle: ShapeStyle,
+        StrokeShapeStyle: ShapeStyle
+    {
+        self.overlay {
+            PathShape(pathMutator: pathMutator)
+            .fill(fill)
+            .stroke(stroke, style: strokeStyle)
+        }
+    }
+}
+
+
+// FIXME: Move to library.
+extension StrokeStyle {
+
+    static var solid: Self { .solid() }
+    static func solid(
+        _ width: CGFloat = .one,
+        cap: CGLineCap = .butt,
+        join: CGLineJoin = .miter,
+        miterLimit: CGFloat = 10
+    ) -> Self {
+        .init(lineWidth: width, lineCap: cap, lineJoin: join, miterLimit: miterLimit)
+    }
 
 }
