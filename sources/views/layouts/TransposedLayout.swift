@@ -272,11 +272,3 @@ private struct PreviewContent {
     .debugGeometry(.size, .alignment(.outerTrailingBottom))
     .maxSizeFrame()
 }
-
-
-// FIXME: Add snapshot tests for:
-// Transposed text with limited width
-// Transposed text with fixed size
-// Transposed rectangle with constrained width or height
-// Rectangle with height fixed inside layout, and height fixed outside layout.
-// With Width.
