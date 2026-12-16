@@ -118,13 +118,13 @@ private struct PreviewContent {
         currentValueFormat: .fractionLength(2),
         boundsValueFormat: .arithmeticRoundedInteger)
     Slider.captioned(
-        "Tall Heigth",
+        "Tall Height",
         value: $tallHeight,
         in: 0...400,
         currentValueFormat: .fractionLength(2),
         boundsValueFormat: .arithmeticRoundedInteger)
 
-    TransposeLayout(orientation: .downward) {
+    let view = Group {
         CaptionRectangle(
             "Wide", color: .brown, size: .init(width: wideWidth, height: 100),
             traits: .alignment(.topLeading))
@@ -132,23 +132,15 @@ private struct PreviewContent {
             "Tall", color: .yellow, size: .init(width: 100, height: tallHeight),
             traits: .alignment(.topTrailing))
     }
+
+    TransposeLayout(orientation: .downward) { view }
     .debugGeometry(.size, .alignment(.outerBottom))
     .maxSizeFrame()
 
     DashedDivider()
     Text.caption("Transposed View")
 
-    TransposeLayout(orientation: .downward) {
-        CaptionRectangle(
-            "Wide", color: .brown, size: .init(width: wideWidth, height: 100),
-            traits: .alignment(.topLeading)
-        )
-        CaptionRectangle(
-            "Tall", color: .yellow, size: .init(width: 100, height: tallHeight),
-            traits: .alignment(.topTrailing)
-        )
-    }
-    .rotationEffect(.turn(1/4))
+    view.transposeLayout(.downward)
     .debugGeometry(.size, .alignment(.outerBottom))
     .maxSizeFrame()
 }
@@ -184,9 +176,9 @@ private struct PreviewContent {
     VisibleSpacer()
 
     let textString = Strings.loremIpsum(words: wordCount.rounded().asInt)
-    TransposeLayout(orientation: .downward) {
-        Text(verbatim: textString)
-    }
+    let view = Text(verbatim: textString)
+
+    TransposeLayout(orientation: .downward) { view }
     .debugGeometry(.size, .alignment(.outerBottom))
     .frame(size: [fixedWidth, fixedHeight])
     .border(.gray.tertiary, width: 2)
@@ -195,52 +187,13 @@ private struct PreviewContent {
     DashedDivider()
     Text.caption("Transposed Text")
 
-    TransposeLayout(orientation: .downward) {
-        Text(verbatim: textString)
-    }
-    .rotationEffect(.turn(1/4))
+    view.transposeLayout(.downward)
     .debugGeometry(.size, .alignment(.outerBottom))
     .frame(size: [fixedWidth, fixedHeight])
     .border(.gray.tertiary, width: 2)
     .expandingWidthFrame(height: 200)
 
     VisibleSpacer()
-}
-
-
-// MARK: Interactive
-
-#Preview("Interactive", traits: .fixedHeaderFooter, PreviewContent.layout) {
-    @Previewable @State var string: String = Strings.loremIpsum(words: 5)
-
-    PreviewCaption("""
-        `.rotationEffect` actually rotates the hit-testing areas of the rotated content. Text views
-        and buttons behave correctly when transposed and rotated.
-        """)
-
-    let view = Group {
-        HStack {
-            TextField("Text Field", text: $string)
-            Button("Button", systemImage: "ladybug") {
-                print("Button tapped")
-            }
-            .buttonStyle(.borderedProminent)
-        }
-    }
-
-    TransposeLayout(orientation: .downward) {
-        view
-    }
-    .debugGeometry(.size, .alignment(.outerBottom))
-    .maxSizeFrame()
-
-    DashedDivider()
-    Text.caption("Transposed Views")
-
-    TransposeLayout(orientation: .downward) { view }
-    .rotationEffect(.turn(1/4))
-    .debugGeometry(.size, .alignment(.outerBottom))
-    .maxSizeFrame()
 }
 
 
@@ -255,6 +208,8 @@ private struct PreviewContent {
     .font(.title)
 }
 
+
+// MARK: Animated
 
 #Preview("Animated", traits: .paddingSpacing, .fixedHeaderFooter) {
     @Previewable @State var orientation: TransposeOrientation = .upward
@@ -281,6 +236,36 @@ private struct PreviewContent {
     VisibleSpacer()
 }
 
+
+// MARK: Interactive
+
+#Preview("Interactive", traits: .fixedHeaderFooter, PreviewContent.layout) {
+    @Previewable @State var string: String = Strings.loremIpsum(words: 5)
+
+    PreviewCaption("""
+        `.rotationEffect` actually rotates the hit-testing areas of the rotated content. Text views
+        and buttons behave correctly when transposed and rotated.
+        """)
+
+    let view = HStack {
+        TextField("Text Field", text: $string)
+        Button("Button", systemImage: "ladybug") {
+            print("Button tapped")
+        }
+        .buttonStyle(.popCapsule)
+    }
+
+    TransposeLayout(orientation: .downward) { view }
+    .debugGeometry(.size, .alignment(.bottom))
+    .maxSizeFrame()
+
+    DashedDivider()
+    Text.caption("Transposed Views")
+
+    view.transposeLayout(.downward)
+    .debugGeometry(.size, .alignment(.outerTrailingBottom))
+    .maxSizeFrame()
+}
 
 
 // FIXME: Add snapshot tests for:
