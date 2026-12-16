@@ -23,17 +23,20 @@ import SwiftUI
 nonisolated
 struct TransposedLayout: Layout {
 
-    // FIXME: change to isTransposed and default to true.
-    let orientation: TransposeOrientation
+    let isTransposed: Bool
+
+    init(isTransposed: Bool = true) {
+        self.isTransposed = isTransposed
+    }
 
     func sizeThatFits(
         proposal: ProposedViewSize,
         subviews: Subviews,
         cache: inout ()
     ) -> CGSize {
-        let transposedProposal = orientation.isTransposed ? proposal.transposed : proposal
+        let transposedProposal = isTransposed ? proposal.transposed : proposal
         let size = subviews.envelopingSize(for: transposedProposal)
-        return orientation.isTransposed ? size.transposed : size
+        return isTransposed ? size.transposed : size
     }
 
 
@@ -43,7 +46,7 @@ struct TransposedLayout: Layout {
         subviews: Subviews,
         cache: inout ()
     ) {
-        let transposedSize = orientation.isTransposed ? bounds.size.transposed : bounds.size
+        let transposedSize = isTransposed ? bounds.size.transposed : bounds.size
         let transposedProposal = ProposedViewSize(transposedSize)
         subviews.placeAll(at: bounds.centerPoint, anchor: .center, proposal: transposedProposal)
     }
@@ -56,10 +59,11 @@ struct TransposedLayout: Layout {
 
 extension View {
 
-    /// Transposes the view interaction with the layout, and applies a rotation effect.
+    /// Transposes the view layout negotiations, and applies a rotation effect.
     func transposeLayout(_ orientation: TransposeOrientation) -> some View {
-        TransposedLayout(orientation: orientation) { self }
-            .rotationEffect(orientation.rotationAngle, anchor: .center)
+        TransposedLayout(isTransposed: orientation.isTransposed) {
+            self
+        }.rotationEffect(orientation.rotationAngle, anchor: .center)
     }
 
 }
@@ -133,7 +137,7 @@ private struct PreviewContent {
             traits: .alignment(.topTrailing))
     }
 
-    TransposedLayout(orientation: .downward) { view }
+    TransposedLayout { view }
     .debugGeometry(.size, .alignment(.outerBottom))
     .maxSizeFrame()
 
@@ -178,7 +182,7 @@ private struct PreviewContent {
     let textString = Strings.loremIpsum(words: wordCount.rounded().asInt)
     let view = Text(verbatim: textString)
 
-    TransposedLayout(orientation: .downward) { view }
+    TransposedLayout { view }
     .debugGeometry(.size, .alignment(.outerBottom))
     .frame(size: [fixedWidth, fixedHeight])
     .border(.gray.tertiary, width: 2)
@@ -255,7 +259,7 @@ private struct PreviewContent {
         .buttonStyle(.popCapsule)
     }
 
-    TransposedLayout(orientation: .downward) { view }
+    TransposedLayout { view }
     .debugGeometry(.size, .alignment(.bottom))
     .maxSizeFrame()
 

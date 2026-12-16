@@ -56,7 +56,7 @@ struct VerticalText: View {
 
     var body: some View {
         // FIXME: use direction?
-        TransposedLayout(orientation: .downward) {
+        TransposedLayout {
             content
             .rotationEffect(direction.angle)
         }
