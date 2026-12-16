@@ -12,9 +12,10 @@ import Testing
 
 
 @MainActor
+@Suite(.snapshotTesting)
 struct DashedDividerSnapshots {
 
-    @Test(.snapshotTesting) func lineWidth() {
+    @Test func lineWidth() {
         Snapshots.assertView("defaults", colorSchemes: .all) {
             ZStack {
                 VStack(spacing: 10) {
