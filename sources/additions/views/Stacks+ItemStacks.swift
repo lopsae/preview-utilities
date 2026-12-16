@@ -125,20 +125,20 @@ private struct PreviewContent {
 #Preview("HStack", traits: .headerFooter, PreviewContent.layout) {
     VStack {
         HStack(0...2, id: \.self) { index in
-            CaptionRectangle("Item \(index)", color: .green, size: .square(of: 50))
+            CaptionRectangle("Item \(index)", color: .green, frame: .square(of: 80))
         }
 
         DashedDivider()
 
         HStack(items: 3...6, spacing: .zero) { index in
-            CaptionRectangle("Item \(index)", color: .green, size: .square(of: 50))
+            CaptionRectangle("Item \(index)", color: .green, frame: .square(of: 80))
         }
 
         DashedDivider()
 
         HStack((7...9).enumerated(), id: \.offset, alignment: .bottom) { offset, element in
-            let height: CGFloat = 50+10*offset.asDouble
-            CaptionRectangle("Item \(element)", color: .green, size: [50, height])
+            let height: CGFloat = 80 + 20*offset.asDouble
+            CaptionRectangle("Item \(element)", color: .green, frame: [80, height])
         }
     }
 }
@@ -147,20 +147,20 @@ private struct PreviewContent {
 #Preview("VStack", traits: .headerFooter, PreviewContent.layout) {
     HStack {
         VStack(0...2, id: \.self) { index in
-            CaptionRectangle("Item \(index)", color: .green, size: .square(of: 50))
+            CaptionRectangle("Item \(index)", color: .green, frame: .square(of: 80))
         }
 
         DashedDivider(axis: .vertical)
 
         VStack(items: 3...6, spacing: .zero) { index in
-            CaptionRectangle("Item \(index)", color: .green, size: .square(of: 50))
+            CaptionRectangle("Item \(index)", color: .green, frame: .square(of: 80))
         }
 
         DashedDivider(axis: .vertical)
 
         VStack((7...9).enumerated(), id: \.offset, alignment: .trailing) { offset, element in
-            let width: CGFloat = 50+10*offset.asDouble
-            CaptionRectangle("Item \(element)", color: .green, size: [width, 50])
+            let width: CGFloat = 80 + 20*offset.asDouble
+            CaptionRectangle("Item \(element)", color: .green, frame: [width, 80])
         }
     }
 }
