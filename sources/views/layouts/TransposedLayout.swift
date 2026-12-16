@@ -21,7 +21,7 @@ import SwiftUI
 ///
 /// The subviews are arranged in the same manner as a centered `ZStack`.
 nonisolated
-struct TransposeLayout: Layout {
+struct TransposedLayout: Layout {
 
     // FIXME: change to isTransposed and default to true.
     let orientation: TransposeOrientation
@@ -58,7 +58,7 @@ extension View {
 
     /// Transposes the view interaction with the layout, and applies a rotation effect.
     func transposeLayout(_ orientation: TransposeOrientation) -> some View {
-        TransposeLayout(orientation: orientation) { self }
+        TransposedLayout(orientation: orientation) { self }
             .rotationEffect(orientation.rotationAngle, anchor: .center)
     }
 
@@ -133,7 +133,7 @@ private struct PreviewContent {
             traits: .alignment(.topTrailing))
     }
 
-    TransposeLayout(orientation: .downward) { view }
+    TransposedLayout(orientation: .downward) { view }
     .debugGeometry(.size, .alignment(.outerBottom))
     .maxSizeFrame()
 
@@ -178,7 +178,7 @@ private struct PreviewContent {
     let textString = Strings.loremIpsum(words: wordCount.rounded().asInt)
     let view = Text(verbatim: textString)
 
-    TransposeLayout(orientation: .downward) { view }
+    TransposedLayout(orientation: .downward) { view }
     .debugGeometry(.size, .alignment(.outerBottom))
     .frame(size: [fixedWidth, fixedHeight])
     .border(.gray.tertiary, width: 2)
@@ -255,7 +255,7 @@ private struct PreviewContent {
         .buttonStyle(.popCapsule)
     }
 
-    TransposeLayout(orientation: .downward) { view }
+    TransposedLayout(orientation: .downward) { view }
     .debugGeometry(.size, .alignment(.bottom))
     .maxSizeFrame()
 
