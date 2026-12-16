@@ -82,7 +82,7 @@ struct PathsSnapshots {
                         .border(color.tertiary)
                     }
                 }
-            } // // Snapshot sizing...
+            } // Snapshot sizing...
         } // for
     }
 

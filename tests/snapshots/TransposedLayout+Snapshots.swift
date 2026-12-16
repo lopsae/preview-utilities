@@ -100,54 +100,57 @@ struct TransposedLayoutSnapshots {
     }
 
     @Test func rects() {
-        Snapshots.assertView("transposedExpandingWidth") {
-            HStack(items: TransposeOrientation.allTransposed, spacing: 10) { orientation in
-                Rectangle()
-                .fill(.yellow)
-                .frame(height: 40)
-                .overlay { Text.caption("expanding width") }
-                .overlayPath(stroke: .orange, strokeStyle: .solid(2)) { rect, path in
-                    path.addPath(
-                        Paths.arrow(tip: rect.leadingCenterPoint, towards: .leading, size: .square(of: 10))
-                    )
-                    path.addPath(
-                        Paths.arrow(tip: rect.trailingCenterPoint, towards: .trailing, size: .square(of: 10))
-                    )
-                }
-                .transposeLayout(orientation)
-            }
-            .frame(size: .square(of: 120))
-            .border(.gray.secondary, width: 2)
-        }
+        let tuples: [(name: String, orientations: [TransposeOrientation])] = [
+            ("transposed", TransposeOrientation.allTransposed),
+            ("nonTransposed", TransposeOrientation.allNonTransposed)
+        ]
 
-        Snapshots.assertView("transposedExpandingHeight") {
-            VStack(items: TransposeOrientation.allTransposed, spacing: 10) { orientation in
-                Rectangle()
-                .fill(.yellow)
-                .frame(width: 40)
-                .overlay {
-                    Text.caption("expanding height")
-                    .transposeLayout(.upward)
+        for tuple in tuples {
+            // "transposedExpandingWidth" & "nonTransposedExpandingWidth"
+            Snapshots.assertView(tuple.name + "ExpandingWidth") {
+                HStack(items: tuple.orientations, spacing: 10) { orientation in
+                    Rectangle()
+                    .fill(.yellow)
+                    .frame(height: 40)
+                    .overlay { Text.caption("expanding width") }
+                    .overlayPath(stroke: .orange, strokeStyle: .solid(2)) { rect, path in
+                        Paths.arrow(tip: rect.leadingCenterPoint, towards: .leading, size: .square(of: 10))
+                        .add(to: &path)
+                        Paths.arrow(tip: rect.trailingCenterPoint, towards: .trailing, size: .square(of: 10))
+                        .add(to: &path)
+                    }
+                    .transposeLayout(orientation)
                 }
-                .overlayPath(stroke: .orange, strokeStyle: .solid(2)) { rect, path in
-                    path.addPath(
-                        Paths.arrow(tip: rect.topCenterPoint, towards: .top, size: .square(of: 10))
-                    )
-                    path.addPath(
-                        Paths.arrow(tip: rect.bottomCenterPoint, towards: .bottom, size: .square(of: 10))
-                    )
-                }
-                .transposeLayout(orientation)
+                .frame(size: .square(of: 120))
+                .border(.gray.secondary, width: 2)
             }
-            .frame(size: .square(of: 120))
-            .border(.gray.secondary, width: 2)
+
+            // "transposedExpandingHeight" & "nonTransposedExpandingHeight"
+            Snapshots.assertView(tuple.name + "ExpandingHeight") {
+                VStack(items: tuple.orientations, spacing: 10) { orientation in
+                    Rectangle()
+                    .fill(.yellow)
+                    .frame(width: 40)
+                    .overlay {
+                        Text.caption("expanding height")
+                        .fixedSize(horizontal: false, vertical: true)
+                        .transposeLayout(.upward)
+                    }
+                    .overlayPath(stroke: .orange, strokeStyle: .solid(2)) { rect, path in
+                        Paths.arrow(tip: rect.topCenterPoint, towards: .top, size: .square(of: 10))
+                        .add(to: &path)
+                        Paths.arrow(tip: rect.bottomCenterPoint, towards: .bottom, size: .square(of: 10))
+                        .add(to: &path)
+                    }
+                    .transposeLayout(orientation)
+                }
+                .frame(size: .square(of: 120))
+                .border(.gray.secondary, width: 2)
+            }
         }
     }
 
     // FIXME: Add snapshot tests for:
-    // Transposed rectangle with constrained width or height
-    // Rectangle with height fixed inside layout, and height fixed outside layout.
-    // With Width.
     // Snapshot multiple views.
 
 }
