@@ -66,7 +66,8 @@ extension View {
 
 
 nonisolated
-enum TransposeOrientation: CaseIterable {
+enum TransposeOrientation: String, CaseIterable, SelfIdentifiable {
+
     case normal
     case downward
     case inverse
@@ -88,14 +89,7 @@ enum TransposeOrientation: CaseIterable {
         }
     }
 
-    var displayName: String {
-        switch self {
-        case .normal:   "normal"
-        case .downward: "downward"
-        case .inverse:  "inverse"
-        case .upward:   "upward"
-        }
-    }
+    var displayName: String { rawValue }
 }
 
 
@@ -262,16 +256,13 @@ private struct PreviewContent {
 }
 
 
-#Preview("Animated", traits: .spacing(30)) {
+#Preview("Animated", traits: .paddingSpacing, .fixedHeaderFooter) {
     @Previewable @State var orientation: TransposeOrientation = .upward
 
-    ForEach(hashing: TransposeOrientation.allCases) { targetOrientation in
-        Button(targetOrientation.displayName.capitalized) {
-            withAnimation {
-                orientation = targetOrientation
-            }
-        }
-    }
+    Picker("Orientation", selection: $orientation, caseFormat: .property(\.displayName))
+    .pickerStyle(.segmented)
+
+    VisibleSpacer()
 
     VStack {
         Image(systemName: "rainbow")
@@ -284,9 +275,10 @@ private struct PreviewContent {
         }
         Image(systemName: "mountain.2")
     }
-
     .font(.title)
+    .animation(.default, value: orientation)
 
+    VisibleSpacer()
 }
 
 
@@ -294,6 +286,6 @@ private struct PreviewContent {
 // FIXME: Add snapshot tests for:
 // Transposed text with limited width
 // Transposed text with fixed size
-// Transposed rectangle with constrained width or heigth
+// Transposed rectangle with constrained width or height
 // Rectangle with height fixed inside layout, and height fixed outside layout.
 // With Width.
