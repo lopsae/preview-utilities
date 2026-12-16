@@ -74,10 +74,10 @@ public struct Framing {
         .size(.square(of: value))
     }
 
-    static let unconstrained:   Self = .init(width: .unconstrained, height: .unconstrained)
+    public static let unconstrained:   Self = .init(width: .unconstrained, height: .unconstrained)
     static let expandingWidth:  Self = .init(width: .expanding, height: .unconstrained)
     static let expandingHeight: Self = .init(width: .unconstrained, height: .expanding)
-    static let expandingSize:   Self = .init(width: .expanding, height: .expanding)
+    static let expanding:   Self = .init(width: .expanding, height: .expanding)
 }
 
 
@@ -188,7 +188,7 @@ extension View {
 
     Text("Sphinx of Black Quartz")
     .border(.yellow.secondary)
-    .frame(framing: .expandingSize)
+    .frame(framing: .expanding)
     .border(.orange)
     .frame(width: 300, height: 100)
     .floatingCaption("Expanding Size", alignment: .outerBottomTrailing, .colorStyle(.brown))

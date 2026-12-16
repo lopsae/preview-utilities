@@ -33,12 +33,11 @@ where
     // FIXME: Use framing for new inits.
     // FIXME: Deprecate older inits.
 
-    // FIXME: Add default framing value.
     public init(
         _ localizedKey: LocalizedStringKey,
         fill: FillStyle = .gray.gradient.tertiary,
         stroke: StrokeStyle = .tertiary,
-        frame framing: Framing,
+        frame framing: Framing = .unconstrained,
         traits: some Sequence<CaptionRectangleTrait>
     ) {
         self.captionSource = .localizedKey(localizedKey)
@@ -53,7 +52,7 @@ where
         verbatim string: String,
         fill: FillStyle = .gray.gradient.tertiary,
         stroke: StrokeStyle = .tertiary,
-        frame framing: Framing,
+        frame framing: Framing = .unconstrained,
         traits: some Sequence<CaptionRectangleTrait>
     ) {
         self.captionSource = .verbatim(string)
@@ -67,7 +66,7 @@ where
     public init(
         _ localizedKey: LocalizedStringKey,
         color: Color,
-        frame framing: Framing,
+        frame framing: Framing = .unconstrained,
         traits: CaptionRectangleTrait...
     )
         where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
@@ -85,7 +84,7 @@ where
     public init(
         verbatim string: String,
         color: Color,
-        frame framing: Framing,
+        frame framing: Framing = .unconstrained,
         traits: CaptionRectangleTrait...
     )
         where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
