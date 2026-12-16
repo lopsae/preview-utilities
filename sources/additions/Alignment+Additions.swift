@@ -205,7 +205,7 @@ private struct PreviewContent {
     VStack(alignment: horizontalAlignment.alignment) {
         Text("Lorem ipsum dolor")
         CaptionRectangle(
-            "Fixed Size", color: .indigo, size: .init(width: 200, height: 50),
+            "Fixed Size", color: .indigo, frame: [200, 50],
             traits: .size, .alignment(.topLeading))
         Text("Text with\nmultiple\nlines")
     }
@@ -224,7 +224,7 @@ private struct PreviewContent {
     HStack(alignment: verticalAlignment.alignment) {
         Text("Lorem ipsum dolor")
         CaptionRectangle(
-            "Fixed Size", color: .purple, size: .init(width: 100, height: 150),
+            "Fixed Size", color: .purple, frame: [100, 150],
             traits: .size, .alignment(.top))
         Text("Text with\nmultiple\nlines")
     }

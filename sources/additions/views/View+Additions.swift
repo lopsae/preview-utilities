@@ -279,7 +279,7 @@ private struct PreviewContent {
         boundsValueFormat: .arithmeticRoundedInteger
     )
 
-    CaptionRectangle("Observed\nContent", color: .pink, size: [fixedWidth, 100], traits: .width)
+    CaptionRectangle("Observed\nContent", color: .pink, frame: [fixedWidth, 100], traits: .width)
     .onGeometryChange(keyPath: \.size.width) { newWidth in
         observedWidth = newWidth
     }
@@ -314,7 +314,7 @@ private struct PreviewContent {
         changeCounter += 1
     }
 
-    CaptionRectangle("Observed\nContent", color: .pink, size: [fixedWidth, 100], traits: .width)
+    CaptionRectangle("Observed\nContent", color: .pink, frame: [fixedWidth, 100], traits: .width)
     .onGeometryChange(keyPath: \.size.width, binding: $bindedWidth)
     .onGeometryChange(keyPath: \.size.width, binding: transformBinding) { newWidth in
         (newWidth / 50).rounded() * 50
