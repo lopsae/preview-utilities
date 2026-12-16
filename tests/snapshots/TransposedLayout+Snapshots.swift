@@ -99,6 +99,7 @@ struct TransposedLayoutSnapshots {
         }
     }
 
+
     @Test func rects() {
         let tuples: [(name: String, orientations: [TransposeOrientation])] = [
             ("transposed", TransposeOrientation.allTransposed),
@@ -150,8 +151,28 @@ struct TransposedLayoutSnapshots {
         }
     }
 
-    // FIXME: Add snapshot tests for:
-    // Snapshot multiple views.
+
+    @Test func multipleViews() {
+        let views = Group {
+            Text("First").font(.title)
+            .foregroundStyle(.black.secondary)
+            Text("Second").font(.body)
+            .foregroundStyle(.orange.secondary)
+            Image(systemName: "rainbow")
+            .foregroundStyle(.teal.secondary)
+        }
+
+        Snapshots.assertView("normal") {
+            TransposedLayout(isTransposed: false) { views }
+            .border(.yellow.secondary, width: 2)
+        }
+
+        Snapshots.assertView("transposed") {
+            TransposedLayout(isTransposed: true) { views }
+            .rotationEffect(.degrees(90))
+            .border(.yellow.secondary, width: 2)
+        }
+    }
 
 }
 
