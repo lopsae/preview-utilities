@@ -24,21 +24,36 @@ where
 
 
     // FIXME: Rethink inits:
-    /// key, alignment, color, width, height, traits
+    /// key, alignment, color, frame, traits
     /// verbatim
-    /// key, alignment, color, size, traits
+    /// key, alignment, color, frame, traits
 
     // FIXME: Document inits.
 
     // FIXME: Use framing for new inits.
     // FIXME: Deprecate older inits.
 
+    init(
+        source: TextSource,
+        fill: FillStyle = .gray.gradient.tertiary,
+        stroke: StrokeStyle = .tertiary,
+        frame framing: Framing = .unconstrained,
+        traits: some Sequence<CaptionRectangleTrait>
+    ) {
+        self.captionSource = source
+        self.fill        = fill
+        self.stroke      = stroke
+        self.framing     = framing
+        self.flatTraits = traits.flattenTraits()
+    }
+
+
     public init(
         _ localizedKey: LocalizedStringKey,
         fill: FillStyle = .gray.gradient.tertiary,
         stroke: StrokeStyle = .tertiary,
         frame framing: Framing = .unconstrained,
-        traits: some Sequence<CaptionRectangleTrait>
+        traits: CaptionRectangleTrait...
     ) {
         self.captionSource = .localizedKey(localizedKey)
         self.fill        = fill
@@ -53,7 +68,7 @@ where
         fill: FillStyle = .gray.gradient.tertiary,
         stroke: StrokeStyle = .tertiary,
         frame framing: Framing = .unconstrained,
-        traits: some Sequence<CaptionRectangleTrait>
+        traits: CaptionRectangleTrait...
     ) {
         self.captionSource = .verbatim(string)
         self.fill        = fill
@@ -72,7 +87,7 @@ where
         where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
     {
         self.init(
-            localizedKey,
+            source: .localizedKey(localizedKey),
             fill: AnyShapeStyle(color.gradient.tertiary),
             stroke: AnyShapeStyle(color.secondary),
             frame: framing,
@@ -90,7 +105,7 @@ where
         where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
     {
         self.init(
-            verbatim: string,
+            source: .verbatim(string),
             fill: AnyShapeStyle(color.gradient.tertiary),
             stroke: AnyShapeStyle(color.secondary),
             frame: framing,
@@ -204,6 +219,9 @@ where
                 ? borderWidth + 2
                 : 2
             FloatingAlignedContainer(alignment: alignment, spacing: spacing) { alignments in
+                let orientation = flatTraits.transpose ?? .normal
+
+                // FIXME: When rotated, content alignments need to be rotated too!
                 VStack(alignment: alignments.content.horizontal) {
                     // Caption.
                     if let captionSource {
@@ -236,6 +254,8 @@ where
                 } // VStack
                 .fixedSize()
                 .border(flatTraits.containsCase(.drawsCaptionBorder) ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.clear))
+                .transposeLayout(orientation)
+
             } // FloatingAlignedContainer
         } // geometryReaderOverlay
     }
@@ -285,6 +305,9 @@ public enum CaptionRectangleTrait: IdentifiableCase {
     /// Aligns the caption to the given floating alignment.
     case alignment(FloatingAlignment)
 
+    // FIXME: Maybe rename to rotate
+    case transpose(TransposeOrientation)
+
     // FIXME: Document.
     case borderWidth(CGFloat)
 
@@ -301,7 +324,8 @@ public enum CaptionRectangleTrait: IdentifiableCase {
     @_documentation(visibility: internal)
     public enum Case {
         case width, height
-        case alignment, borderWidth
+        case alignment, transpose
+        case borderWidth
         case drawsCaptionBorder
         case traits
     }
@@ -314,6 +338,7 @@ public enum CaptionRectangleTrait: IdentifiableCase {
         case .width:              .width
         case .height:             .height
         case .alignment:          .alignment
+        case .transpose:          .transpose
         case .borderWidth:        .borderWidth
         case .drawsCaptionBorder: .drawsCaptionBorder
         case .traits:             .traits
@@ -355,6 +380,15 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
     var alignment: FloatingAlignment? {
         let caseInstance = lastCase(.alignment)
         if case .alignment(let value) = caseInstance {
+            return value
+        }
+        return nil
+    }
+
+
+    var transpose: TransposeOrientation? {
+        let caseInstance = lastCase(.transpose)
+        if case .transpose(let value) = caseInstance {
             return value
         }
         return nil
@@ -411,6 +445,8 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
 }
 
 
+// MARK: Aligned
+
 #Preview("Aligned", traits: .iPhoneProSizeForcedLayout) {
     CaptionRectangle(
         "Top Leading\nCaption",
@@ -444,6 +480,8 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
 }
 
 
+// MARK: Border
+
 #Preview("Border", traits: .fixedHeaderFooter) {
     @Previewable @State var borderWidth: CGFloat = 8
 
@@ -459,12 +497,40 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
 
     ZStack {
         ForEach(FloatingAlignment.allCases) { alignment in
-            let stroke: Color = alignment == .center ? .mint : .clear
+            let stroke: AnyShapeStyle = .if(alignment == .center, then: .mint, else: .clear)
             CaptionRectangle(
                 "aligned\n\(alignment.abbreviatedName)\ncontent",
                 fill: .clear, stroke: stroke,
-                borderWidth: borderWidth, size: .square(of: 200),
-                traits: .alignment(alignment), .drawsCaptionBorder
+                frame: .square(of: 200),
+                traits: .alignment(alignment), .borderWidth(borderWidth),
+                .drawsCaptionBorder
+            )
+        }
+    }
+
+    VisibleSpacer()
+}
+
+
+// MARK: Rotate
+
+#Preview("Rotate", traits: .fixedHeaderFooter) {
+    @Previewable @State var orientation: TransposeOrientation = .downward
+
+    Picker("Transpose Orientation", selection: $orientation, caseFormat: .property(\.displayName))
+    .pickerStyle(.segmented)
+
+    VisibleSpacer()
+
+    ZStack {
+        ForEach(FloatingAlignment.allCases) { alignment in
+            let stroke: AnyShapeStyle = .if(alignment == .center, then: .mint, else: .clear)
+            CaptionRectangle(
+                "aligned\n\(alignment.abbreviatedName)\ncontent",
+                fill: .clear, stroke: stroke,
+                frame: .square(of: 200),
+                traits: .alignment(alignment), .transpose(orientation),
+                .drawsCaptionBorder
             )
         }
     }
