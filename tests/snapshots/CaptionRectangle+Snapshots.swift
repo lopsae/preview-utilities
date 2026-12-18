@@ -24,9 +24,9 @@ struct CaptionRectangleSnapshots {
         }
 
         Snapshots.assertView("color", spacing: 10, colorSchemes: .all) {
-            CaptionRectangle("Color", color: .pink, size: rectSize)
-            CaptionRectangle("_Formatted_ Caption", color: .pink, size: rectSize)
-            CaptionRectangle("Thick Border", color: .pink, borderWidth: 4, size: rectSize)
+            CaptionRectangle("Color", color: .pink, frame: .size(rectSize))
+            CaptionRectangle("_Formatted_ Caption", color: .pink, frame: .size(rectSize))
+            CaptionRectangle("Thick Border", color: .pink, frame: .size(rectSize), traits: .borderWidth(4))
         }
 
         Snapshots.assertView("styled", spacing: 10, colorSchemes: .all) {
@@ -96,9 +96,9 @@ struct CaptionRectangleSnapshots {
     @Test func geometry() {
         let rectSize: CGSize = [120, 40]
         Snapshots.assertView("all", spacing: 10) {
-            CaptionRectangle("Caption", color: .pink, size: rectSize, traits: .size)
-            CaptionRectangle("Caption", color: .pink, size: rectSize, traits: .width)
-            CaptionRectangle("Caption", color: .pink, size: rectSize, traits: .height)
+            CaptionRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .size)
+            CaptionRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .width)
+            CaptionRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .height)
         }
     }
 
