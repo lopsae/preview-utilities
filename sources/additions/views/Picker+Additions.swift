@@ -392,7 +392,7 @@ extension Picker {
     /// itself.
     ///
     /// This initializer creates ``SwiftUI/Text`` views on your behalf using the localized key for
-    /// the picker label, and transforming the posible selection values through a format style for
+    /// the picker label, and transforming the possible selection values through a format style for
     /// their respective labels.
     init(
         _ title: LocalizedStringKey,
@@ -417,8 +417,46 @@ extension Picker {
     }
 
 
+    // MARK: Case-Self-Identifiables Value + String KeyPath
+    // + Selection Value that Self-Identifies and is Case Iterable.
+    // + String Keypath as option label
+
+    /// Creates a picker that generates its label and option views with a string keypath of a
+    /// `CaseIterable` selection value.
+    ///
+    /// The selection type is constrained to `CaseIterable` to retrieve the possible selection
+    /// values, and to an `Identifiable` that self-identifies, that is, in which the `ID` type is
+    /// itself.
+    ///
+    /// This initializer creates ``SwiftUI/Text`` views on your behalf using the localized key for
+    /// the picker label, and mapping a string through a keypath from the possible selection
+    /// values for their respective labels.
+    init(
+        _ title: LocalizedStringKey,
+        selection: Binding<SelectionValue>,
+        caseString: KeyPath<SelectionValue, String>
+    ) where
+        SelectionValue: CaseIterable & Identifiable & Sendable,
+        SelectionValue.ID == SelectionValue,
+        Label == Text,
+        Content == ForEach<SelectionValue.AllCases, SelectionValue, Text>
+    {
+        let allCases = SelectionValue.allCases
+        self.init(
+            title,
+            selection: selection,
+            content: {
+                ForEach(allCases) { element in
+                    Text(element[keyPath: caseString])
+                }
+            }
+        )
+    }
+
+
     // MARK: Only Case-Self-Identifiables Value
     // + Selection Value that Self-Identifies and is Case Iterable.
+    // + String RawValue as option label.
 
     /// Creates a picker that generates its label and option views with the raw values of the cases
     /// of a `CaseIterable` selection value.
