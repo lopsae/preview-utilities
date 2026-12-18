@@ -141,6 +141,18 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
     }
 
 
+    // FIXME: Document.
+    func alignmentForContent(transpose orientation: TransposeOrientation) -> SwiftUI.Alignment {
+        return switch self {
+        case .inner(let innerAlignment):
+            innerAlignment.transposed(from: orientation).swiftAlignment
+        case .outer(let outerAlignment):
+            // FIXME: Implement.
+            outerAlignment.contentAlignment
+        }
+    }
+
+
     /// Alignment for text in floating content placed through a floating alignment.
     ///
     /// Aligns text towards the edge of the owner view where the content is aligned.
@@ -154,8 +166,27 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
     }
 
 
+    // FIXME: Document.
+    func alignmentForText(transpose orientation: TransposeOrientation) -> SwiftUI.TextAlignment {
+        // FIXME: use alignmentForContent directly? Or likely, a transposed func result.
+        switch self {
+        case .inner(let innerAlignment):
+            let innerTransposed = innerAlignment.transposed(from: orientation)
+            return innerTransposed.horizontal.textAlignment
+        case .outer(let outerAlignment):
+            // FIXME: Implement.
+            return outerAlignment.textAlignment
+        }
+    }
+
+
     var contentAlignments: ContentAlignments {
         .init(floatingAlignment: self)
+    }
+
+
+    func contentAlignments(transpose orientation: TransposeOrientation) -> ContentAlignments {
+        .init(floatingAlignment: self, transpose: orientation)
     }
 
 
@@ -362,6 +393,35 @@ extension FloatingAlignment {
             .init(horizontal: horizontal.swiftAlignment, vertical: vertical.swiftAlignment)
         }
 
+        // FIXME: Document.
+        // The alignment position which, if transposed, would result in self.
+        // Used to provide the content alignments for transposed content.
+        // The returned alignment is the alignment that is in the equivalent position to
+        // self, before getting transposed.
+        // E.g. `topCenter.transposed(.downward)` results in `leadingCenter`, since
+        // `leadingCenter` ends in the `topCenter` position when transposed `downward`.
+        func transposed(from orientation: TransposeOrientation) -> Self {
+            switch orientation {
+            case .normal: return self
+            case .inverse:
+                let transposedVertical = vertical.opposite
+                return .init(horizontal: horizontal, vertical: transposedVertical)
+            case .downward, .upward:
+                if let transposing = orientation.transposing {
+                    return transposed(from: transposing)
+                }
+                // FIXME: This should not happen, can it be enforced?
+                // Can orientation have another enum that identifies transposing or nonTransposing?
+                return self
+            }
+        }
+
+        func transposed(from transposing: TransposeOrientation.Transposing) -> Self {
+            let transposedToVertical   = horizontal.transposed(from: transposing)
+            let transposedToHorizontal = vertical  .transposed(from: transposing)
+            return .init(horizontal: transposedToHorizontal, vertical: transposedToVertical)
+        }
+
 
         // MARK: Shorthand properties
         public static let topLeading:     Self = .init(horizontal: .leading,  vertical: .top)
@@ -432,6 +492,23 @@ extension FloatingAlignment {
             }
         }
 
+        // FIXME: Document.
+        func transposed(from orientation: TransposeOrientation.Transposing) -> VerticalAlignment {
+            return switch self {
+            case .center: .center
+            case .leading:
+                switch orientation {
+                case .downward: .bottom
+                case .upward:   .top
+                }
+            case .trailing:
+                switch orientation {
+                case .downward: .top
+                case .upward:   .bottom
+                }
+            }
+        }
+
     }
 
 }
@@ -455,6 +532,32 @@ extension FloatingAlignment {
             case .top:    .top
             case .center: .center
             case .bottom: .bottom
+            }
+        }
+
+        /// The opposite alignment.
+        var opposite: Self {
+            switch self {
+            case .top:    .bottom
+            case .center: .center
+            case .bottom: .top
+            }
+        }
+
+        // FIXME: Document.
+        func transposed(from orientation: TransposeOrientation.Transposing) -> HorizontalAlignment {
+            return switch self {
+            case .center: .center
+            case .top:
+                switch orientation {
+                case .downward: .leading
+                case .upward:   .trailing
+                }
+            case .bottom:
+                switch orientation {
+                case .downward: .trailing
+                case .upward:   .leading
+                }
             }
         }
     }
@@ -719,12 +822,23 @@ extension FloatingAlignment {
     /// of the owner content, from the outside.
     public nonisolated
     struct ContentAlignments {
+
         let content: SwiftUI.Alignment
         let text: SwiftUI.TextAlignment
+
         init(floatingAlignment: FloatingAlignment) {
             content = floatingAlignment.alignmentForContent
-            text = floatingAlignment.alignmentForText
+            text    = floatingAlignment.alignmentForText
         }
+
+        init(
+            floatingAlignment: FloatingAlignment,
+            transpose orientation: TransposeOrientation
+        ) {
+            content = floatingAlignment.alignmentForContent(transpose: orientation)
+            text    = floatingAlignment.alignmentForText(transpose: orientation)
+        }
+
     }
 
 }
@@ -770,14 +884,22 @@ private struct PreviewContent {
 // MARK: Picker
 #Preview("Picker", traits: .headerFooter) {
     @Previewable @State var alignment: FloatingAlignment = .bottom
+    @Previewable @State var orientation: TransposeOrientation = .downward
 
     FloatingAlignmentPicker(alignment: $alignment)
+
+    Picker("Transpose Orientation", selection: $orientation, caseString: \.displayName.capitalized)
+    .pickerStyle(.segmented)
 
     DashedDivider()
 
     FilledRectangle(.teal.gradient.secondary, size: .square(of: 150))
     .overlay {
-        FloatingAlignedContainer(alignment: alignment, spacing: 2) { alignments in
+        FloatingAlignedContainer(
+            alignment: alignment,
+            spacing: 2,
+            transpose: orientation
+        ) { alignments in
             Text(verbatim: alignment.multilineName)
             .fixedSize()
             .padding(2)
