@@ -23,6 +23,8 @@ where
     let flatTraits: [CaptionRectangleTrait]
 
 
+    // MARK: Inits
+
     // FIXME: Rethink inits:
     /// key, alignment, color, frame, traits
     /// verbatim
@@ -206,9 +208,14 @@ where
     }
 
 
+    // MARK: Body
+
     @_documentation(visibility: internal)
     public var body: some View {
         let borderWidth: CGFloat = flatTraits.borderWidth ?? Defaults.borderWidth
+        let drawsCaptionBorder = flatTraits.containsCase(.drawsCaptionBorder)
+        let drawsAlignmentGuides = flatTraits.containsCase(.drawAlignmentGuides)
+
         RoundedRectangle(cornerRadius: Defaults.cornerRadius)
         .fill(fill)
         .strokeBorder(stroke, lineWidth: borderWidth)
@@ -253,7 +260,8 @@ where
 
                 } // VStack
                 .fixedSize()
-                .border(flatTraits.containsCase(.drawsCaptionBorder) ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.clear))
+                .border(.if(drawsCaptionBorder, then: .tertiary, else: .clear))
+                .debugAlignmentGuide(alignments.content, .visible(drawsAlignmentGuides))
                 .transposeLayout(orientation)
 
             } // FloatingAlignedContainer
@@ -311,13 +319,18 @@ public enum CaptionRectangleTrait: IdentifiableCase {
     // FIXME: Document.
     case borderWidth(CGFloat)
 
+    // FIXME: Rename to drawCaptionBorder
     /// Enables drawing a border around the caption.
     ///
     /// Used internally for alignment visualization and debugging.
     case drawsCaptionBorder
 
+
+    // FIXME: Document
+    case drawAlignmentGuides
+
     /// Applies the associated traits.
-    case traits(any Sequence<Self>/* [Self]*/)
+    case traits(any Sequence<Self>)
 
 
     /// Enumeration to identify each trait case.
@@ -326,7 +339,7 @@ public enum CaptionRectangleTrait: IdentifiableCase {
         case width, height
         case alignment, transpose
         case borderWidth
-        case drawsCaptionBorder
+        case drawsCaptionBorder, drawAlignmentGuides
         case traits
     }
 
@@ -335,13 +348,14 @@ public enum CaptionRectangleTrait: IdentifiableCase {
     @_documentation(visibility: internal)
     public var `case`: Case {
         switch self {
-        case .width:              .width
-        case .height:             .height
-        case .alignment:          .alignment
-        case .transpose:          .transpose
-        case .borderWidth:        .borderWidth
-        case .drawsCaptionBorder: .drawsCaptionBorder
-        case .traits:             .traits
+        case .width:               .width
+        case .height:              .height
+        case .alignment:           .alignment
+        case .transpose:           .transpose
+        case .borderWidth:         .borderWidth
+        case .drawsCaptionBorder:  .drawsCaptionBorder
+        case .drawAlignmentGuides: .drawAlignmentGuides
+        case .traits:              .traits
         }
     }
 
@@ -503,7 +517,7 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
                 fill: .clear, stroke: stroke,
                 frame: .square(of: 200),
                 traits: .alignment(alignment), .borderWidth(borderWidth),
-                .drawsCaptionBorder
+                .drawAlignmentGuides
             )
         }
     }
@@ -530,7 +544,7 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
                 fill: .clear, stroke: stroke,
                 frame: .square(of: 200),
                 traits: .alignment(alignment), .transpose(orientation),
-                .drawsCaptionBorder
+                .drawAlignmentGuides
             )
         }
     }
