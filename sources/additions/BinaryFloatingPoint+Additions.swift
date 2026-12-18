@@ -4,6 +4,9 @@
 //
 
 
+// BinaryFloatingPoint is the root protocol for extending floating points like `Double` or
+// `Float`. Preceding protocol `FloatingPoint` cannot be initialized with a float literal.
+
 extension BinaryFloatingPoint {
 
     // TODO: Could also be defined for `FixedWidthInteger`.
