@@ -8,6 +8,7 @@ In Development
 + Publicized `Pathable`, and updated `Path` to implement `Pathable`.
 + Added `Framing`.
 + Updated `CaptionRectangle` with initializers with for verbatim string caption and `Framing` parameters; previous initializers were deprecated.
++ Updated `FloatingAlignedContainer` to use `ZStack` as its internal layout.
 
 
 

@@ -71,8 +71,7 @@ struct FloatingAlignedContainer<Content: View>: View {
         GeometryReader(alignment: frameAlignment) { geometry in
             let offset = calculateOffset(geometry: geometry)
 
-            // FIXME: Rethink if VStack is appropriate here, since there is no easy way to provide spacing. ZStack may work better.
-            VStack(alignment: contentAlignments.content.horizontal) {
+            ZStack(alignment: contentAlignments.content) {
                 content(contentAlignments)
             }
             // FIXME: remove, but reintegrate directly into previews.
@@ -139,7 +138,7 @@ private struct PreviewContent {
     .frame(squareOf: 100)
     .overlay {
         FloatingAlignedContainer(alignment: .center) { _ in
-            Group {
+            VStack {
                 Text("Sphinx of black quartz,")
                 Text("judge my vow")
             }
@@ -295,12 +294,14 @@ private struct PreviewContent {
     .frame(size: [200, 300])
     .overlay {
         ForEach(FloatingAlignment.allCases) { alignment in
-            FloatingAlignedContainer(alignment: alignment, spacing: 2) { alignments in
-                Text("black\nquartz")
-                    .font(.caption)
-                Image(systemName: "target")
-                    .foregroundStyle(.tertiary)
-                Text(alignment.abbreviatedName)
+            FloatingAlignedContainer(alignment: alignment, spacing: 4) { alignments in
+                VStack {
+                    Text("black\nquartz")
+                        .font(.caption)
+                    Image(systemName: "target")
+                        .foregroundStyle(.tertiary)
+                    Text(alignment.abbreviatedName)
+                }
             }
         }
     }
@@ -317,21 +318,21 @@ private struct PreviewContent {
 
     VisibleSpacer()
 
-    Rectangle()
-    .fill(.teal.gradient.quaternary)
-    .frame(size: [200, 300])
+    FilledRectangle(.teal.gradient.quaternary, size: [200, 300])
     .overlay {
         ForEach(FloatingAlignment.allCases) { alignment in
             FloatingAlignedContainer(
                 alignment: alignment,
-                spacing: 2,
+                spacing: 4,
                 transpose: orientation
             ) { alignments in
-                Text("black\nquartz")
-                    .font(.caption)
-                Image(systemName: "target")
-                    .foregroundStyle(.tertiary)
-                Text(alignment.abbreviatedName)
+                VStack {
+                    Text("black\nquartz")
+                        .font(.caption)
+                    Image(systemName: "target")
+                        .foregroundStyle(.tertiary)
+                    Text(alignment.abbreviatedName)
+                }
             }
         }
     }
