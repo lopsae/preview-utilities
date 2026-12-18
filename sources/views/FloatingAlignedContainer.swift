@@ -131,15 +131,22 @@ private struct PreviewContent {
 
 
 #Preview("Default", traits: PreviewContent.layout) {
-    Rectangle()
-    .fill(.teal.gradient.secondary)
-    .frame(squareOf: 100)
+    let content = VStack {
+        Text("Sphinx of black quartz,")
+        Text("judge my vow")
+    }
+
+    FilledRectangle(.teal.gradient.tertiary, size: .square(of: 100))
     .overlay {
         FloatingAlignedContainer(alignment: .center) { _ in
-            VStack {
-                Text("Sphinx of black quartz,")
-                Text("judge my vow")
-            }
+            content
+        }
+    }
+
+    FilledRectangle(.teal.gradient.tertiary, size: .square(of: 100))
+    .overlay {
+        FloatingAlignedContainer(alignment: .center) { _ in
+            content
             .fixedSize()
         }
     }
@@ -288,7 +295,7 @@ private struct PreviewContent {
 
 #Preview("All Alignments", traits: PreviewContent.layout) {
     Rectangle()
-    .fill(.teal.gradient.quaternary)
+    .fill(.teal.gradient.tertiary)
     .frame(size: [200, 300])
     .overlay {
         ForEach(FloatingAlignment.allCases) { alignment in
@@ -317,7 +324,7 @@ private struct PreviewContent {
 
     VisibleSpacer()
 
-    FilledRectangle(.teal.gradient.quaternary, size: [200, 300])
+    FilledRectangle(.teal.gradient.tertiary, size: [200, 300])
     .overlay {
         ForEach(FloatingAlignment.allCases) { alignment in
             FloatingAlignedContainer(
