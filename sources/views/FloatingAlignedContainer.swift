@@ -22,18 +22,23 @@ struct FloatingAlignedContainer<Content: View>: View {
     // TODO: Instead of spacing, consider renaming this padding.
     let horizontalSpacing: CGFloat?
     let verticalSpacing: CGFloat?
+    let transposeOrientation: TransposeOrientation
     let content: (FloatingAlignment.ContentAlignments) -> Content
 
+
+    // MARK: Inits
 
     init(
         alignment: FloatingAlignment,
         horizontalSpacing: CGFloat? = .zero,
         verticalSpacing: CGFloat? = .zero,
+        transpose: TransposeOrientation = .normal,
         @ViewBuilder content: @escaping (FloatingAlignment.ContentAlignments) -> Content
     ) {
         self.alignment = alignment
         self.horizontalSpacing = horizontalSpacing
         self.verticalSpacing = verticalSpacing
+        self.transposeOrientation = transpose
         self.content = content
     }
 
@@ -41,31 +46,42 @@ struct FloatingAlignedContainer<Content: View>: View {
     init(
         alignment: FloatingAlignment,
         spacing: CGFloat,
+        transpose: TransposeOrientation = .normal,
         @ViewBuilder content: @escaping (FloatingAlignment.ContentAlignments) -> Content
     ) {
         self.alignment = alignment
         self.horizontalSpacing = spacing
         self.verticalSpacing = spacing
+        self.transposeOrientation = transpose
         self.content = content
     }
 
 
+    // MARK: Body
+
+    @_documentation(visibility: internal)
     var body: some View {
-        // Content is aligned based in the floating alignment, larger content floats due to this
-        // alignment.
-        GeometryReader(alignment: alignment.alignmentForContent) { geometry in
+
+        /// Content is framed, for inner alignments it remains in place.
+        /// For outer alignments, it is offset into its outer position.
+        let frameAlignment = alignment.alignmentForContent
+        /// Only content is transposed, along with its internal alignments.
+        let contentAlignments = alignment.contentAlignments(transpose: transposeOrientation)
+
+        GeometryReader(alignment: frameAlignment) { geometry in
             let offset = calculateOffset(geometry: geometry)
 
-            // TODO: Rethink if VStack is appropriate here, since there is no easy way to provide spacing. ZStack may work better.
-            let contentAlignments = FloatingAlignment.ContentAlignments(floatingAlignment: alignment)
-            VStack(alignment: alignment.alignmentForContent.horizontal) {
+            // FIXME: Rethink if VStack is appropriate here, since there is no easy way to provide spacing. ZStack may work better.
+            VStack(alignment: contentAlignments.content.horizontal) {
                 content(contentAlignments)
             }
+            // FIXME: remove, but reintegrate directly into previews.
+            .debugAlignmentGuide(contentAlignments.content)
             .multilineTextAlignment(contentAlignments.text)
-            // This first frame constrains the content to the same size the geometry reader can
-            // take, even with the paddings, the content still is sized to the owner view size.
-            .frame(size: geometry.size, alignment: alignment.alignmentForContent)
-            // Padding is added on top, for spacing from the edge of the content.
+            .transposeLayout(transposeOrientation)
+            // This first frame constrains the content to the same of the owner view.
+            .frame(size: geometry.size, alignment: frameAlignment)
+            // Padding provides the space from the edge of the content.
             .padding(.horizontal, horizontalSpacing)
             .padding(.vertical, verticalSpacing)
             .offset(offset)
@@ -133,6 +149,9 @@ private struct PreviewContent {
 }
 
 
+// MARK: Alignments
+
+// FIXME: Update to use AlignmentPicker.
 #Preview("Alignments", traits: .zeroSpacing, .fixedHeaderFooter, PreviewContent.layout) {
     @Previewable @State var isLargeParent: Bool = true
     @Previewable @State var contentOption: PreviewContent.ContentOption = .multiline
@@ -268,10 +287,12 @@ private struct PreviewContent {
 }
 
 
+// MARK: All Alignments
+
 #Preview("All Alignments", traits: PreviewContent.layout) {
     Rectangle()
-        .fill(.teal.gradient.secondary)
-    .frame(width: 200, height: 300)
+    .fill(.teal.gradient.quaternary)
+    .frame(size: [200, 300])
     .overlay {
         ForEach(FloatingAlignment.allCases) { alignment in
             FloatingAlignedContainer(alignment: alignment, spacing: 2) { alignments in
@@ -284,3 +305,39 @@ private struct PreviewContent {
         }
     }
 }
+
+
+// MARK: Transpose
+
+#Preview("Transpose", traits: .fixedHeaderFooter) {
+    @Previewable @State var orientation: TransposeOrientation = .downward
+
+    Picker("Transpose Orientation", selection: $orientation, caseString: \.displayName.capitalized)
+    .pickerStyle(.segmented)
+
+    VisibleSpacer()
+
+    Rectangle()
+    .fill(.teal.gradient.quaternary)
+    .frame(size: [200, 300])
+    .overlay {
+        ForEach(FloatingAlignment.allCases) { alignment in
+            FloatingAlignedContainer(
+                alignment: alignment,
+                spacing: 2,
+                transpose: orientation
+            ) { alignments in
+                Text("black\nquartz")
+                    .font(.caption)
+                Image(systemName: "target")
+                    .foregroundStyle(.tertiary)
+                Text(alignment.abbreviatedName)
+            }
+        }
+    }
+
+    VisibleSpacer()
+}
+
+
+// FIXME: Add snapshots for transposed options.
