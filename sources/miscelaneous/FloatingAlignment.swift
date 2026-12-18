@@ -147,8 +147,7 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
         case .inner(let innerAlignment):
             innerAlignment.transposed(from: orientation).swiftAlignment
         case .outer(let outerAlignment):
-            // FIXME: Implement.
-            outerAlignment.contentAlignment
+            outerAlignment.transposed(from: orientation).contentAlignment
         }
     }
 
@@ -174,8 +173,7 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
             let innerTransposed = innerAlignment.transposed(from: orientation)
             return innerTransposed.horizontal.textAlignment
         case .outer(let outerAlignment):
-            // FIXME: Implement.
-            return outerAlignment.textAlignment
+            return outerAlignment.transposed(from: orientation).textAlignment
         }
     }
 
@@ -389,13 +387,13 @@ extension FloatingAlignment {
             displayNameComponents.map(formatting: .firstCharacter).joined()
         }
 
-        var swiftAlignment: SwiftUI.Alignment {
-            .init(horizontal: horizontal.swiftAlignment, vertical: vertical.swiftAlignment)
-        }
-
         /// The opposite inner alignment.
         var opposite: Self {
             .init(horizontal: horizontal.opposite, vertical: vertical.opposite)
+        }
+
+        var swiftAlignment: SwiftUI.Alignment {
+            .init(horizontal: horizontal.swiftAlignment, vertical: vertical.swiftAlignment)
         }
 
         // FIXME: Document.
@@ -469,6 +467,15 @@ extension FloatingAlignment {
         var displayName: String { rawValue }
         var abbreviatedName: String { displayName.formatted(.firstCharacter) }
 
+        /// The opposite horizontal alignment.
+        var opposite: Self {
+            switch self {
+            case .leading:  .trailing
+            case .center:   .center
+            case .trailing: .leading
+            }
+        }
+
         var swiftAlignment: SwiftUI.HorizontalAlignment {
             switch self {
             case .leading:  .leading
@@ -482,16 +489,6 @@ extension FloatingAlignment {
             case .leading:  .leading
             case .center:   .center
             case .trailing: .trailing
-            }
-        }
-
-
-        /// The opposite horizontal alignment.
-        var opposite: Self {
-            switch self {
-            case .leading:  .trailing
-            case .center:   .center
-            case .trailing: .leading
             }
         }
 
@@ -530,20 +527,20 @@ extension FloatingAlignment {
         var displayName: String { rawValue }
         var abbreviatedName: String { displayName.formatted(.firstCharacter) }
 
-        var swiftAlignment: SwiftUI.VerticalAlignment {
-            switch self {
-            case .top:    .top
-            case .center: .center
-            case .bottom: .bottom
-            }
-        }
-
         /// The opposite vertical alignment.
         var opposite: Self {
             switch self {
             case .top:    .bottom
             case .center: .center
             case .bottom: .top
+            }
+        }
+
+        var swiftAlignment: SwiftUI.VerticalAlignment {
+            switch self {
+            case .top:    .top
+            case .center: .center
+            case .bottom: .bottom
             }
         }
 
@@ -699,6 +696,37 @@ extension FloatingAlignment {
             displayNameComponents.map(formatting: .firstCharacter).joined()
         }
 
+        /// The opposite outer alignment.
+        var opposite: Self {
+            switch self {
+            case .top(let horizontal):
+                .bottom(horizontal.opposite)
+            case .leading(let outerVertical):
+                .trailing(outerVertical.opposite)
+            case .bottom(let horizontal):
+                .top(horizontal.opposite)
+            case .trailing(let outerVertical):
+                .leading(outerVertical.opposite)
+            }
+        }
+
+        /// Horizontal alignment component.
+        var horizontal: HorizontalAlignment {
+            switch self {
+            case .top(let horizontalAlignment), .bottom(let horizontalAlignment):
+                horizontalAlignment
+            case .leading:  .leading
+            case .trailing: .trailing
+            }
+        }
+
+        var outerVerticalComponent: OuterVerticalAlignment? {
+            switch self {
+            case .top, .bottom: nil
+            case .leading(let outerVerticalAlignment), .trailing(let outerVerticalAlignment):
+                outerVerticalAlignment
+            }
+        }
 
         var contentAlignment: SwiftUI.Alignment {
             switch self {
@@ -731,24 +759,26 @@ extension FloatingAlignment {
         }
 
 
-        /// Horizontal alignment component.
-        var horizontal: HorizontalAlignment {
-            switch self {
-            case .top(let horizontalAlignment), .bottom(let horizontalAlignment):
-                horizontalAlignment
-            case .leading:  .leading
-            case .trailing: .trailing
+        func transposed(from orientation: TransposeOrientation) -> Self {
+            switch orientation {
+            case .normal:  return self
+            case .inverse: return opposite
+            case .downward, .upward:
+                // FIXME: Implement.
+//                if let transposing = orientation.transposing {
+//                    return transposed(from: transposing)
+//                }
+                // FIXME: This should not happen, can it be enforced?
+                // Can orientation have another enum that identifies transposing or nonTransposing?
+                return self
             }
         }
 
-
-        var outerVerticalComponent: OuterVerticalAlignment? {
-            switch self {
-            case .top, .bottom: nil
-            case .leading(let outerVerticalAlignment), .trailing(let outerVerticalAlignment):
-                outerVerticalAlignment
-            }
-        }
+//        func transposed(from transposing: TransposeOrientation.Transposing) -> Self {
+//            let transposedToVertical   = horizontal.transposed(from: transposing)
+//            let transposedToHorizontal = vertical  .transposed(from: transposing)
+//            return .init(horizontal: transposedToHorizontal, vertical: transposedToVertical)
+//        }
 
 
         // MARK: Shorthand properties
@@ -807,6 +837,17 @@ extension FloatingAlignment {
 
         var displayName: String { rawValue }
         var abbreviatedName: String { displayName.formatted(.firstCharacter) }
+
+        /// The opposite outer vertical alignment.
+        var opposite: Self {
+            switch self {
+            case .above:  .under
+            case .top:    .bottom
+            case .center: .center
+            case .bottom: .top
+            case .under:  .above
+            }
+        }
     }
 
 }

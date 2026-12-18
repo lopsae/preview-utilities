@@ -300,7 +300,7 @@ private struct PreviewContent {
     .overlay {
         ForEach(FloatingAlignment.allCases) { alignment in
             FloatingAlignedContainer(alignment: alignment, spacing: 4) { alignments in
-                VStack {
+                VStack(alignment: alignments.content.horizontal) {
                     Text("black\nquartz")
                         .font(.caption)
                     Image(systemName: "target")
@@ -317,7 +317,7 @@ private struct PreviewContent {
 // MARK: Transpose
 
 #Preview("Transpose", traits: .fixedHeaderFooter) {
-    @Previewable @State var orientation: TransposeOrientation = .downward
+    @Previewable @State var orientation: TransposeOrientation = .inverse
 
     Picker("Transpose Orientation", selection: $orientation, caseString: \.displayName.capitalized)
     .pickerStyle(.segmented)
@@ -332,7 +332,7 @@ private struct PreviewContent {
                 spacing: 4,
                 transpose: orientation
             ) { alignments in
-                VStack {
+                VStack(alignment: alignments.content.horizontal) {
                     Text("black\nquartz")
                         .font(.caption)
                     Image(systemName: "target")
