@@ -76,7 +76,7 @@ struct FloatingAlignedContainer<Content: View>: View {
                 content(contentAlignments)
             }
             // FIXME: remove, but reintegrate directly into previews.
-            .debugAlignmentGuide(contentAlignments.content)
+//            .debugAlignmentGuide(contentAlignments.content)
             .multilineTextAlignment(contentAlignments.text)
             .transposeLayout(transposeOrientation)
             // This first frame constrains the content to the same of the owner view.
