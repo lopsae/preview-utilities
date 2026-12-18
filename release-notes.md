@@ -4,8 +4,11 @@ Release Notes
 v0.5.3 - CaptionRectangle Traits
 --------------------------------
 In Development
-+ Publicize `TransposedLayout` and add `View/transposeLayout(_:)`.
-+ Publicize `Pathable`, and updated `Path` to implement `Pathable`.
++ Publicized `TransposedLayout` and add `View/transposeLayout(_:)`.
++ Publicized `Pathable`, and updated `Path` to implement `Pathable`.
++ Added `Framing`.
++ Updated `CaptionRectangle` with initializers with for verbatim string caption and `Framing` parameters; previous initializers were deprecated.
+
 
 
 v0.5.2 - Debug Corner Radii & UniformSizeSymbol
