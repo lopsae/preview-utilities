@@ -393,6 +393,11 @@ extension FloatingAlignment {
             .init(horizontal: horizontal.swiftAlignment, vertical: vertical.swiftAlignment)
         }
 
+        /// The opposite inner alignment.
+        var opposite: Self {
+            .init(horizontal: horizontal.opposite, vertical: vertical.opposite)
+        }
+
         // FIXME: Document.
         // The alignment position which, if transposed, would result in self.
         // Used to provide the content alignments for transposed content.
@@ -402,10 +407,8 @@ extension FloatingAlignment {
         // `leadingCenter` ends in the `topCenter` position when transposed `downward`.
         func transposed(from orientation: TransposeOrientation) -> Self {
             switch orientation {
-            case .normal: return self
-            case .inverse:
-                let transposedVertical = vertical.opposite
-                return .init(horizontal: horizontal, vertical: transposedVertical)
+            case .normal:  return self
+            case .inverse: return opposite
             case .downward, .upward:
                 if let transposing = orientation.transposing {
                     return transposed(from: transposing)
@@ -483,7 +486,7 @@ extension FloatingAlignment {
         }
 
 
-        /// The opposite alignment.
+        /// The opposite horizontal alignment.
         var opposite: Self {
             switch self {
             case .leading:  .trailing
@@ -535,7 +538,7 @@ extension FloatingAlignment {
             }
         }
 
-        /// The opposite alignment.
+        /// The opposite vertical alignment.
         var opposite: Self {
             switch self {
             case .top:    .bottom
