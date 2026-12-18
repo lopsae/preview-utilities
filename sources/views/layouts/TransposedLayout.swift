@@ -71,6 +71,12 @@ extension View {
 
 
 // FIXME: Document.
+// Identifies the orientations in which content can be transposed and rotated.
+// `downward` and `inverse` transpose the content.
+// `normal` does not transpose. `inverse` does not transpose, but content is rotated half a
+// turn.
+
+// Names to consider: TransposeRotation.
 nonisolated
 public enum TransposeOrientation: String, CaseIterable, SelfIdentifiable, Sendable {
 
@@ -88,6 +94,7 @@ public enum TransposeOrientation: String, CaseIterable, SelfIdentifiable, Sendab
         }
     }
 
+    // maybe: isTransposing
     public var isTransposed: Bool {
         switch self {
         case .normal, .inverse:  false
@@ -95,10 +102,58 @@ public enum TransposeOrientation: String, CaseIterable, SelfIdentifiable, Sendab
         }
     }
 
+    public var transposing: Transposing? {
+        switch self {
+        case .normal:    nil
+        case .downward: .downward
+        case .inverse:   nil
+        case .upward:   .upward
+        }
+    }
+
+    public var nonTransposing: NonTransposing? {
+        switch self {
+        case .normal:   .normal
+        case .downward:  nil
+        case .inverse:  .inverse
+        case .upward:    nil
+        }
+    }
+
     public var displayName: String { rawValue }
 
     public static let allTransposed: [Self] = [.downward, .upward]
     public static let allNonTransposed: [Self] = [.normal, .inverse]
+
+}
+
+extension TransposeOrientation {
+
+    nonisolated
+    public enum Transposing: String, CaseIterable, SelfIdentifiable, Sendable {
+        case downward
+        case upward
+
+        var orientation: TransposeOrientation {
+            switch self {
+            case .downward: .downward
+            case .upward:   .upward
+            }
+        }
+    }
+
+    nonisolated
+    public enum NonTransposing: String, CaseIterable, SelfIdentifiable, Sendable {
+        case normal
+        case inverse
+
+        var orientation: TransposeOrientation {
+            switch self {
+            case .normal:  .normal
+            case .inverse: .inverse
+            }
+        }
+    }
 }
 
 
