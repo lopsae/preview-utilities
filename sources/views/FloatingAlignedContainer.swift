@@ -74,8 +74,6 @@ struct FloatingAlignedContainer<Content: View>: View {
             ZStack(alignment: contentAlignments.content) {
                 content(contentAlignments)
             }
-            // FIXME: remove, but reintegrate directly into previews.
-//            .debugAlignmentGuide(contentAlignments.content)
             .multilineTextAlignment(contentAlignments.text)
             .transposeLayout(transposeOrientation)
             // This first frame constrains the content to the same of the owner view.
@@ -302,6 +300,7 @@ private struct PreviewContent {
                         .foregroundStyle(.tertiary)
                     Text(alignment.abbreviatedName)
                 }
+                .debugAlignmentGuide(alignments.content)
             }
         }
     }
@@ -333,6 +332,7 @@ private struct PreviewContent {
                         .foregroundStyle(.tertiary)
                     Text(alignment.abbreviatedName)
                 }
+                .debugAlignmentGuide(alignments.content)
             }
         }
     }

@@ -907,6 +907,7 @@ private struct PreviewContent {
             .fixedSize()
             .padding(2)
             .background(.quaternary)
+            .debugAlignmentGuide(alignments.content)
         }
     }
     .padding(.vertical, 80)
