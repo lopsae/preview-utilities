@@ -58,6 +58,31 @@ public struct Framing {
         self.height = .init(height)
     }
 
+
+    // MARK: Static Accessors
+
+    static func width(_ value: CGFloat) -> Self {
+        .init(width: .fixed(value))
+    }
+
+    static func height(_ value: CGFloat) -> Self {
+        .init(height: .fixed(value))
+    }
+
+    // FIXME: Could be replaced with a protocol which size implements. FramingProvider.
+    public static func size(_ value: CGSize) -> Self {
+        .init(width: .fixed(value.width), height: .fixed(value.height))
+    }
+
+    static func square(of value: CGFloat) -> Self {
+        .size(.square(of: value))
+    }
+
+    public static var unconstrained: Self { .init(width: .unconstrained, height: .unconstrained) }
+    static var expandingWidth:  Self { .init(width: .expanding, height: .unconstrained) }
+    static var expandingHeight: Self { .init(width: .unconstrained, height: .expanding) }
+    static var expanding: Self { .init(width: .expanding, height: .expanding) }
+
 }
 
 
@@ -79,56 +104,6 @@ extension Framing: ExpressibleByArrayLiteral {
         )
         self.init(width: .fixed(elements[0]), height: .fixed(elements[1]))
     }
-
-}
-
-
-public protocol FramingProvider {
-
-    var framing: Framing { get }
-
-}
-
-
-extension Framing: FramingProvider {
-
-    public var framing: Framing { self }
-
-}
-
-
-extension CGSize: FramingProvider {
-
-    public var framing: Framing {
-        .init(width: width, height: height)
-    }
-
-}
-
-
-extension FramingProvider where Self == Framing {
-
-    static func width(_ value: CGFloat) -> Self {
-        .init(width: .fixed(value))
-    }
-
-    static func height(_ value: CGFloat) -> Self {
-        .init(height: .fixed(value))
-    }
-
-    // FIXME: Could be replaced with a protocol which size implements. FramingProvider.
-    static func size(_ value: CGSize) -> Self {
-        .init(width: .fixed(value.width), height: .fixed(value.height))
-    }
-
-    static func square(of value: CGFloat) -> Self {
-        .size(.square(of: value))
-    }
-
-    public static var unconstrained: Self { .init(width: .unconstrained, height: .unconstrained) }
-    static var expandingWidth:  Self { .init(width: .expanding, height: .unconstrained) }
-    static var expandingHeight: Self { .init(width: .unconstrained, height: .expanding) }
-    static var expanding: Self { .init(width: .expanding, height: .expanding) }
 
 }
 
