@@ -40,6 +40,7 @@ struct FloatingAlignedContainerSnapshots {
         }
     }
 
+
     @Test func contentFit() {
         // "trailingFixedText" & "centerFixedText" & "leadingFixedText"
         FloatingAlignment.HorizontalAlignment.allCases.forEach { horizontalAlignment in
@@ -109,8 +110,57 @@ struct FloatingAlignedContainerSnapshots {
             }
             .fixedSize(horizontal: true, vertical: false)
         }
+    }
 
 
+    @Test func sizing() {
+        // FIXME: LazyVGrid could be DRYed with a helper view extension function.
+        Snapshots.assertView("zero", size: [300, 300]) {
+            let rectLength: CGFloat = 40
+            let spacing: CGFloat = 12
+            LazyVGrid(
+                columns: .repeating(.fixed(rectLength, spacing: spacing), count: 3),
+                spacing: spacing
+            ) {
+                ForEach(FloatingAlignment.InnerAlignment.allCases) { innerAlignment in
+                    FilledRectangle(.gray.secondary, size: .square(of: rectLength))
+                    .border(.gray.secondary, width: 4)
+                    .overlay {
+                        ForEach(FloatingAlignment.allCases(adjacentTo: innerAlignment)) { alignment in
+                            FloatingAlignedContainer(alignment: alignment, spacing: .zero) { contentAlignments in
+                                FilledRectangle(.teal.tertiary)
+                                .border(.teal.secondary, width: 1)
+                            }
+                        }
+                    }
+                }
+            }
+            .fixedSize(horizontal: true, vertical: false)
+        }
+
+        Snapshots.assertView("thick", size: [300, 300]) {
+            let rectLength: CGFloat = 40
+            let spacing: CGFloat = 24
+            LazyVGrid(
+                columns: .repeating(.fixed(rectLength, spacing: spacing), count: 3),
+                spacing: spacing
+            ) {
+                let floatingSpacing: CGFloat = 10
+                ForEach(FloatingAlignment.InnerAlignment.allCases) { innerAlignment in
+                    FilledRectangle(.gray.tertiary, size: .square(of: rectLength))
+                    .edgeGraticule(outsetSpacing: floatingSpacing)
+                    .overlay {
+                        ForEach(FloatingAlignment.allCases(adjacentTo: innerAlignment)) { alignment in
+                            FloatingAlignedContainer(alignment: alignment, spacing: floatingSpacing) { contentAlignments in
+                                FilledRectangle(.teal.secondary)
+                                Text(alignment.abbreviatedName)
+                            }
+                        }
+                    }
+                }
+            }
+            .fixedSize(horizontal: true, vertical: false)
+        }
     }
 
     // FIXME: Snapshot:
