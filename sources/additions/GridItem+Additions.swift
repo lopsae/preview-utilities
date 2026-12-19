@@ -9,6 +9,14 @@ public import SwiftUI
 
 extension GridItem {
 
+    public static func fixed(
+        _ length: CGFloat,
+        spacing: CGFloat? = nil,
+        alignment: Alignment? = nil
+    ) -> Self {
+        .init(.fixed(length), spacing: spacing, alignment: alignment)
+    }
+
     public static var flexible: Self {
         .init(.flexible())
     }
@@ -19,7 +27,7 @@ extension GridItem {
         spacing: CGFloat? = nil,
         alignment: Alignment? = nil
     ) -> Self {
-        return .init(
+        .init(
             .adaptive(minimum: minimum, maximum: maximum),
             spacing: spacing,
             alignment: alignment
