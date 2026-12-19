@@ -87,6 +87,30 @@ struct FloatingAlignedContainerSnapshots {
                 .offset(x: offset)
             } // assertView
         } // forEach
+
+        Snapshots.assertView("expandingRect", size: [300, 300]) {
+            let rectLength: CGFloat = 40
+            let spacing: CGFloat = 12
+            LazyVGrid(
+                columns: .repeating(.fixed(rectLength, spacing: spacing), count: 3),
+                spacing: spacing
+            ) {
+                ForEach(FloatingAlignment.InnerAlignment.allCases) { innerAlignment in
+                    FilledRectangle(.gray.tertiary, size: .square(of: rectLength))
+                    .overlay {
+                        ForEach(FloatingAlignment.allCases(adjacentTo: innerAlignment)) { alignment in
+                            FloatingAlignedContainer(alignment: alignment, spacing: 4) { contentAlignments in
+                                FilledRectangle(.teal.secondary)
+                                Text(alignment.abbreviatedName)
+                            }
+                        }
+                    }
+                }
+            }
+            .fixedSize(horizontal: true, vertical: false)
+        }
+
+
     }
 
     // FIXME: Snapshot:
