@@ -56,14 +56,37 @@ struct FloatingAlignedContainerSnapshots {
                             Text("Sphinx of black\nquartz, judge.")
                             .font(.body.pointSize(8))
                             .fixedSize()
-                            .border(.gray.tertiary)
+                            .border(.gray.tertiary, width: 1)
                             .debugAlignmentGuide(contentAlignments.content)
                         }
                     }
                 }
                 .offset(x: offset)
-            }
-        }
+            } // assertView
+        } // forEach
+
+        // "trailingFlexibleText" & "centerFlexibleText" & "leadingFlexibleText"
+        FloatingAlignment.HorizontalAlignment.allCases.forEach { horizontalAlignment in
+            Snapshots.assertView(horizontalAlignment.displayName + "FlexibleText") {
+                let offset: CGFloat = switch horizontalAlignment {
+                case .leading: 25
+                case .center: .zero
+                case .trailing: -25
+                }
+                TestViews.quinaryGrayRect(size: [50, 100])
+                .overlay {
+                    ForEach(FloatingAlignment.allCases(withHorizontal: horizontalAlignment)) { alignment in
+                        FloatingAlignedContainer(alignment: alignment, spacing: 4) { contentAlignments in
+                            Text("Sphinx of black.")
+                            .font(.body.pointSize(8))
+                            .border(.gray.tertiary, width: 1)
+                            .debugAlignmentGuide(contentAlignments.content)
+                        }
+                    }
+                }
+                .offset(x: offset)
+            } // assertView
+        } // forEach
     }
 
     // FIXME: Snapshot:
