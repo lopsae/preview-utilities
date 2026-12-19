@@ -222,13 +222,11 @@ where
         .frame(framing: framing)
         .geometryReaderOverlay { geometry in
             let alignment = flatTraits.alignment ?? .center
+            let orientation = flatTraits.transpose ?? .normal
             let spacing: CGFloat = alignment.key == .inner
                 ? borderWidth + 2
                 : 2
-            FloatingAlignedContainer(alignment: alignment, spacing: spacing) { alignments in
-                let orientation = flatTraits.transpose ?? .normal
-
-                // FIXME: When rotated, content alignments need to be rotated too!
+            FloatingAlignedContainer(alignment: alignment, spacing: spacing, transpose: orientation) { alignments in
                 VStack(alignment: alignments.content.horizontal) {
                     // Caption.
                     if let captionSource {
@@ -262,8 +260,6 @@ where
                 .fixedSize()
                 .border(.if(drawsCaptionBorder, then: .tertiary, else: .clear))
                 .debugAlignmentGuide(alignments.content, .visible(drawsAlignmentGuides))
-                .transposeLayout(orientation)
-
             } // FloatingAlignedContainer
         } // geometryReaderOverlay
     }
@@ -425,37 +421,31 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
 
 #Preview("Default", traits: .iPhoneProSizeForcedLayout) {
     CaptionRectangle(
-        "Only Size",
-        width: 150, height: 100,
+        "Only *Size*",
+        frame: [150, 100],
         traits: .height)
-
-    CaptionRectangle(
-        "With Fill",
-        fill: .cyan.gradient.tertiary,
-        width: 150, height: 100,
-        traits: .width)
-
     CaptionRectangle(
         "With Fill,\nClear Stroke",
         fill: .mint.gradient.tertiary,
         stroke: .clear,
-        width: 150, height: 100,
+        frame: [150, 100],
         traits: .height)
 
     CaptionRectangle(
-        "With Fill & Stroke",
-        fill: .mint.gradient.tertiary,
-        stroke: .teal,
-        width: 150, height: 100,
+        "With _Color_",
+        color: .mint,
+        frame: [150, 100],
         traits: .height)
-
     CaptionRectangle(
-        "Border Width",
-        fill: .mint.gradient.tertiary,
-        stroke: .teal,
-        borderWidth: 4,
-        width: 150, height: 100,
+        verbatim: "_Verbatim_ String",
+        color: .blue,
+        frame: [150, 100],
         traits: .height)
+    CaptionRectangle(
+        "Transposed",
+        color: .blue,
+        frame: [150, 100],
+        traits: .height, .transpose(.upward))
 }
 
 
@@ -528,10 +518,12 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
 
 // MARK: Rotate
 
+// FIXME: Join rotate and border previews.
+
 #Preview("Rotate", traits: .fixedHeaderFooter) {
     @Previewable @State var orientation: TransposeOrientation = .downward
 
-    Picker("Transpose Orientation", selection: $orientation, caseFormat: .property(\.displayName))
+    Picker("Transpose Orientation", selection: $orientation, caseString: \.displayName.capitalized)
     .pickerStyle(.segmented)
 
     VisibleSpacer()
@@ -543,7 +535,9 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
                 "aligned\n\(alignment.abbreviatedName)\ncontent",
                 fill: .clear, stroke: stroke,
                 frame: .square(of: 200),
-                traits: .alignment(alignment), .transpose(orientation),
+                traits: .alignment(alignment),
+                .transpose(orientation),
+                .borderWidth(4),
                 .drawAlignmentGuides
             )
         }
