@@ -317,7 +317,7 @@ private struct PreviewContent {
 // MARK: Transpose
 
 #Preview("Transpose", traits: .fixedHeaderFooter) {
-    @Previewable @State var orientation: TransposeOrientation = .inverse
+    @Previewable @State var orientation: TransposeOrientation = .downward
 
     Picker("Transpose Orientation", selection: $orientation, caseString: \.displayName.capitalized)
     .pickerStyle(.segmented)

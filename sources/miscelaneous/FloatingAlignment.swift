@@ -536,6 +536,15 @@ extension FloatingAlignment {
             }
         }
 
+        // FIXME: figure out better name, toOuterVertical? outerVertical?
+        var outerEquivalent: OuterVerticalAlignment {
+            switch self {
+            case .top:    .top
+            case .center: .center
+            case .bottom: .bottom
+            }
+        }
+
         var swiftAlignment: SwiftUI.VerticalAlignment {
             switch self {
             case .top:    .top
@@ -640,6 +649,23 @@ extension FloatingAlignment {
         /// of its minor component (its associated value).
         public enum Key: String, CaseIterable, SelfIdentifiable, Sendable {
             case top, leading, bottom, trailing
+
+            // FIXME: maybe these could be used instead of swiftHorizonta/swiftVertical.
+            var horizontal: HorizontalAlignment {
+                switch self {
+                case .top, .bottom: .center
+                case .leading:  .leading
+                case .trailing: .trailing
+                }
+            }
+
+            var vertical: VerticalAlignment {
+                switch self {
+                case .leading, .trailing: .center
+                case .top:    .top
+                case .bottom: .bottom
+                }
+            }
 
             var swiftHorizontal: SwiftUI.HorizontalAlignment {
                 switch self {
@@ -749,6 +775,29 @@ extension FloatingAlignment {
         }
 
 
+        // FIXME: Figure out name, same as current contentAlignment, but with local InnerAlignment. Delete if unused.
+        // FIXME: Could be used to map contentAlignment or swift alignment from this.
+        var contentInner: InnerAlignment {
+            switch self {
+            case .top(let horizontalAlignment), .bottom(let horizontalAlignment):
+                // Same horizontal, opposite vertical, to hug the top/bottom.
+                return .init(horizontal: horizontalAlignment, vertical: oppositeKey.vertical)
+            case .leading(let outerVerticalAlignment), .trailing(let outerVerticalAlignment):
+                let vertical: VerticalAlignment = switch outerVerticalAlignment {
+                // Same vertical.
+                case .center: .center
+                case .top:    .top
+                case .bottom: .bottom
+                // Opposite verticals, to hug top/bottom from the outside.
+                case .above: .bottom
+                case .under: .top
+                }
+                // Opposite horizontal, to hug leading/trailing from the outside.
+                return .init(horizontal: oppositeKey.horizontal, vertical: vertical)
+            }
+        }
+
+
         var textAlignment: SwiftUI.TextAlignment {
             switch self {
             case .top(let horizontalAlignment), .bottom(let horizontalAlignment):
@@ -764,21 +813,81 @@ extension FloatingAlignment {
             case .normal:  return self
             case .inverse: return opposite
             case .downward, .upward:
-                // FIXME: Implement.
-//                if let transposing = orientation.transposing {
-//                    return transposed(from: transposing)
-//                }
+                if let transposing = orientation.transposing {
+                    return transposed(from: transposing)
+                }
                 // FIXME: This should not happen, can it be enforced?
                 // Can orientation have another enum that identifies transposing or nonTransposing?
                 return self
             }
         }
 
-//        func transposed(from transposing: TransposeOrientation.Transposing) -> Self {
-//            let transposedToVertical   = horizontal.transposed(from: transposing)
-//            let transposedToHorizontal = vertical  .transposed(from: transposing)
-//            return .init(horizontal: transposedToHorizontal, vertical: transposedToVertical)
-//        }
+        func transposed(from transposing: TransposeOrientation.Transposing) -> Self {
+            switch self {
+            case .top(let horizontalOfTop):
+                let outerVertical = horizontalOfTop.transposed(from: transposing).outerEquivalent
+                switch transposing {
+                case .downward: return .leading (outerVertical)
+                case .upward:   return .trailing(outerVertical)
+                }
+            case .leading(let verticalOfLeading):
+                // This maps only to horizontal, not above/under
+                if let transposedHorizontal = verticalOfLeading.transposed(from: transposing) {
+                    return switch transposing {
+                    case .downward: .bottom(transposedHorizontal)
+                    case .upward:   .top   (transposedHorizontal)
+                    }
+                }
+                switch verticalOfLeading {
+                case .above:
+                    return switch transposing {
+                    case .downward: .leading (.under)
+                    case .upward:   .trailing(.above)
+                    }
+                case .top, .center, .bottom: break;
+                case .under:
+                    return switch transposing {
+                    case .downward: .trailing (.under)
+                    case .upward:   .leading(.above)
+                    }
+                }
+
+                // FIXME: should not happen, see if can be fixed with corner enum.
+                return .leading(verticalOfLeading)
+            case .bottom(let horizontalOfBottom):
+                let outerVertical = horizontalOfBottom.transposed(from: transposing).outerEquivalent
+                switch transposing {
+                case .downward: return .trailing(outerVertical)
+                case .upward:   return .leading(outerVertical)
+                }
+            case .trailing(let verticalOfTrailing):
+                // This maps only to horizontal, not above/under
+                if let transposedHorizontal = verticalOfTrailing.transposed(from: transposing) {
+                    return switch transposing {
+                    case .downward: .top(transposedHorizontal)
+                    case .upward:   .bottom(transposedHorizontal)
+                    }
+                }
+                switch verticalOfTrailing {
+                case .above:
+                    return switch transposing {
+                    case .downward: .leading (.above)
+                    case .upward:   .trailing(.under)
+                    }
+                case .top, .center, .bottom: break;
+                case .under:
+                    return switch transposing {
+                    case .downward: .trailing(.above)
+                    case .upward:   .leading (.under)
+                    }
+                }
+
+                // FIXME: should not happen, see if can be fixed with corner enum.
+                return .trailing(verticalOfTrailing)
+            }
+
+//            return self
+        }
 
 
         // MARK: Shorthand properties
@@ -830,7 +939,7 @@ extension FloatingAlignment {
     /// Vertical alignment component of an outer alignment with a horizontal major component
     /// (leading or trailing).
     ///
-    /// Adds `above` and `under` to the usual vertical components.
+    /// Adds `above` and `under` corner alignments to the usual vertical components.
     public nonisolated
     enum OuterVerticalAlignment: String, CaseIterable, SelfIdentifiable, Sendable {
         case above, top, center, bottom, under
@@ -848,6 +957,31 @@ extension FloatingAlignment {
             case .under:  .above
             }
         }
+
+        func transposed(
+            from transposing: TransposeOrientation.Transposing
+        ) -> HorizontalAlignment? {
+            switch transposing {
+            case .downward:
+                return switch self {
+                case .above:   nil
+                case .top:    .leading
+                case .center: .center
+                case .bottom: .trailing
+                case .under:   nil
+                }
+            case .upward:
+                return switch self {
+                case .above:   nil
+                case .top:    .trailing
+                case .center: .center
+                case .bottom: .leading
+                case .under:   nil
+                }
+            }
+        }
+
+        // FIXME: Consider en enum for cornerPositions, that could solve the ifs when transposing outer alignments.
     }
 
 }
