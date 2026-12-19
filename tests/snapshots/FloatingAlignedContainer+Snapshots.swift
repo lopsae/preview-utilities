@@ -18,14 +18,12 @@ struct FloatingAlignedContainerSnapshots {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
                 FloatingAlignedContainer(alignment: alignment, spacing: 2) { alignments in
-                    ZStack(alignment: alignments.content) {
-                        Rectangle().fill(.teal.secondary)
-                        .frame(squareOf: 25)
+                    Rectangle().fill(.teal.secondary)
+                    .frame(squareOf: 25)
 
-                        Text(alignment.abbreviatedName)
-                        .font(.caption)
-                        .background(.gray.secondary)
-                    }
+                    Text(alignment.abbreviatedName)
+                    .font(.caption)
+                    .background(.gray.secondary)
                 }
             }
         }
@@ -34,14 +32,46 @@ struct FloatingAlignedContainerSnapshots {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
                 FloatingAlignedContainer(alignment: alignment, spacing: 2) { alignments in
-                    ZStack(alignment: alignments.content) {
-                        Text(alignment.multilineName)
-                        .font(.caption.pointSize(6))
-                        .background(.gray.secondary)
-                    }
+                    Text(alignment.multilineName)
+                    .font(.caption.pointSize(6))
+                    .background(.gray.secondary)
                 }
             }
         }
     }
+
+    @Test func contentFit() {
+        // "trailingFixedText" & "centerFixedText" & "leadingFixedText"
+        FloatingAlignment.HorizontalAlignment.allCases.forEach { horizontalAlignment in
+            Snapshots.assertView(horizontalAlignment.displayName + "FixedText") {
+                let offset: CGFloat = switch horizontalAlignment {
+                case .leading: 25
+                case .center: .zero
+                case .trailing: -25
+                }
+                TestViews.quinaryGrayRect(size: [50, 100])
+                .overlay {
+                    ForEach(FloatingAlignment.allCases(withHorizontal: horizontalAlignment)) { alignment in
+                        FloatingAlignedContainer(alignment: alignment, spacing: 4) { contentAlignments in
+                            Text("Sphinx of black\nquartz, judge.")
+                            .font(.body.pointSize(8))
+                            .fixedSize()
+                            .border(.gray.tertiary)
+                            .debugAlignmentGuide(contentAlignments.content)
+                        }
+                    }
+                }
+                .offset(x: offset)
+            }
+        }
+    }
+
+    // FIXME: Snapshot:
+    // long text with fixed size + expanding background
+    // long text with wrapping + expanding rect
+    // zero spacing
+    // thick spacing
+    // transposed for each orientation
+    // transposed for each orientation with spacing and debug alignments
 
 }
