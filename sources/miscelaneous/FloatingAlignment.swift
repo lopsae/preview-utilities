@@ -103,9 +103,9 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
     }
 
 
-    var displayName: String { displayNameComponents.joined(separator: .space) }
+    var displayName:    String { displayNameComponents.joined(separator: .space) }
     var hyphenatedName: String { displayNameComponents.joined(separator: .hyphen) }
-    var multilineName: String { displayNameComponents.joined(separator: .newLine) }
+    var multilineName:  String { displayNameComponents.joined(separator: .newLine) }
 
     /// The abbreviated name.
     ///
@@ -324,6 +324,30 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
         }
     }
 
+
+    /// Returns all floating alignments adjacent to the edge or corner of the given inner alignment.
+    ///
+    /// Corner inner alignments return the inner alignment itself along all outer alignments
+    /// adjacent to that corner. Edge inner alignments return itself and the adjacent outer
+    /// alignment. The center inner alignment always returns only itself.
+    public static func allCases(adjacentTo innerAlignment: InnerAlignment) -> [FloatingAlignment] {
+        let adjacents: [FloatingAlignment.OuterAlignment] = switch innerAlignment {
+        case .topLeading:     [.leadingAbove, .topLeading, .leadingTop]
+        case .topCenter:      [.topCenter]
+        case .topTrailing:    [.trailingAbove, .topTrailing, .trailingTop]
+        case .leadingCenter:  [.leadingCenter]
+        case .center:         []
+        case .trailingCenter: [.trailingCenter]
+        case .bottomLeading:  [.leadingUnder, .bottomLeading, .leadingBottom]
+        case .bottomCenter:   [.bottomCenter]
+        case .bottomTrailing: [.trailingUnder, .bottomTrailing, .trailingBottom]
+        default: []
+        }
+
+        let outerAdjacents: [FloatingAlignment] = adjacents.map { .outer($0) }
+        return [.inner(innerAlignment)] + outerAdjacents
+    }
+
 }
 
 
@@ -381,7 +405,9 @@ extension FloatingAlignment {
 
         var displayNameComponents: [String] { [horizontal.displayName, vertical.displayName] }
 
-        var displayName: String { displayNameComponents.joined(separator: " ") }
+        var displayName:    String { displayNameComponents.joined(separator: .space) }
+        var hyphenatedName: String { displayNameComponents.joined(separator: .hyphen) }
+        var multilineName:  String { displayNameComponents.joined(separator: .newLine) }
 
         var abbreviatedName: String {
             displayNameComponents.map(formatting: .firstCharacter).joined()
@@ -714,9 +740,9 @@ extension FloatingAlignment {
             return [majorName, minorName]
         }
 
-        var displayName: String { displayNameComponents.joined(separator: .space)
-
-        }
+        var displayName:    String { displayNameComponents.joined(separator: .space) }
+        var hyphenatedName: String { displayNameComponents.joined(separator: .hyphen) }
+        var multilineName:  String { displayNameComponents.joined(separator: .newLine) }
 
         var abbreviatedName: String {
             displayNameComponents.map(formatting: .firstCharacter).joined()
@@ -885,8 +911,6 @@ extension FloatingAlignment {
                 // FIXME: should not happen, see if can be fixed with corner enum.
                 return .trailing(verticalOfTrailing)
             }
-
-//            return self
         }
 
 
@@ -1056,6 +1080,32 @@ private struct PreviewContent {
     }
 
     DashedDivider()
+}
+
+
+// MARK: InnerAdjacents
+
+#Preview("InnerAdjacents") {
+    let cellLength: CGFloat = 60
+    let spacing: CGFloat = 12
+    LazyVGrid(
+        columns: .repeating(.fixed(cellLength, spacing: spacing), count: 3),
+        alignment: .leading,
+        spacing: spacing
+    ) {
+        ForEach(FloatingAlignment.InnerAlignment.allCases) { innerAlignment in
+            FilledRectangle(.gray.tertiary, size: .square(of: cellLength))
+            .overlay {
+                ForEach(FloatingAlignment.allCases(adjacentTo: innerAlignment)) { alignment in
+                    FloatingAlignedContainer(alignment: alignment, spacing: 4) { contentAlignments in
+                        FilledRectangle(.teal.gradient.secondary)
+                        Text(alignment.abbreviatedName)
+                    }
+                }
+            }
+        }
+    }
+    .fixedSize(horizontal: true, vertical: false)
 }
 
 
