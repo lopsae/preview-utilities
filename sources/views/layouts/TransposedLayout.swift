@@ -60,34 +60,35 @@ public struct TransposedLayout: Layout {
 
 extension View {
 
+    // FIXME: rename to rotateLayout.
     /// Transposes the view layout negotiations, and applies a rotation effect.
-    public func transposeLayout(_ orientation: TransposeOrientation) -> some View {
-        TransposedLayout(isTransposed: orientation.isTransposed) {
+    public func transposeLayout(_ rotation: LayoutRotation) -> some View {
+        TransposedLayout(isTransposed: rotation.isTransposed) {
             self
-        }.rotationEffect(orientation.rotationAngle, anchor: .center)
+        }.rotationEffect(rotation.rotationAngle, anchor: .center)
     }
 
 }
 
 
 // FIXME: Document.
-// Identifies the orientations in which content can be transposed and rotated.
+// Identifies the rotations in which content can be transposed and rotated.
 // `downward` and `inverse` transpose the content.
 // `normal` does not transpose. `inverse` does not transpose, but content is rotated half a
 // turn.
 
 // Names to consider: TransposeRotation.
 nonisolated
-public enum TransposeOrientation: String, CaseIterable, SelfIdentifiable, Sendable {
+public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
 
-    case normal
+    case identity
     case downward
     case inverse
     case upward
 
     public var rotationAngle: Angle {
         switch self {
-        case .normal:   .zero
+        case .identity: .zero
         case .downward: .turn(1/4)
         case .inverse:  .turn(-1/2)
         case .upward:   .turn(-1/4)
@@ -97,14 +98,14 @@ public enum TransposeOrientation: String, CaseIterable, SelfIdentifiable, Sendab
     // maybe: isTransposing
     public var isTransposed: Bool {
         switch self {
-        case .normal, .inverse:  false
+        case .identity, .inverse:  false
         case .upward, .downward: true
         }
     }
 
     public var transposing: Transposing? {
         switch self {
-        case .normal:    nil
+        case .identity:  nil
         case .downward: .downward
         case .inverse:   nil
         case .upward:   .upward
@@ -113,7 +114,7 @@ public enum TransposeOrientation: String, CaseIterable, SelfIdentifiable, Sendab
 
     public var nonTransposing: NonTransposing? {
         switch self {
-        case .normal:   .normal
+        case .identity: .normal
         case .downward:  nil
         case .inverse:  .inverse
         case .upward:    nil
@@ -123,18 +124,18 @@ public enum TransposeOrientation: String, CaseIterable, SelfIdentifiable, Sendab
     public var displayName: String { rawValue }
 
     public static let allTransposed: [Self] = [.downward, .upward]
-    public static let allNonTransposed: [Self] = [.normal, .inverse]
+    public static let allNonTransposed: [Self] = [.identity, .inverse]
 
 }
 
-extension TransposeOrientation {
+extension LayoutRotation {
 
     nonisolated
     public enum Transposing: String, CaseIterable, SelfIdentifiable, Sendable {
         case downward
         case upward
 
-        var orientation: TransposeOrientation {
+        var rotation: LayoutRotation {
             switch self {
             case .downward: .downward
             case .upward:   .upward
@@ -147,9 +148,9 @@ extension TransposeOrientation {
         case normal
         case inverse
 
-        var orientation: TransposeOrientation {
+        var rotation: LayoutRotation {
             switch self {
-            case .normal:  .normal
+            case .normal:  .identity
             case .inverse: .inverse
             }
         }
@@ -264,10 +265,10 @@ private struct PreviewContent {
 // MARK: Transpose
 
 #Preview("Transpose", traits: .spacing(30)) {
-    ForEach(hashing: TransposeOrientation.allCases) { orientation in
+    ForEach(LayoutRotation.allCases) { rotation in
         Text("Sphinx of\nBlack Quartz")
-        .transposeLayout(orientation)
-        .floatingCaption(verbatim: orientation.displayName.capitalized, alignment: .outerBottomTrailing, .colorStyle(.cyan))
+        .transposeLayout(rotation)
+        .floatingCaption(verbatim: rotation.displayName.capitalized, alignment: .outerBottomTrailing, .colorStyle(.cyan))
     }
     .font(.title)
 }
@@ -276,9 +277,9 @@ private struct PreviewContent {
 // MARK: Animated
 
 #Preview("Animated", traits: .paddingSpacing, .fixedHeaderFooter) {
-    @Previewable @State var orientation: TransposeOrientation = .upward
+    @Previewable @State var rotation: LayoutRotation = .upward
 
-    Picker("Orientation", selection: $orientation, caseFormat: .property(\.displayName))
+    Picker("Rotation", selection: $rotation, caseFormat: .property(\.displayName))
     .pickerStyle(.segmented)
 
     VisibleSpacer()
@@ -288,14 +289,14 @@ private struct PreviewContent {
         HStack {
             Image(systemName: "tortoise.fill")
             Text("Sphinx of\nBlack Quartz")
-            .transposeLayout(orientation)
-            .floatingCaption(verbatim: orientation.displayName.capitalized, alignment: .outerTrailingUnder, .colorStyle(.cyan))
+            .transposeLayout(rotation)
+            .floatingCaption(verbatim: rotation.displayName.capitalized, alignment: .outerTrailingUnder, .colorStyle(.cyan))
             Image(systemName: "hare.fill")
         }
         Image(systemName: "mountain.2")
     }
     .font(.title)
-    .animation(.default, value: orientation)
+    .animation(.default, value: rotation)
 
     VisibleSpacer()
 }

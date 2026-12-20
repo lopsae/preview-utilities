@@ -222,11 +222,11 @@ where
         .frame(framing: framing)
         .geometryReaderOverlay { geometry in
             let alignment = flatTraits.alignment ?? .center
-            let orientation = flatTraits.transpose ?? .normal
+            let rotation = flatTraits.rotation ?? .identity
             let spacing: CGFloat = alignment.key == .inner
                 ? borderWidth + 2
                 : 2
-            FloatingAlignedContainer(alignment: alignment, spacing: spacing, transpose: orientation) { alignments in
+            FloatingAlignedContainer(alignment: alignment, spacing: spacing, rotation: rotation) { alignments in
                 VStack(alignment: alignments.content.horizontal) {
                     // Caption.
                     if let captionSource {
@@ -309,8 +309,8 @@ public enum CaptionRectangleTrait: IdentifiableCase {
     /// Aligns the caption to the given floating alignment.
     case alignment(FloatingAlignment)
 
-    // FIXME: Maybe rename to rotate
-    case transpose(TransposeOrientation)
+    // FIXME: Document.
+    case rotation(LayoutRotation)
 
     // FIXME: Document.
     case borderWidth(CGFloat)
@@ -333,7 +333,7 @@ public enum CaptionRectangleTrait: IdentifiableCase {
     @_documentation(visibility: internal)
     public enum Case {
         case width, height
-        case alignment, transpose
+        case alignment, rotation
         case borderWidth
         case drawsCaptionBorder, drawAlignmentGuides
         case traits
@@ -347,7 +347,7 @@ public enum CaptionRectangleTrait: IdentifiableCase {
         case .width:               .width
         case .height:              .height
         case .alignment:           .alignment
-        case .transpose:           .transpose
+        case .rotation:            .rotation
         case .borderWidth:         .borderWidth
         case .drawsCaptionBorder:  .drawsCaptionBorder
         case .drawAlignmentGuides: .drawAlignmentGuides
@@ -396,9 +396,9 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
     }
 
 
-    var transpose: TransposeOrientation? {
-        let caseInstance = lastCase(.transpose)
-        if case .transpose(let value) = caseInstance {
+    var rotation: LayoutRotation? {
+        let caseInstance = lastCase(.rotation)
+        if case .rotation(let value) = caseInstance {
             return value
         }
         return nil
@@ -445,7 +445,7 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
         "Transposed",
         color: .blue,
         frame: [150, 100],
-        traits: .height, .transpose(.upward))
+        traits: .height, .rotation(.upward))
 }
 
 
@@ -521,9 +521,9 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
 // FIXME: Join rotate and border previews.
 
 #Preview("Rotate", traits: .fixedHeaderFooter) {
-    @Previewable @State var orientation: TransposeOrientation = .downward
+    @Previewable @State var rotation: LayoutRotation = .downward
 
-    Picker("Transpose Orientation", selection: $orientation, caseString: \.displayName.capitalized)
+    Picker("Layout Rotation", selection: $rotation, caseString: \.displayName.capitalized)
     .pickerStyle(.segmented)
 
     VisibleSpacer()
@@ -536,7 +536,7 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
                 fill: .clear, stroke: stroke,
                 frame: .square(of: 200),
                 traits: .alignment(alignment),
-                .transpose(orientation),
+                .rotation(rotation),
                 .borderWidth(4),
                 .drawAlignmentGuides
             )

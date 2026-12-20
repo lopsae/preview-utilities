@@ -22,7 +22,7 @@ struct FloatingAlignedContainer<Content: View>: View {
     // TODO: Instead of spacing, consider renaming this padding.
     let horizontalSpacing: CGFloat?
     let verticalSpacing: CGFloat?
-    let transposeOrientation: TransposeOrientation
+    let layoutRotation: LayoutRotation
     let content: (FloatingAlignment.ContentAlignments) -> Content
 
 
@@ -32,13 +32,13 @@ struct FloatingAlignedContainer<Content: View>: View {
         alignment: FloatingAlignment,
         horizontalSpacing: CGFloat? = .zero,
         verticalSpacing: CGFloat? = .zero,
-        transpose: TransposeOrientation = .normal,
+        rotation: LayoutRotation = .identity,
         @ViewBuilder content: @escaping (FloatingAlignment.ContentAlignments) -> Content
     ) {
         self.alignment = alignment
         self.horizontalSpacing = horizontalSpacing
         self.verticalSpacing = verticalSpacing
-        self.transposeOrientation = transpose
+        self.layoutRotation = rotation
         self.content = content
     }
 
@@ -46,13 +46,13 @@ struct FloatingAlignedContainer<Content: View>: View {
     init(
         alignment: FloatingAlignment,
         spacing: CGFloat,
-        transpose: TransposeOrientation = .normal,
+        rotation: LayoutRotation = .identity,
         @ViewBuilder content: @escaping (FloatingAlignment.ContentAlignments) -> Content
     ) {
         self.alignment = alignment
         self.horizontalSpacing = spacing
         self.verticalSpacing = spacing
-        self.transposeOrientation = transpose
+        self.layoutRotation = rotation
         self.content = content
     }
 
@@ -65,8 +65,8 @@ struct FloatingAlignedContainer<Content: View>: View {
         /// Content is framed, for inner alignments it remains in place.
         /// For outer alignments, it is offset into its outer position.
         let frameAlignment = alignment.alignmentForContent
-        /// Only content is transposed, along with its internal alignments.
-        let contentAlignments = alignment.contentAlignments(transpose: transposeOrientation)
+        /// Only content is rotated, along with its internal alignments.
+        let contentAlignments = alignment.contentAlignments(rotation: layoutRotation)
 
         GeometryReader(alignment: frameAlignment) { geometry in
             let offset = calculateOffset(geometry: geometry)
@@ -75,7 +75,7 @@ struct FloatingAlignedContainer<Content: View>: View {
                 content(contentAlignments)
             }
             .multilineTextAlignment(contentAlignments.text)
-            .transposeLayout(transposeOrientation)
+            .transposeLayout(layoutRotation)
             // This first frame constrains the content to the same of the owner view.
             .frame(size: geometry.size, alignment: frameAlignment)
             // Padding provides the space from the edge of the content.
@@ -317,9 +317,9 @@ private struct PreviewContent {
 // MARK: Transpose
 
 #Preview("Transpose", traits: .fixedHeaderFooter) {
-    @Previewable @State var orientation: TransposeOrientation = .downward
+    @Previewable @State var rotation: LayoutRotation = .downward
 
-    Picker("Transpose Orientation", selection: $orientation, caseString: \.displayName.capitalized)
+    Picker("Layout Rotation", selection: $rotation, caseString: \.displayName.capitalized)
     .pickerStyle(.segmented)
 
     VisibleSpacer()
@@ -330,7 +330,7 @@ private struct PreviewContent {
             FloatingAlignedContainer(
                 alignment: alignment,
                 spacing: 4,
-                transpose: orientation
+                rotation: rotation
             ) { alignments in
                 VStack(alignment: alignments.content.horizontal) {
                     Text("black\nquartz")

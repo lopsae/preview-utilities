@@ -55,7 +55,7 @@ struct TransposedLayoutSnapshots {
         Snapshots.assertView("nonTransposed") {
             VStack(spacing: 10) {
                 Text("Sphinx of Black Quartz, Judge my Vow.")
-                .transposeLayout(.normal)
+                .transposeLayout(.identity)
                 .border(.yellow.secondary, width: 2)
 
                 Text("Sphinx of Black Quartz, Judge my Vow.")
@@ -86,7 +86,7 @@ struct TransposedLayoutSnapshots {
             VStack(spacing: 10) {
                 Text("Sphinx of Black Quartz,\nJudge my Vow.")
                 .fixedSize()
-                .transposeLayout(.normal)
+                .transposeLayout(.identity)
                 .border(.yellow.secondary, width: 2)
 
                 Text("Sphinx of Black Quartz,\nJudge my Vow.")
@@ -101,9 +101,9 @@ struct TransposedLayoutSnapshots {
 
 
     @Test func rects() {
-        let tuples: [(name: String, orientations: [TransposeOrientation])] = [
-            ("transposed", TransposeOrientation.allTransposed),
-            ("nonTransposed", TransposeOrientation.allNonTransposed)
+        let tuples: [(name: String, orientations: [LayoutRotation])] = [
+            ("transposed", LayoutRotation.allTransposed),
+            ("nonTransposed", LayoutRotation.allNonTransposed)
         ]
 
         for tuple in tuples {

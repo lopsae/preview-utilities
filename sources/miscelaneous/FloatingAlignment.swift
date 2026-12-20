@@ -142,12 +142,12 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
 
 
     // FIXME: Document.
-    func alignmentForContent(transpose orientation: TransposeOrientation) -> SwiftUI.Alignment {
+    func alignmentForContent(rotation: LayoutRotation) -> SwiftUI.Alignment {
         return switch self {
         case .inner(let innerAlignment):
-            innerAlignment.transposed(from: orientation).swiftAlignment
+            innerAlignment.rotated(from: rotation).swiftAlignment
         case .outer(let outerAlignment):
-            outerAlignment.transposed(from: orientation).contentAlignment
+            outerAlignment.rotated(from: rotation).contentAlignment
         }
     }
 
@@ -166,14 +166,14 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
 
 
     // FIXME: Document.
-    func alignmentForText(transpose orientation: TransposeOrientation) -> SwiftUI.TextAlignment {
-        // FIXME: use alignmentForContent directly? Or likely, a transposed func result.
+    func alignmentForText(rotation: LayoutRotation) -> SwiftUI.TextAlignment {
+        // FIXME: use alignmentForContent directly? Or likely, a rotated func result.
         switch self {
         case .inner(let innerAlignment):
-            let innerTransposed = innerAlignment.transposed(from: orientation)
-            return innerTransposed.horizontal.textAlignment
+            let innerRotated = innerAlignment.rotated(from: rotation)
+            return innerRotated.horizontal.textAlignment
         case .outer(let outerAlignment):
-            return outerAlignment.transposed(from: orientation).textAlignment
+            return outerAlignment.rotated(from: rotation).textAlignment
         }
     }
 
@@ -183,8 +183,8 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
     }
 
 
-    func contentAlignments(transpose orientation: TransposeOrientation) -> ContentAlignments {
-        .init(floatingAlignment: self, transpose: orientation)
+    func contentAlignments(rotation: LayoutRotation) -> ContentAlignments {
+        .init(floatingAlignment: self, rotation: rotation)
     }
 
 
@@ -423,30 +423,30 @@ extension FloatingAlignment {
         }
 
         // FIXME: Document.
-        // The alignment position which, if transposed, would result in self.
-        // Used to provide the content alignments for transposed content.
+        // The alignment position which, if rotated, would result in self.
+        // Used to provide the content alignments for rotated content.
         // The returned alignment is the alignment that is in the equivalent position to
-        // self, before getting transposed.
-        // E.g. `topCenter.transposed(.downward)` results in `leadingCenter`, since
-        // `leadingCenter` ends in the `topCenter` position when transposed `downward`.
-        func transposed(from orientation: TransposeOrientation) -> Self {
-            switch orientation {
-            case .normal:  return self
+        // self, before getting rotated.
+        // E.g. `topCenter.rotated(.downward)` results in `leadingCenter`, since
+        // `leadingCenter` ends in the `topCenter` position when rotated `downward`.
+        func rotated(from rotation: LayoutRotation) -> Self {
+            switch rotation {
+            case .identity:  return self
             case .inverse: return opposite
             case .downward, .upward:
-                if let transposing = orientation.transposing {
-                    return transposed(from: transposing)
+                if let transposing = rotation.transposing {
+                    return rotated(from: transposing)
                 }
                 // FIXME: This should not happen, can it be enforced?
-                // Can orientation have another enum that identifies transposing or nonTransposing?
+                // Can rotation have another enum that identifies transposing or nonTransposing?
                 return self
             }
         }
 
-        func transposed(from transposing: TransposeOrientation.Transposing) -> Self {
-            let transposedToVertical   = horizontal.transposed(from: transposing)
-            let transposedToHorizontal = vertical  .transposed(from: transposing)
-            return .init(horizontal: transposedToHorizontal, vertical: transposedToVertical)
+        func rotated(from rotation: LayoutRotation.Transposing) -> Self {
+            let rotatedToVertical   = horizontal.rotated(from: rotation)
+            let rotatedToHorizontal = vertical  .rotated(from: rotation)
+            return .init(horizontal: rotatedToHorizontal, vertical: rotatedToVertical)
         }
 
 
@@ -519,16 +519,16 @@ extension FloatingAlignment {
         }
 
         // FIXME: Document.
-        func transposed(from orientation: TransposeOrientation.Transposing) -> VerticalAlignment {
+        func rotated(from rotation: LayoutRotation.Transposing) -> VerticalAlignment {
             return switch self {
             case .center: .center
             case .leading:
-                switch orientation {
+                switch rotation {
                 case .downward: .bottom
                 case .upward:   .top
                 }
             case .trailing:
-                switch orientation {
+                switch rotation {
                 case .downward: .top
                 case .upward:   .bottom
                 }
@@ -580,16 +580,16 @@ extension FloatingAlignment {
         }
 
         // FIXME: Document.
-        func transposed(from orientation: TransposeOrientation.Transposing) -> HorizontalAlignment {
+        func rotated(from rotation: LayoutRotation.Transposing) -> HorizontalAlignment {
             return switch self {
             case .center: .center
             case .top:
-                switch orientation {
+                switch rotation {
                 case .downward: .leading
                 case .upward:   .trailing
                 }
             case .bottom:
-                switch orientation {
+                switch rotation {
                 case .downward: .trailing
                 case .upward:   .leading
                 }
@@ -834,45 +834,45 @@ extension FloatingAlignment {
         }
 
 
-        func transposed(from orientation: TransposeOrientation) -> Self {
-            switch orientation {
-            case .normal:  return self
+        func rotated(from rotation: LayoutRotation) -> Self {
+            switch rotation {
+            case .identity:  return self
             case .inverse: return opposite
             case .downward, .upward:
-                if let transposing = orientation.transposing {
-                    return transposed(from: transposing)
+                if let transposing = rotation.transposing {
+                    return rotated(from: transposing)
                 }
                 // FIXME: This should not happen, can it be enforced?
-                // Can orientation have another enum that identifies transposing or nonTransposing?
+                // Can rotation have another enum that identifies transposing or nonTransposing?
                 return self
             }
         }
 
-        func transposed(from transposing: TransposeOrientation.Transposing) -> Self {
+        func rotated(from rotation: LayoutRotation.Transposing) -> Self {
             switch self {
             case .top(let horizontalOfTop):
-                let outerVertical = horizontalOfTop.transposed(from: transposing).outerEquivalent
-                switch transposing {
+                let outerVertical = horizontalOfTop.rotated(from: rotation).outerEquivalent
+                switch rotation {
                 case .downward: return .leading (outerVertical)
                 case .upward:   return .trailing(outerVertical)
                 }
             case .leading(let verticalOfLeading):
                 // This maps only to horizontal, not above/under
-                if let transposedHorizontal = verticalOfLeading.transposed(from: transposing) {
-                    return switch transposing {
-                    case .downward: .bottom(transposedHorizontal)
-                    case .upward:   .top   (transposedHorizontal)
+                if let rotatedHorizontal = verticalOfLeading.rotated(from: rotation) {
+                    return switch rotation {
+                    case .downward: .bottom(rotatedHorizontal)
+                    case .upward:   .top   (rotatedHorizontal)
                     }
                 }
                 switch verticalOfLeading {
                 case .above:
-                    return switch transposing {
+                    return switch rotation {
                     case .downward: .leading (.under)
                     case .upward:   .trailing(.above)
                     }
                 case .top, .center, .bottom: break;
                 case .under:
-                    return switch transposing {
+                    return switch rotation {
                     case .downward: .trailing (.under)
                     case .upward:   .leading(.above)
                     }
@@ -881,28 +881,28 @@ extension FloatingAlignment {
                 // FIXME: should not happen, see if can be fixed with corner enum.
                 return .leading(verticalOfLeading)
             case .bottom(let horizontalOfBottom):
-                let outerVertical = horizontalOfBottom.transposed(from: transposing).outerEquivalent
-                switch transposing {
+                let outerVertical = horizontalOfBottom.rotated(from: rotation).outerEquivalent
+                switch rotation {
                 case .downward: return .trailing(outerVertical)
                 case .upward:   return .leading(outerVertical)
                 }
             case .trailing(let verticalOfTrailing):
                 // This maps only to horizontal, not above/under
-                if let transposedHorizontal = verticalOfTrailing.transposed(from: transposing) {
-                    return switch transposing {
-                    case .downward: .top(transposedHorizontal)
-                    case .upward:   .bottom(transposedHorizontal)
+                if let rotatedHorizontal = verticalOfTrailing.rotated(from: rotation) {
+                    return switch rotation {
+                    case .downward: .top(rotatedHorizontal)
+                    case .upward:   .bottom(rotatedHorizontal)
                     }
                 }
                 switch verticalOfTrailing {
                 case .above:
-                    return switch transposing {
+                    return switch rotation {
                     case .downward: .leading (.above)
                     case .upward:   .trailing(.under)
                     }
                 case .top, .center, .bottom: break;
                 case .under:
-                    return switch transposing {
+                    return switch rotation {
                     case .downward: .trailing(.above)
                     case .upward:   .leading (.under)
                     }
@@ -982,10 +982,10 @@ extension FloatingAlignment {
             }
         }
 
-        func transposed(
-            from transposing: TransposeOrientation.Transposing
+        func rotated(
+            from rotation: LayoutRotation.Transposing
         ) -> HorizontalAlignment? {
-            switch transposing {
+            switch rotation {
             case .downward:
                 return switch self {
                 case .above:   nil
@@ -1035,10 +1035,10 @@ extension FloatingAlignment {
 
         init(
             floatingAlignment: FloatingAlignment,
-            transpose orientation: TransposeOrientation
+            rotation: LayoutRotation
         ) {
-            content = floatingAlignment.alignmentForContent(transpose: orientation)
-            text    = floatingAlignment.alignmentForText(transpose: orientation)
+            content = floatingAlignment.alignmentForContent(rotation: rotation)
+            text    = floatingAlignment.alignmentForText(rotation: rotation)
         }
 
     }
@@ -1112,11 +1112,11 @@ private struct PreviewContent {
 // MARK: Picker
 #Preview("Picker", traits: .headerFooter) {
     @Previewable @State var alignment: FloatingAlignment = .bottom
-    @Previewable @State var orientation: TransposeOrientation = .downward
+    @Previewable @State var rotation: LayoutRotation = .downward
 
     FloatingAlignmentPicker(alignment: $alignment)
 
-    Picker("Transpose Orientation", selection: $orientation, caseString: \.displayName.capitalized)
+    Picker("Layout Rotation", selection: $rotation, caseString: \.displayName.capitalized)
     .pickerStyle(.segmented)
 
     DashedDivider()
@@ -1126,7 +1126,7 @@ private struct PreviewContent {
         FloatingAlignedContainer(
             alignment: alignment,
             spacing: 2,
-            transpose: orientation
+            rotation: rotation
         ) { alignments in
             Text(verbatim: alignment.multilineName)
             .fixedSize()
