@@ -163,11 +163,39 @@ struct FloatingAlignedContainerSnapshots {
         }
     }
 
+
+    @Test func rotated() {
+        LayoutRotation.allCases.forEach { rotation in
+            // "identityFlexible" & "downwardFlexible" & "inverseFlexible" & "upwardsFlexible"
+            Snapshots.assertView(rotation.displayName + "Flexible", size: [300, 300]) {
+                let rectLength: CGFloat = 50
+                let spacing: CGFloat = 4
+                LazyVGrid(
+                    columns: .repeating(.fixed(rectLength, spacing: spacing), count: 3),
+                    spacing: spacing
+                ) {
+                    ForEach(FloatingAlignment.InnerAlignment.allCases) { innerAlignment in
+                        FilledRectangle(.gray.tertiary, size: .square(of: rectLength))
+                        .overlay {
+                            ForEach(FloatingAlignment.allCases(adjacentTo: innerAlignment)) { alignment in
+                                FloatingAlignedContainer(alignment: alignment, spacing: 2, rotation: rotation) { contentAlignments in
+                                    FilledRectangle(.teal.secondary)
+                                    .debugAlignmentGuide(contentAlignments.content)
+                                    Text(alignment.abbreviatedName + " quartz")
+                                    .font(.caption)
+                                }
+                            }
+                        }
+                    }
+                }
+                .fixedSize(horizontal: true, vertical: false)
+            } // Snapshots.assertView
+        } // forEach
+
+
+    }
+
     // FIXME: Snapshot:
-    // long text with fixed size + expanding background
-    // long text with wrapping + expanding rect
-    // zero spacing
-    // thick spacing
     // transposed for each orientation
     // transposed for each orientation with spacing and debug alignments
 
