@@ -11,10 +11,11 @@ import SwiftUI
 ///
 /// Primary implementation to align any content to a ``FloatingAlignment``.
 ///
-/// The container view expands to the size available, and allows the given content to expand up to
-/// that size. The content is then aligned to the specified floating alignment.
+/// The container view expands to the size available, and frames the content to that specific size.
+/// When the content resolves to multiple views, each view is individually framed to the container
+/// size. The content is then aligned to the specified floating alignment.
 ///
-/// When used inside an `overlay` modifier, the content is aligned to the parent view.
+/// When used inside an `overlay` modifier, the floating content is aligned to the owner view.
 struct FloatingAlignedContainer<Content: View>: View {
 
     let alignment: FloatingAlignment
@@ -70,14 +71,15 @@ struct FloatingAlignedContainer<Content: View>: View {
 
         GeometryReader(alignment: frameAlignment) { geometry in
             let offset = calculateOffset(geometry: geometry)
+            // FIXME: Utility function, replace also in tests.
+            let contentFrame = layoutRotation.isTransposed ? geometry.size.transposed : geometry.size
 
             ZStack(alignment: contentAlignments.content) {
                 content(contentAlignments)
+                .frame(size: contentFrame, alignment: contentAlignments.content)
             }
             .multilineTextAlignment(contentAlignments.text)
             .transposeLayout(layoutRotation)
-            // This first frame constrains the content to the same of the owner view.
-            .frame(size: geometry.size, alignment: frameAlignment)
             // Padding provides the space from the edge of the content.
             .padding(.horizontal, horizontalSpacing)
             .padding(.vertical, verticalSpacing)
