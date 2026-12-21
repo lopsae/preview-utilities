@@ -13,7 +13,7 @@ import Testing
 
 @MainActor
 @Suite(.snapshotTesting)
-struct CaptionRectangleSnapshots {
+struct CaptionedRectangleSnapshots {
 
     // FIXME: Test border trait.
     // FIXME: Test rotated captions.
