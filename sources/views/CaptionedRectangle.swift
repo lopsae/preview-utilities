@@ -358,6 +358,13 @@ public enum CaptionedRectangleTrait: IdentifiableCase {
     /// Displays the width and height of the owner view along the text caption.
     public static let displaySize: Self = .traits([.displayWidth, .displayHeight])
 
+    @available(*, deprecated, renamed: "displayWidth")
+    public static let width: Self = .displayWidth
+    @available(*, deprecated, renamed: "displayHeight")
+    public static let height: Self = .displayHeight
+    @available(*, deprecated, renamed: "displaySize")
+    public static let size: Self = .displaySize
+
 }
 
 
