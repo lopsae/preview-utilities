@@ -9,6 +9,7 @@ public import SwiftUI
 // FIXME: replace FrameSize, and Framing in tests.
 // FIXME: Document.
 // FIXME: Publicize inits and accessors.
+// FIXME: Add some tests.
 
 
 /// Experimental structure to represent the possible frame constraints.
@@ -61,11 +62,11 @@ public struct Framing {
 
     // MARK: Static Accessors
 
-    static func width(_ value: CGFloat) -> Self {
+    public static func width(_ value: CGFloat) -> Self {
         .init(width: .fixed(value))
     }
 
-    static func height(_ value: CGFloat) -> Self {
+    public static func height(_ value: CGFloat) -> Self {
         .init(height: .fixed(value))
     }
 
