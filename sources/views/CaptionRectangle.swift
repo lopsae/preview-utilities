@@ -32,9 +32,6 @@ where
 
     // FIXME: Document inits.
 
-    // FIXME: Use framing for new inits.
-    // FIXME: Deprecate older inits.
-
     init(
         source: TextSource,
         fill: FillStyle = .gray.gradient.tertiary,
@@ -118,6 +115,7 @@ where
 
     // FIXME: Delete older inits:
 
+    @available(*, deprecated, message: "Use initializers with `frame` parameter.")
     public init(
         _ localizedKey: LocalizedStringKey,
         fill: FillStyle = .gray.gradient.tertiary,
@@ -139,6 +137,7 @@ where
     }
 
 
+    @available(*, deprecated, message: "Use initializers with `frame` parameter.")
     public init(
         _ localizedKey: LocalizedStringKey,
         fill: FillStyle = .gray.gradient.tertiary,
@@ -154,6 +153,7 @@ where
     }
 
 
+    @available(*, deprecated, message: "Use initializers with `frame` parameter.")
     public init(
         _ localizedKey: LocalizedStringKey,
         fill: FillStyle = .gray.gradient.tertiary,
@@ -168,7 +168,7 @@ where
             traits: traits)
     }
 
-
+    @available(*, deprecated, message: "Use initializers with `frame` parameter.")
     public init(
         _ localizedKey: LocalizedStringKey,
         color: Color,
@@ -274,7 +274,7 @@ where
 enum CaptionRectangleDefaults {
 
     static let borderWidth: CGFloat = .one
-    static let cornerRadius: CGFloat = 16/3 // FIXME: Update to 8
+    static let cornerRadius: CGFloat = 16/2 // FIXME: Update to 8
 
 }
 
