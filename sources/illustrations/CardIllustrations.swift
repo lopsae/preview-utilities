@@ -45,7 +45,7 @@ struct CardIllustrations {
                 CaptionRectangle(
                     "Recommended Content Size\nUsing `card.half`",
                     color: .orange, frame: .size(CardIllustrations.contentSize),
-                    traits: .size
+                    traits: .displaySize
                 )
             }
 

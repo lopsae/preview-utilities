@@ -206,7 +206,7 @@ private struct PreviewContent {
         Text("Lorem ipsum dolor")
         CaptionRectangle(
             "Fixed Size", color: .indigo, frame: [200, 50],
-            traits: .size, .alignment(.topLeading))
+            traits: .displaySize, .alignment(.topLeading))
         Text("Text with\nmultiple\nlines")
     }
     .floatingCaption("VStack", alignment: .outerBottomTrailing, .colorStyle(.indigo))
@@ -225,7 +225,7 @@ private struct PreviewContent {
         Text("Lorem ipsum dolor")
         CaptionRectangle(
             "Fixed Size", color: .purple, frame: [100, 150],
-            traits: .size, .alignment(.top))
+            traits: .displaySize, .alignment(.top))
         Text("Text with\nmultiple\nlines")
     }
     .floatingCaption("HStack", alignment: .outerBottomTrailing, .colorStyle(.purple))

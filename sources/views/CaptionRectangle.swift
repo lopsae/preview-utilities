@@ -241,14 +241,14 @@ where
                     // Width, Height, or Size.
                     Group {
                         let fractionLength: FloatingPointFormatStyle<Double> = .fractionLength(2)
-                        if flatTraits.containsCase(.width) && flatTraits.containsCase(.height) {
+                        if flatTraits.containsCase(.displayWidth) && flatTraits.containsCase(.displayHeight) {
                             let formattedWidth = geometry.size.width.formatted(fractionLength)
                             let formattedHeight = geometry.size.height.formatted(fractionLength)
                             Text("size: \(formattedWidth), \(formattedHeight)")
-                        } else if flatTraits.containsCase(.width) {
+                        } else if flatTraits.containsCase(.displayWidth) {
                             let formattedWidth = geometry.size.width.formatted(fractionLength)
                             Text("width: \(formattedWidth)")
-                        } else if flatTraits.containsCase(.height) {
+                        } else if flatTraits.containsCase(.displayHeight) {
                             let formattedHeight = geometry.size.height.formatted(fractionLength)
                             Text("height: \(formattedHeight)")
                         }
@@ -298,13 +298,11 @@ enum CaptionRectangleDefaults {
 /// Customizations that can be applied to a `CaptionRectangle`.
 public enum CaptionRectangleTrait: IdentifiableCase {
 
-    // FIXME: rename to displayWidth.
-    /// Prints the width of the owner view along the text caption.
-    case width
+    /// Displays the width of the owner view along the text caption.
+    case displayWidth
 
-    // FIXME: rename to displayWidth.
-    /// Prints the height of the owner view along the text caption.
-    case height
+    /// Displays the height of the owner view along the text caption.
+    case displayHeight
 
     /// Aligns the caption to the given floating alignment.
     case alignment(FloatingAlignment)
@@ -319,7 +317,7 @@ public enum CaptionRectangleTrait: IdentifiableCase {
     /// Enables drawing a border around the caption.
     ///
     /// Used internally for alignment visualization and debugging.
-    case drawsCaptionBorder
+    case drawCaptionBorder
 
 
     // FIXME: Document
@@ -332,7 +330,7 @@ public enum CaptionRectangleTrait: IdentifiableCase {
     /// Enumeration to identify each trait case.
     @_documentation(visibility: internal)
     public enum Case {
-        case width, height
+        case displayWidth, displayHeight
         case alignment, rotation
         case borderWidth
         case drawsCaptionBorder, drawAlignmentGuides
@@ -344,19 +342,19 @@ public enum CaptionRectangleTrait: IdentifiableCase {
     @_documentation(visibility: internal)
     public var `case`: Case {
         switch self {
-        case .width:               .width
-        case .height:              .height
+        case .displayWidth:        .displayWidth
+        case .displayHeight:       .displayHeight
         case .alignment:           .alignment
         case .rotation:            .rotation
         case .borderWidth:         .borderWidth
-        case .drawsCaptionBorder:  .drawsCaptionBorder
+        case .drawCaptionBorder:   .drawsCaptionBorder
         case .drawAlignmentGuides: .drawAlignmentGuides
         case .traits:              .traits
         }
     }
 
     /// Displays the width and height of the owner view along the text caption.
-    public static let size: Self = .traits([.width, .height])
+    public static let displaySize: Self = .traits([.displayWidth, .displayHeight])
 
 }
 
@@ -423,29 +421,29 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
     CaptionRectangle(
         "Only *Size*",
         frame: [150, 100],
-        traits: .height)
+        traits: .displayHeight)
     CaptionRectangle(
         "With Fill,\nClear Stroke",
         fill: .mint.gradient.tertiary,
         stroke: .clear,
         frame: [150, 100],
-        traits: .height)
+        traits: .displayHeight)
 
     CaptionRectangle(
         "With _Color_",
         color: .mint,
         frame: [150, 100],
-        traits: .height)
+        traits: .displayHeight)
     CaptionRectangle(
         verbatim: "_Verbatim_ String",
         color: .blue,
         frame: [150, 100],
-        traits: .height)
+        traits: .displayHeight)
     CaptionRectangle(
         "Transposed",
         color: .blue,
         frame: [150, 100],
-        traits: .height, .rotation(.upward))
+        traits: .displayHeight, .rotation(.upward))
 }
 
 
@@ -456,31 +454,31 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
         "Top Leading\nCaption",
         color: .mint,
         frame: [150, 100],
-        traits: .alignment(.topLeading), .height)
+        traits: .alignment(.topLeading), .displayHeight)
 
     CaptionRectangle(
         "Bottom Trailing\nCaption",
         color: .mint,
         frame: [150, 100],
-        traits: .alignment(.bottomTrailing), .height)
+        traits: .alignment(.bottomTrailing), .displayHeight)
 
     CaptionRectangle(
         "Leading Top\nCaption",
         color: .mint,
         frame: [150, 100],
-        traits: .alignment(.outerLeadingTop), .height)
+        traits: .alignment(.outerLeadingTop), .displayHeight)
 
     CaptionRectangle(
         "Trailing\nCaption",
         color: .mint,
         frame: [150, 100],
-        traits: .alignment(.outerTrailing), .height)
+        traits: .alignment(.outerTrailing), .displayHeight)
 
     CaptionRectangle(
         "Leading Under\nCaption",
         color: .mint,
         frame: [150, 100],
-        traits: .alignment(.outerLeadingUnder), .height)
+        traits: .alignment(.outerLeadingUnder), .displayHeight)
 }
 
 

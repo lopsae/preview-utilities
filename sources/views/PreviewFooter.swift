@@ -105,7 +105,7 @@ private struct PreviewContent {
     CaptionRectangle(
         "Fixed Content", color: .red,
         width: 150, height: fixedHeight,
-        traits: .height)
+        traits: .displayHeight)
 
     DashedDivider()
 
@@ -175,7 +175,7 @@ private struct PreviewContent {
         CaptionRectangle(
             "Bottom SafeArea", fill: .green.gradient.quaternary,
             width: 100, height: bottomSafeAreaInset,
-            traits: .height, .alignment(.outerTrailing))
+            traits: .displayHeight, .alignment(.outerTrailing))
     }
 
     if !useDeviceSafeArea {

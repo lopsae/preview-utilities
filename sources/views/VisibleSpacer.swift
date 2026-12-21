@@ -92,7 +92,7 @@ private struct PreviewContent {
     CaptionRectangle(
         "Fixed Content", fill: .mint.gradient.tertiary,
         width: 150, height: fixedHeight,
-        traits: .height)
+        traits: .displayHeight)
 
     VisibleSpacer()
 }

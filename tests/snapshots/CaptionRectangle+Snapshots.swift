@@ -105,6 +105,16 @@ struct CaptionRectangleSnapshots {
     }
 
 
+    @Test func geometry() {
+        let rectSize: CGSize = [120, 40]
+        Snapshots.assertView("all", spacing: 10) {
+            CaptionRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .displaySize)
+            CaptionRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .displayWidth)
+            CaptionRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .displayHeight)
+        }
+    }
+
+
     @Test func alignments() {
         Snapshots.assertView("all") {
             TestViews.quinaryGraySquare()
@@ -125,7 +135,7 @@ struct CaptionRectangleSnapshots {
                 CaptionRectangle(
                     verbatim: alignment.abbreviatedName,
                     fill: .clear, stroke: stroke,
-                    traits: .alignment(alignment), .drawsCaptionBorder
+                    traits: .alignment(alignment), .drawCaptionBorder
                 )
             }
         }
@@ -149,20 +159,13 @@ struct CaptionRectangleSnapshots {
                 CaptionRectangle(
                     verbatim: alignment.abbreviatedName,
                     fill: .clear, stroke: stroke,
-                    traits: .alignment(alignment), .borderWidth(10), .drawsCaptionBorder
+                    traits: .alignment(alignment), .borderWidth(10), .drawCaptionBorder
                 )
             }
         }
     }
 
 
-    @Test func geometry() {
-        let rectSize: CGSize = [120, 40]
-        Snapshots.assertView("all", spacing: 10) {
-            CaptionRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .size)
-            CaptionRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .width)
-            CaptionRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .height)
-        }
-    }
+
 
 }

@@ -219,7 +219,7 @@ private struct PreviewContent {
             CaptionRectangle(
                 "Top SafeArea", fill: .green.gradient.quaternary,
                 width: 100, height: safeAreaInset,
-                traits: .height, .alignment(.outerTrailing))
+                traits: .displayHeight, .alignment(.outerTrailing))
         }
 
     VisibleSpacer()
@@ -240,7 +240,7 @@ private struct PreviewContent {
         CaptionRectangle(
             "Bottom SafeArea", fill: .green.gradient.quaternary,
             width: 100, height: safeAreaInset,
-            traits: .height, .alignment(.outerLeading))
+            traits: .displayHeight, .alignment(.outerLeading))
     }
 
     Text("Device Edge")

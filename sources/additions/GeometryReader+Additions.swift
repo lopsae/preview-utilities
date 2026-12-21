@@ -96,7 +96,7 @@ private struct PreviewContent {
 #Preview("Default", traits: .spacing(100), PreviewContent.layout) {
     GeometryReader(alignment: .topLeading) { geometry in
         CaptionRectangle("Fixed Size", color: .brown, frame: .square(of: 120), traits: .alignment(.outerBottomTrailing))
-        CaptionRectangle("Geometry Size", color: .indigo, frame: .size(geometry.size), traits: .size, .alignment(.leading))
+        CaptionRectangle("Geometry Size", color: .indigo, frame: .size(geometry.size), traits: .displaySize, .alignment(.leading))
     }
     .frame(squareOf: 100)
     // FIXME: Use dashed style when available. Use vertical label when available.
@@ -104,14 +104,14 @@ private struct PreviewContent {
 
     GeometryReader(alignment: .bottomTrailing) { geometry in
         CaptionRectangle("Fixed Size", color: .brown, frame: .square(of: 120), traits: .alignment(.outerBottomTrailing))
-        CaptionRectangle("Geometry Size", color: .indigo, frame: .size(geometry.size), traits: .size, .alignment(.leading))
+        CaptionRectangle("Geometry Size", color: .indigo, frame: .size(geometry.size), traits: .displaySize, .alignment(.leading))
     }
     .frame(squareOf: 100)
     .floatingCaption("View", alignment: .outerLeading, .colorStyle(.purple))
 
     GeometryReader(alignment: .center) { geometry in
         CaptionRectangle("Fixed Size", color: .brown, frame: .square(of: 120), traits: .alignment(.outerBottomTrailing))
-        CaptionRectangle("Geometry Size", color: .indigo, frame: .size(geometry.size), traits: .size, .alignment(.leading))
+        CaptionRectangle("Geometry Size", color: .indigo, frame: .size(geometry.size), traits: .displaySize, .alignment(.leading))
     }
     .frame(squareOf: 100)
     .floatingCaption("View", alignment: .outerLeading, .colorStyle(.purple))

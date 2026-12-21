@@ -7,8 +7,11 @@ In Development
 + Publicized `TransposedLayout` and add `View/transposeLayout(_:)`.
 + Publicized `Pathable`, and updated `Path` to implement `Pathable`.
 + Added `Framing`.
-+ Updated `CaptionRectangle` with initializers with for verbatim string caption and `Framing` parameters; previous initializers were deprecated.
 + Updated `FloatingAlignedContainer` to use `ZStack` as its internal layout.
++ Updated `CaptionRectangle` api:
+    + Added initializers with verbatim string caption and `Framing` parameters.
+    + Deprecated previous initializers.
+    + Renamed geometry traits to `displayWidth`, `displayHeight`, and `displaySize`.
 
 
 
