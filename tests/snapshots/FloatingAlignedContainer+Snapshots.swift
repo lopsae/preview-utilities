@@ -166,22 +166,30 @@ struct FloatingAlignedContainerSnapshots {
 
     @Test func rotated() {
         LayoutRotation.allCases.forEach { rotation in
+            var snapshotSize: CGSize = [300, 400]
+            var rectSize: CGSize = [40, 60]
+            var gridSpacing: CGSize = [20, 10]
+            if rotation.isTransposed {
+                snapshotSize.transpose()
+                rectSize.transpose()
+                gridSpacing.transpose()
+            }
+
             // "identityFlexible" & "downwardFlexible" & "inverseFlexible" & "upwardsFlexible"
-            Snapshots.assertView(rotation.displayName + "Flexible", size: [300, 300]) {
-                let rectLength: CGFloat = 50
+            Snapshots.assertView(rotation.displayName + "Flexible", size: snapshotSize) {
                 let spacing: CGFloat = 4
                 LazyVGrid(
-                    columns: .repeating(.fixed(rectLength, spacing: spacing), count: 3),
-                    spacing: spacing
+                    columns: .repeating(.fixed(rectSize.width, spacing: gridSpacing.width), count: 3),
+                    spacing: gridSpacing.height
                 ) {
                     ForEach(FloatingAlignment.InnerAlignment.allCases) { innerAlignment in
-                        FilledRectangle(.gray.tertiary, size: .square(of: rectLength))
+                        FilledRectangle(.gray.tertiary, size: rectSize)
                         .overlay {
                             ForEach(FloatingAlignment.allCases(adjacentTo: innerAlignment)) { alignment in
                                 FloatingAlignedContainer(alignment: alignment, spacing: 2, rotation: rotation) { contentAlignments in
                                     FilledRectangle(.teal.secondary)
                                     .debugAlignmentGuide(contentAlignments.content)
-                                    Text(alignment.abbreviatedName + " quartz")
+                                    Text("\(alignment.abbreviatedName) flexible")
                                     .font(.caption)
                                 }
                             }
@@ -196,9 +204,11 @@ struct FloatingAlignedContainerSnapshots {
             var snapshotSize: CGSize = [350, 350]
             var rectSize: CGSize = [30, 50]
             var gridSpacing: CGSize = [50, 10]
-            snapshotSize = rotation.isTransposed ? snapshotSize.transposed : snapshotSize
-            rectSize = rotation.isTransposed ? rectSize.transposed : rectSize
-            gridSpacing = rotation.isTransposed ? gridSpacing.transposed : gridSpacing
+            if rotation.isTransposed {
+                snapshotSize.transpose()
+                rectSize.transpose()
+                gridSpacing.transpose()
+            }
 
             // "identityFixed" & "downwardFixed" & "inverseFixed" & "upwardsFixed"
             Snapshots.assertView(rotation.displayName + "Fixed", size: snapshotSize) {
@@ -226,8 +236,14 @@ struct FloatingAlignedContainerSnapshots {
         } // forEach
     }
 
-    // FIXME: Snapshot:
-    // transposed for each orientation
-    // transposed for each orientation with spacing and debug alignments
+}
+
+
+// FIXME: Move to geometry additions.
+extension CGSize {
+
+    mutating func transpose() {
+        self = self.transposed
+    }
 
 }
