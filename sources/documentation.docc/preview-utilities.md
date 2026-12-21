@@ -21,7 +21,7 @@ A collection of modifiers, views, extensions, and other utilities for building p
 ## Topics
 
 ### Views
-+ ``CaptionRectangle``
++ ``CaptionedRectangle``
 + ``ClearRectangle``
 + ``DashedDivider``
 + ``VisibleSpacer``

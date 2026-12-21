@@ -204,7 +204,7 @@ private struct PreviewContent {
 
     VStack(alignment: horizontalAlignment.alignment) {
         Text("Lorem ipsum dolor")
-        CaptionRectangle(
+        CaptionedRectangle(
             "Fixed Size", color: .indigo, frame: [200, 50],
             traits: .displaySize, .alignment(.topLeading))
         Text("Text with\nmultiple\nlines")
@@ -223,7 +223,7 @@ private struct PreviewContent {
 
     HStack(alignment: verticalAlignment.alignment) {
         Text("Lorem ipsum dolor")
-        CaptionRectangle(
+        CaptionedRectangle(
             "Fixed Size", color: .purple, frame: [100, 150],
             traits: .displaySize, .alignment(.top))
         Text("Text with\nmultiple\nlines")

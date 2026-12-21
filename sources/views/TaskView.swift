@@ -105,7 +105,7 @@ private struct PreviewContent {
 
     let imageSize: CGSize = .square(of: 150)
     ZStack {
-        CaptionRectangle("Placeholder", color: .gray, frame: .size(imageSize), traits: .alignment(.top))
+        CaptionedRectangle("Placeholder", color: .gray, frame: .size(imageSize), traits: .alignment(.top))
 
         TaskView {
             taskState = "Generating"
@@ -134,7 +134,7 @@ private struct PreviewContent {
         taskState = "Done"
         return platformImage
     } pending: {
-        CaptionRectangle("Pending\nContent", color: .green, frame: .size(imageSize))
+        CaptionedRectangle("Pending\nContent", color: .green, frame: .size(imageSize))
     } completed: { platformImage in
         Image(platformImage: platformImage)
     }
@@ -156,7 +156,7 @@ private struct PreviewContent {
 
     let imageSize: CGSize = .square(of: 150)
     ZStack {
-        CaptionRectangle("Placeholder", color: .gray, frame: .size(imageSize))
+        CaptionedRectangle("Placeholder", color: .gray, frame: .size(imageSize))
 
         TaskView {
             taskState = "Generating"
@@ -185,7 +185,7 @@ private struct PreviewContent {
 
     let imageSize: CGSize = .square(of: 150)
     ZStack {
-        CaptionRectangle("Placeholder", color: .gray, frame: .size(imageSize))
+        CaptionedRectangle("Placeholder", color: .gray, frame: .size(imageSize))
         .overlay {
             TaskView {
                 taskState = "Generating"

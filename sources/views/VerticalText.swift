@@ -93,7 +93,7 @@ private struct PreviewContent {
         VerticalText(verbatim: string)
         .floatingCaption("Downwards Text", .colorStyle(.red), .alignment(.outerTrailingTop))
 
-        CaptionRectangle("Fixed Content", color: .red, size: [200, 100])
+        CaptionedRectangle("Fixed Content", color: .red, size: [200, 100])
     }
 
     DashedDivider()
@@ -102,7 +102,7 @@ private struct PreviewContent {
         VerticalText(verbatim: string, direction: .upwards)
         .floatingCaption("Upwards Text", .colorStyle(.blue), .alignment(.outerTrailingTop))
 
-        CaptionRectangle("Fixed Content", color: .blue, size: [200, 100])
+        CaptionedRectangle("Fixed Content", color: .blue, size: [200, 100])
     }
 }
 
@@ -125,7 +125,7 @@ private struct PreviewContent {
     VStack {
         VerticalText(verbatim: Strings.loremIpsum(words: verticalWordCount.arithmeticRoundedInt))
         Text(verbatim: Strings.loremIpsum(words: horizontalWordCount.arithmeticRoundedInt))
-        CaptionRectangle("Fixed Content", color: .yellow, size: [100, 100])
+        CaptionedRectangle("Fixed Content", color: .yellow, size: [100, 100])
     }
     .font(.caption)
     .floatingCaption("VStack", .colorStyle(.orange), .alignment(.outerBottomTrailing))
@@ -150,7 +150,7 @@ private struct PreviewContent {
     HStack {
         VerticalText(verbatim: Strings.loremIpsum(words: verticalWordCount.arithmeticRoundedInt))
         Text(verbatim: Strings.loremIpsum(words: horizontalWordCount.arithmeticRoundedInt))
-        CaptionRectangle("Fixed Content", color: .yellow, size: [100, 100])
+        CaptionedRectangle("Fixed Content", color: .yellow, size: [100, 100])
     }
     .font(.caption)
     .floatingCaption("VStack", .colorStyle(.orange), .alignment(.outerBottomTrailing))

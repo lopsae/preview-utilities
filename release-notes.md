@@ -1,14 +1,15 @@
 Release Notes
 =============
 
-v0.5.3 - CaptionRectangle Traits
---------------------------------
+v0.5.3 - CaptionedRectangle Traits
+----------------------------------
 In Development
 + Publicized `TransposedLayout` and add `View/transposeLayout(_:)`.
 + Publicized `Pathable`, and updated `Path` to implement `Pathable`.
 + Added `Framing`.
 + Updated `FloatingAlignedContainer` to use `ZStack` as its internal layout.
-+ Updated `CaptionRectangle` api:
++ Updated `CaptionedRectangle` api:
+    + Renamed from `CaptionRectangle`.
     + Added initializers with verbatim string caption and `Framing` parameters.
     + Deprecated previous initializers.
     + Renamed geometry traits to `displayWidth`, `displayHeight`, and `displaySize`.

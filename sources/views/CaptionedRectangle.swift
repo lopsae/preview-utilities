@@ -7,20 +7,20 @@
 public import SwiftUI
 
 
-/// Rectangle view configured with stroke, fill, floating caption, and optionally fixed size.
-public struct CaptionRectangle<FillStyle, StrokeStyle>: View
+/// Rectangle view configured with stroke, fill, floating caption, and optionally a fixed size.
+public struct CaptionedRectangle<FillStyle, StrokeStyle>: View
 where
     FillStyle: ShapeStyle,
     StrokeStyle: ShapeStyle
 {
 
-    typealias Defaults = CaptionRectangleDefaults
+    typealias Defaults = CaptionedRectangleDefaults
 
     let captionSource: TextSource?
     let fill: FillStyle
     let stroke: StrokeStyle
     let framing: Framing
-    let flatTraits: [CaptionRectangleTrait]
+    let flatTraits: [CaptionedRectangleTrait]
 
 
     // MARK: Inits
@@ -37,7 +37,7 @@ where
         fill: FillStyle = .gray.gradient.tertiary,
         stroke: StrokeStyle = .tertiary,
         frame framing: Framing = .unconstrained,
-        traits: some Sequence<CaptionRectangleTrait>
+        traits: some Sequence<CaptionedRectangleTrait>
     ) {
         self.captionSource = source
         self.fill        = fill
@@ -52,7 +52,7 @@ where
         fill: FillStyle = .gray.gradient.tertiary,
         stroke: StrokeStyle = .tertiary,
         frame framing: Framing = .unconstrained,
-        traits: CaptionRectangleTrait...
+        traits: CaptionedRectangleTrait...
     ) {
         self.captionSource = .localizedKey(localizedKey)
         self.fill        = fill
@@ -67,7 +67,7 @@ where
         fill: FillStyle = .gray.gradient.tertiary,
         stroke: StrokeStyle = .tertiary,
         frame framing: Framing = .unconstrained,
-        traits: CaptionRectangleTrait...
+        traits: CaptionedRectangleTrait...
     ) {
         self.captionSource = .verbatim(string)
         self.fill        = fill
@@ -81,7 +81,7 @@ where
         _ localizedKey: LocalizedStringKey,
         color: Color,
         frame framing: Framing = .unconstrained,
-        traits: CaptionRectangleTrait...
+        traits: CaptionedRectangleTrait...
     )
         where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
     {
@@ -99,7 +99,7 @@ where
         verbatim string: String,
         color: Color,
         frame framing: Framing = .unconstrained,
-        traits: CaptionRectangleTrait...
+        traits: CaptionedRectangleTrait...
     )
         where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
     {
@@ -123,13 +123,13 @@ where
         borderWidth: CGFloat = 1,
         width: CGFloat? = nil,
         height: CGFloat? = nil,
-        traits: some Sequence<CaptionRectangleTrait>
+        traits: some Sequence<CaptionedRectangleTrait>
     ) {
         self.captionSource = .localizedKey(localizedKey)
         self.fill        = fill
         self.stroke      = stroke
         self.framing = .init(width: width, height: height)
-        let collectedTraits: [CaptionRectangleTrait] = [
+        let collectedTraits: [CaptionedRectangleTrait] = [
             .borderWidth(borderWidth),
             .traits(traits)
         ]
@@ -145,7 +145,7 @@ where
         borderWidth: CGFloat = 1,
         width: CGFloat? = nil,
         height: CGFloat? = nil,
-        traits: CaptionRectangleTrait...
+        traits: CaptionedRectangleTrait...
     ) {
         self.init(
             localizedKey, fill: fill, stroke: stroke, borderWidth: borderWidth,
@@ -160,7 +160,7 @@ where
         stroke: StrokeStyle = .tertiary,
         borderWidth: CGFloat = 1,
         size: CGSize,
-        traits: CaptionRectangleTrait...
+        traits: CaptionedRectangleTrait...
     ) {
         self.init(
             localizedKey, fill: fill, stroke: stroke, borderWidth: borderWidth,
@@ -175,7 +175,7 @@ where
         borderWidth: CGFloat = 1,
         width: CGFloat? = nil,
         height: CGFloat? = nil,
-        traits: CaptionRectangleTrait...
+        traits: CaptionedRectangleTrait...
     )
         where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
     {
@@ -194,7 +194,7 @@ where
         color: Color,
         borderWidth: CGFloat = 1,
         size: CGSize,
-        traits: CaptionRectangleTrait...
+        traits: CaptionedRectangleTrait...
     )
         where FillStyle == AnyShapeStyle, StrokeStyle == AnyShapeStyle
     {
@@ -271,7 +271,7 @@ where
 
 
 // FIXME: Document.
-enum CaptionRectangleDefaults {
+enum CaptionedRectangleDefaults {
 
     static let borderWidth: CGFloat = .one
     static let cornerRadius: CGFloat = 16/2 // FIXME: Update to 8
@@ -286,17 +286,17 @@ enum CaptionRectangleDefaults {
 // `DebugGeometryModifier.Configuration`.
 //
 // This approach is chosen for the following reasons:
-// + CaptionRectangle is designed to have its styles defined through generics. A configuration
+// + CaptionedRectangle is designed to have its styles defined through generics. A configuration
 //   object cannot support generic styles, since the style would be locked to a specific type.
-// + CaptionRectangle keeps some of its configuration directly on its instance, and the traits
+// + CaptionedRectangle keeps some of its configuration directly on its instance, and the traits
 //   are intended as additional modifications that can be defined through the existence of the
 //   trait, or the last value of a trait.
 //
 // In general, a ``ConfigurationTrait`` is preferable in almost all cases. This implementation is
 // kept as an example of an alternate structure.
 
-/// Customizations that can be applied to a `CaptionRectangle`.
-public enum CaptionRectangleTrait: IdentifiableCase {
+/// Customizations that can be applied to a `CaptionedRectangle`.
+public enum CaptionedRectangleTrait: IdentifiableCase {
 
     /// Displays the width of the owner view along the text caption.
     case displayWidth
@@ -361,7 +361,7 @@ public enum CaptionRectangleTrait: IdentifiableCase {
 
 // MARK: - Trait Collection
 
-extension Sequence where Element == CaptionRectangleTrait {
+extension Sequence where Element == CaptionedRectangleTrait {
 
     func flattenTraits() -> [Element] {
         return self.flatMap { trait in
@@ -383,7 +383,7 @@ extension Sequence where Element == CaptionRectangleTrait {
 // in the collection of traits.
 // Or by overwrite: the last present trait is the active configuration.
 
-extension BidirectionalCollection where Element == CaptionRectangleTrait {
+extension BidirectionalCollection where Element == CaptionedRectangleTrait {
 
     var alignment: FloatingAlignment? {
         let caseInstance = lastCase(.alignment)
@@ -418,28 +418,28 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
 
 
 #Preview("Default", traits: .iPhoneProSizeForcedLayout) {
-    CaptionRectangle(
+    CaptionedRectangle(
         "Only *Size*",
         frame: [150, 100],
         traits: .displayHeight)
-    CaptionRectangle(
+    CaptionedRectangle(
         "With Fill,\nClear Stroke",
         fill: .mint.gradient.tertiary,
         stroke: .clear,
         frame: [150, 100],
         traits: .displayHeight)
 
-    CaptionRectangle(
+    CaptionedRectangle(
         "With _Color_",
         color: .mint,
         frame: [150, 100],
         traits: .displayHeight)
-    CaptionRectangle(
+    CaptionedRectangle(
         verbatim: "_Verbatim_ String",
         color: .blue,
         frame: [150, 100],
         traits: .displayHeight)
-    CaptionRectangle(
+    CaptionedRectangle(
         "Transposed",
         color: .blue,
         frame: [150, 100],
@@ -450,31 +450,31 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
 // MARK: Aligned
 
 #Preview("Aligned", traits: .iPhoneProSizeForcedLayout) {
-    CaptionRectangle(
+    CaptionedRectangle(
         "Top Leading\nCaption",
         color: .mint,
         frame: [150, 100],
         traits: .alignment(.topLeading), .displayHeight)
 
-    CaptionRectangle(
+    CaptionedRectangle(
         "Bottom Trailing\nCaption",
         color: .mint,
         frame: [150, 100],
         traits: .alignment(.bottomTrailing), .displayHeight)
 
-    CaptionRectangle(
+    CaptionedRectangle(
         "Leading Top\nCaption",
         color: .mint,
         frame: [150, 100],
         traits: .alignment(.outerLeadingTop), .displayHeight)
 
-    CaptionRectangle(
+    CaptionedRectangle(
         "Trailing\nCaption",
         color: .mint,
         frame: [150, 100],
         traits: .alignment(.outerTrailing), .displayHeight)
 
-    CaptionRectangle(
+    CaptionedRectangle(
         "Leading Under\nCaption",
         color: .mint,
         frame: [150, 100],
@@ -500,7 +500,7 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
     ZStack {
         ForEach(FloatingAlignment.allCases) { alignment in
             let stroke: AnyShapeStyle = .if(alignment == .center, then: .mint, else: .clear)
-            CaptionRectangle(
+            CaptionedRectangle(
                 "aligned\n\(alignment.abbreviatedName)\ncontent",
                 fill: .clear, stroke: stroke,
                 frame: .square(of: 200),
@@ -529,7 +529,7 @@ extension BidirectionalCollection where Element == CaptionRectangleTrait {
     ZStack {
         ForEach(FloatingAlignment.allCases) { alignment in
             let stroke: AnyShapeStyle = .if(alignment == .center, then: .mint, else: .clear)
-            CaptionRectangle(
+            CaptionedRectangle(
                 "aligned\n\(alignment.abbreviatedName)\ncontent",
                 fill: .clear, stroke: stroke,
                 frame: .square(of: 200),

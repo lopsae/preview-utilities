@@ -184,7 +184,7 @@ private struct PreviewContent {
             currentValueFormat: .fractionLength(2),
             boundsValueFormat: .arithmeticRoundedInteger)
 
-        CaptionRectangle(
+        CaptionedRectangle(
             "Fixed Content", color: .red,
             width: 150, height: fixedHeight,
             traits: .displayHeight)

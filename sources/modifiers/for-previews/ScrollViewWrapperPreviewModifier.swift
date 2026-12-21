@@ -35,7 +35,7 @@ extension PreviewTrait where T == Preview.ViewTraits {
 #Preview("Default", traits: .scrollViewWrap) {
     ForEach(0..<10) { index in
         Text(Strings.loremIpsum)
-        CaptionRectangle("Fixed Content", color: .brown, size: .square(of: 100))
+        CaptionedRectangle("Fixed Content", color: .brown, size: .square(of: 100))
     }
 }
 
@@ -43,6 +43,6 @@ extension PreviewTrait where T == Preview.ViewTraits {
 #Preview("HeaderFooter", traits: .scrollViewWrap, .fixedHeaderFooter(.showDividers)) {
     ForEach(0..<10) { index in
         Text(Strings.loremIpsum)
-        CaptionRectangle("Fixed Content", color: .brown, size: .square(of: 100))
+        CaptionedRectangle("Fixed Content", color: .brown, size: .square(of: 100))
     }
 }

@@ -89,7 +89,7 @@ private struct PreviewContent {
         boundsValueFormat: .arithmeticRoundedInteger)
     .padding()
 
-    CaptionRectangle(
+    CaptionedRectangle(
         "Fixed Content", fill: .mint.gradient.tertiary,
         width: 150, height: fixedHeight,
         traits: .displayHeight)

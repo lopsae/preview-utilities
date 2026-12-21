@@ -33,7 +33,7 @@ private struct PreviewContent {
     .font(.largeTitle)
     .foregroundStyle(.tertiary)
     .overlay(alignment: .centerLastTextBaseline) {
-        CaptionRectangle(
+        CaptionedRectangle(
             "Aligned to\nlast baseline", color: .teal,
             traits: .alignment(.bottomTrailing)
         )
@@ -70,7 +70,7 @@ private struct PreviewContent {
             .font(.largeTitle)
             .foregroundStyle(.tertiary)
 
-        CaptionRectangle(
+        CaptionedRectangle(
             "Aligned to\nlast baseline", color: .teal, frame: [100, 50],
             traits: .alignment(.bottomTrailing)
         ).alignmentGuide(.lastTextBaseline, moveTo: .top)

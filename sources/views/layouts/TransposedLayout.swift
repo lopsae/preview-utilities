@@ -190,10 +190,10 @@ private struct PreviewContent {
         boundsValueFormat: .arithmeticRoundedInteger)
 
     let view = Group {
-        CaptionRectangle(
+        CaptionedRectangle(
             "Wide", color: .brown, size: .init(width: wideWidth, height: 100),
             traits: .alignment(.topLeading))
-        CaptionRectangle(
+        CaptionedRectangle(
             "Tall", color: .yellow, size: .init(width: 100, height: tallHeight),
             traits: .alignment(.topTrailing))
     }

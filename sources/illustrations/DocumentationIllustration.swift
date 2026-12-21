@@ -213,7 +213,7 @@ extension PreviewTrait where T == Preview.ViewTraits {
 
 #Preview("Card", traits: .docsIllustration) {
     DocumentationIllustration(sizing: .card.half) {
-        CaptionRectangle("Api Collection Card\nUsing `half` size", color: .orange)
+        CaptionedRectangle("Api Collection Card\nUsing `half` size", color: .orange)
         .padding(40)
     }
     .padding()

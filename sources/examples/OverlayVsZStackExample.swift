@@ -28,7 +28,7 @@ private struct PreviewContent {
         position or size and providing alignment options.
         """)
 
-    CaptionRectangle("Parent Content", color: .blue, frame: .square(of: 200), traits: .displaySize)
+    CaptionedRectangle("Parent Content", color: .blue, frame: .square(of: 200), traits: .displaySize)
     .overlay(alignment: .bottomTrailing) {
         Text("Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit.")
         .font(.title3)
@@ -46,7 +46,7 @@ private struct PreviewContent {
         """)
 
     ZStack(alignment: .bottomTrailing) {
-        CaptionRectangle("Parent Content", color: .blue, frame: .square(of: 200), traits: .displaySize)
+        CaptionedRectangle("Parent Content", color: .blue, frame: .square(of: 200), traits: .displaySize)
         Text("Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit.")
         .font(.title3)
         .fixedSize()
@@ -66,7 +66,7 @@ private struct PreviewContent {
 
     VisibleSpacer()
 
-    CaptionRectangle("Parent Content", color: .blue, frame: .square(of: 150), traits: .displaySize)
+    CaptionedRectangle("Parent Content", color: .blue, frame: .square(of: 150), traits: .displaySize)
     .overlay(alignment: .bottomTrailing) {
         // Geometry reader will remain the size of its container, even if content is bigger.
         // And the content inside will always be topLeading aligned, with no way to configure.
@@ -92,7 +92,7 @@ private struct PreviewContent {
 
     VisibleSpacer()
 
-    CaptionRectangle("Parent Content", color: .blue, frame: .square(of: 150), traits: .displaySize)
+    CaptionedRectangle("Parent Content", color: .blue, frame: .square(of: 150), traits: .displaySize)
     // The overlay alignment is irrelevant, since the content will always take the available space.
     .overlay(alignment: .bottom) {
         GeometryReader { geometry in

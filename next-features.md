@@ -24,7 +24,7 @@ For 0.5.3
 
 For future versions
 -------------------
-+ Update CaptionRectangle to use its own traits, instead of FloatingCaption traits, also expose alignment as a parameter.
++ Update CaptionedRectangle to use its own traits, instead of FloatingCaption traits, also expose alignment as a parameter.
 + Use FloatingCaption as the main text component in DebugOverlay.
 + Figure out vertical text views that comply with layouts.
 + Enable vertical texts in FloatingCaption and DebugGeometry.

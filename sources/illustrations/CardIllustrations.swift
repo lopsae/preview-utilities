@@ -42,7 +42,7 @@ struct CardIllustrations {
                     }
                     .alignmentGuide(.leading, insetBy: 50)
                 }
-                CaptionRectangle(
+                CaptionedRectangle(
                     "Recommended Content Size\nUsing `card.half`",
                     color: .orange, frame: .size(CardIllustrations.contentSize),
                     traits: .displaySize

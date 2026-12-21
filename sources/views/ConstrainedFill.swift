@@ -128,10 +128,10 @@ private struct PreviewContent {
             horizontal: horizontalAlignment.alignment,
             vertical: verticalAlignment.alignment)
         ConstrainedFill(alignment: alignment) {
-            CaptionRectangle(
+            CaptionedRectangle(
                 "Fixed Size", color: .red, size: .init(squareOf: 300),
                 traits: .displaySize, .alignment(.topLeading))
-            CaptionRectangle("Flexible\nRectangle", color: .green)
+            CaptionedRectangle("Flexible\nRectangle", color: .green)
             Text(Strings.sphinxOfBlackQuartz)
         }
         .floatingCaption("ConstrainedFill", .colorStyle(.blue), .alignment(.outerBottomTrailing))

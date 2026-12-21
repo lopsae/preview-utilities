@@ -292,7 +292,7 @@ private extension View {
 
 
 #Preview("Overlay&Frame") {
-    CaptionRectangle("Overlaid Content", color: .blue, frame: [120, 40])
+    CaptionedRectangle("Overlaid Content", color: .blue, frame: [120, 40])
     .overlay(relativeAlignment: .outerLeading) {
         Text("Relative Leading")
         .fixedSize()
@@ -300,7 +300,7 @@ private extension View {
 
     DashedDivider()
 
-    CaptionRectangle("Overlaid Content", color: .blue, frame: [120, 40])
+    CaptionedRectangle("Overlaid Content", color: .blue, frame: [120, 40])
     .overlay(relativeAlignment: .outerTrailing) {
         Text("Relative Trailing")
         .fixedSize()

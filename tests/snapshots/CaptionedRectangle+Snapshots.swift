@@ -22,24 +22,24 @@ struct CaptionedRectangleSnapshots {
         let rectSize: CGSize = [150, 60]
 
         Snapshots.assertView("default", spacing: 10, colorSchemes: .all) {
-            CaptionRectangle("Default\nwith _Formatting_", frame: .size(rectSize))
-            CaptionRectangle(verbatim: "Verbatim\nwithout _Formatting_, ", frame: .size(rectSize))
+            CaptionedRectangle("Default\nwith _Formatting_", frame: .size(rectSize))
+            CaptionedRectangle(verbatim: "Verbatim\nwithout _Formatting_, ", frame: .size(rectSize))
         }
 
         Snapshots.assertView("color", spacing: 10, colorSchemes: .all) {
-            CaptionRectangle("Color\nwith _Formatting_", color: .pink, frame: .size(rectSize))
-            CaptionRectangle(verbatim: "Verbatim\nwithout _Formatting_", color: .pink, frame: .size(rectSize))
+            CaptionedRectangle("Color\nwith _Formatting_", color: .pink, frame: .size(rectSize))
+            CaptionedRectangle(verbatim: "Verbatim\nwithout _Formatting_", color: .pink, frame: .size(rectSize))
         }
 
         Snapshots.assertView("styled", spacing: 10, colorSchemes: .all) {
-            CaptionRectangle("Styled\nwith _Formatting_", fill: .brown.secondary, stroke: .pink, frame: .size(rectSize))
-            CaptionRectangle(verbatim: "Verbatim\nwithout _Formatting_", fill: .brown.secondary, stroke: .pink, frame: .size(rectSize))
+            CaptionedRectangle("Styled\nwith _Formatting_", fill: .brown.secondary, stroke: .pink, frame: .size(rectSize))
+            CaptionedRectangle(verbatim: "Verbatim\nwithout _Formatting_", fill: .brown.secondary, stroke: .pink, frame: .size(rectSize))
         }
 
         Snapshots.assertView("expanding", spacing: 10) {
-            CaptionRectangle("LocalizedKey\nExpanding")
+            CaptionedRectangle("LocalizedKey\nExpanding")
             .frame(size: rectSize)
-            CaptionRectangle(verbatim: "Verbatim\nExpanding")
+            CaptionedRectangle(verbatim: "Verbatim\nExpanding")
             .frame(size: rectSize)
         }
     }
@@ -47,9 +47,9 @@ struct CaptionedRectangleSnapshots {
 
     @Test func frames() {
         Snapshots.assertView("expanding", layout: .hStack) {
-            CaptionRectangle("Expanding\nWide", color: .pink)
+            CaptionedRectangle("Expanding\nWide", color: .pink)
             .frame(size: [100, 40])
-            CaptionRectangle("Expanding\nTall", color: .pink, traits: .rotation(.upward))
+            CaptionedRectangle("Expanding\nTall", color: .pink, traits: .rotation(.upward))
             .frame(size: [40, 100])
         }
 
@@ -57,26 +57,26 @@ struct CaptionedRectangleSnapshots {
         let short: CGFloat = 40
 
         Snapshots.assertView("fixedWidth") {
-            CaptionRectangle("Fixed Width\n(Unconstrained Height)", color: .pink, frame: .width(short), traits: .rotation(.upward))
+            CaptionedRectangle("Fixed Width\n(Unconstrained Height)", color: .pink, frame: .width(short), traits: .rotation(.upward))
             .frame(squareOf: long)
             .background(.quaternary)
         }
 
         Snapshots.assertView("fixedHeight") {
-            CaptionRectangle("Fixed Height\n(Unconstrained Width)", color: .pink, frame: .height(short))
+            CaptionedRectangle("Fixed Height\n(Unconstrained Width)", color: .pink, frame: .height(short))
             .frame(size: .square(of: long))
             .background(.quaternary)
         }
 
         Snapshots.assertView("expandingWidth") {
             VStack(spacing: 10) {
-                CaptionRectangle(
+                CaptionedRectangle(
                     "Expanding Width\nFixed Height",
                     color: .pink, frame: .init(width: .expanding, height: .fixed(short)),
                     traits: .rotation(.identity)
                 )
 
-                CaptionRectangle(
+                CaptionedRectangle(
                     "Unconstrained Width\nFixed Height",
                     color: .pink, frame: .init(width: .unconstrained, height: .fixed(short)),
                     traits: .rotation(.identity)
@@ -88,13 +88,13 @@ struct CaptionedRectangleSnapshots {
 
         Snapshots.assertView("expandingHeigth") {
             HStack(spacing: 10) {
-                CaptionRectangle(
+                CaptionedRectangle(
                     "Expanding Height\nFixed Width",
                     color: .pink, frame: .init(width: .fixed(short), height: .expanding),
                     traits: .rotation(.upward)
                 )
 
-                CaptionRectangle(
+                CaptionedRectangle(
                     "Unconstrained Height\nFixed Width",
                     color: .pink, frame: .init(width: .fixed(short), height: .unconstrained),
                     traits: .rotation(.upward)
@@ -109,9 +109,9 @@ struct CaptionedRectangleSnapshots {
     @Test func geometry() {
         let rectSize: CGSize = [160, 40]
         Snapshots.assertView("all", spacing: 10) {
-            CaptionRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .displaySize)
-            CaptionRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .displayWidth)
-            CaptionRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .displayHeight)
+            CaptionedRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .displaySize)
+            CaptionedRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .displayWidth)
+            CaptionedRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .displayHeight)
         }
     }
 
@@ -121,7 +121,7 @@ struct CaptionedRectangleSnapshots {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
                 let stroke: Color = alignment == .center ? .pink : .clear
-                CaptionRectangle(
+                CaptionedRectangle(
                     verbatim: alignment.abbreviatedName,
                     fill: .clear, stroke: stroke,
                     traits: .alignment(alignment)
@@ -133,7 +133,7 @@ struct CaptionedRectangleSnapshots {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
                 let stroke: Color = alignment == .center ? .pink : .clear
-                CaptionRectangle(
+                CaptionedRectangle(
                     verbatim: alignment.abbreviatedName,
                     fill: .clear, stroke: stroke,
                     traits: .alignment(alignment), .drawCaptionBorder
@@ -145,7 +145,7 @@ struct CaptionedRectangleSnapshots {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
                 let stroke: Color = alignment == .center ? .pink : .clear
-                CaptionRectangle(
+                CaptionedRectangle(
                     verbatim: alignment.abbreviatedName,
                     fill: .clear, stroke: stroke,
                     traits: .alignment(alignment), .drawAlignmentGuides
@@ -157,7 +157,7 @@ struct CaptionedRectangleSnapshots {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
                 let stroke: Color = alignment == .center ? .pink : .clear
-                CaptionRectangle(
+                CaptionedRectangle(
                     verbatim: alignment.abbreviatedName,
                     fill: .clear, stroke: stroke,
                     traits: .alignment(alignment), .borderWidth(10), .drawCaptionBorder

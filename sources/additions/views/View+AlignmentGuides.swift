@@ -211,7 +211,7 @@ private struct PreviewContent {
     .padding(.bottom)
 
     VStack(alignment: .leading) {
-        CaptionRectangle("Fixed Content", color: .gray, frame: [100, 50])
+        CaptionedRectangle("Fixed Content", color: .gray, frame: [100, 50])
         .debugAlignmentGuide(horizontal: .leading, .fixedLength(150), .anchor(.top))
 
         let guideMarker: DebugHorizontalAlignmentGuideModifier.ConcreteTrait  = [
@@ -243,7 +243,7 @@ private struct PreviewContent {
         .frame(height: 40)
 
     VStack(alignment: .trailing) {
-        CaptionRectangle("Fixed Content", color: .gray, frame: [100, 50])
+        CaptionedRectangle("Fixed Content", color: .gray, frame: [100, 50])
         .debugAlignmentGuide(horizontal: .trailing, .fixedLength(150), .anchor(.top))
 
         let guideMarker: DebugHorizontalAlignmentGuideModifier.ConcreteTrait  = [
@@ -298,7 +298,7 @@ private struct PreviewContent {
         .alignmentGuide(.top, moveTo: .center, insetBy: 10)
         .debugAlignmentGuide(vertical: .top)
 
-        CaptionRectangle("Fixed Content", color: .gray, frame: [150, 20])
+        CaptionedRectangle("Fixed Content", color: .gray, frame: [150, 20])
         .debugAlignmentGuide(vertical: .top)
 
         Rectangle()
@@ -336,7 +336,7 @@ private struct PreviewContent {
         .alignmentGuide(.bottom, moveTo: .center, insetBy: 10)
         .debugAlignmentGuide(vertical: .bottom)
 
-        CaptionRectangle("Fixed Content", color: .gray, frame: [150, 20])
+        CaptionedRectangle("Fixed Content", color: .gray, frame: [150, 20])
         .debugAlignmentGuide(vertical: .bottom)
 
         Rectangle()
@@ -350,7 +350,7 @@ private struct PreviewContent {
     .padding()
 
     ZStack(alignment: .bottom) {
-        CaptionRectangle("Fixed\nContent", color: .gray, frame: [100, 100])
+        CaptionedRectangle("Fixed\nContent", color: .gray, frame: [100, 100])
     } // ZStack
     .floatingCaption("ZStack", .alignment(.outerTop), .colorStyle(.purple))
     .alignmentGuide(.bottom, outsetBy: 20)

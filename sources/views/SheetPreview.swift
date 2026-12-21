@@ -116,7 +116,7 @@ private struct PreviewContent {
 
     struct ExampleView: View {
         var body: some View {
-            CaptionRectangle("Example Preview", color: .orange, size: [200, 150])
+            CaptionedRectangle("Example Preview", color: .orange, size: [200, 150])
             .presentationDetents([.medium, .large])
         }
     }
@@ -177,7 +177,7 @@ private struct ContentLost_SheetWrapperPreviewModifier: PreviewModifier {
 
 @available(macOS, unavailable)
 #Preview("ContentLost", traits: .modifier(ContentLost_SheetWrapperPreviewModifier())) {
-    CaptionRectangle("Example Preview", color: .orange, size: [200, 150])
+    CaptionedRectangle("Example Preview", color: .orange, size: [200, 150])
 }
 
 

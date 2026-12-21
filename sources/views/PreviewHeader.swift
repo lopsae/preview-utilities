@@ -89,7 +89,7 @@ private struct PreviewContent {
 
     DashedDivider()
 
-    CaptionRectangle(
+    CaptionedRectangle(
         "Fixed Content", color: .red,
         width: 150, height: fixedHeight,
         traits: .displayHeight)
@@ -158,7 +158,7 @@ private struct PreviewContent {
 
     PreviewHeader(enableTopPadding: enableTopPadding, flexibleHeight: isFlexible)
     .safeAreaInset(edge: .top, spacing: .zero) {
-        CaptionRectangle(
+        CaptionedRectangle(
             "Top SafeArea", fill: .green.gradient.quaternary,
             width: 100, height: topSafeAreaInset,
             traits: .displayHeight, .alignment(.outerTrailing))

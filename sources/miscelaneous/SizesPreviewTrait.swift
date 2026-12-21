@@ -41,7 +41,7 @@ extension PreviewTrait where T == Preview.ViewTraits {
 
 
 #Preview("Fixed", traits: .iPhoneProSizeLayout) {
-    CaptionRectangle(
+    CaptionedRectangle(
         "In macOS the fixed \n size of this view will \n override the preview \n size.",
         color: .teal, size: .square(of: 120)
     )
@@ -49,5 +49,5 @@ extension PreviewTrait where T == Preview.ViewTraits {
 
 
 #Preview("Forced", traits: .iPhoneProSizeForcedLayout) {
-    CaptionRectangle("Fixed Size", color: .teal, size: .square(of: 120))
+    CaptionedRectangle("Fixed Size", color: .teal, size: .square(of: 120))
 }

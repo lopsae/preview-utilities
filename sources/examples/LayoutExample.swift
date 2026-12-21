@@ -85,10 +85,10 @@ private struct PreviewContent {
         boundsValueFormat: .arithmeticRoundedInteger)
 
     ExampleZStack {
-        CaptionRectangle(
+        CaptionedRectangle(
             "Wide", color: .brown, frame: [wideWidth, 100],
             traits: .alignment(.topLeading))
-        CaptionRectangle(
+        CaptionedRectangle(
             "Tall", color: .yellow, frame: [100, tallHeight],
             traits: .alignment(.topTrailing))
     }

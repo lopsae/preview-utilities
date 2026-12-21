@@ -216,7 +216,7 @@ private struct PreviewContent {
 
     SafeAreaPad(edge: .top)
         .safeAreaInset(edge: .top, spacing: .zero) {
-            CaptionRectangle(
+            CaptionedRectangle(
                 "Top SafeArea", fill: .green.gradient.quaternary,
                 width: 100, height: safeAreaInset,
                 traits: .displayHeight, .alignment(.outerTrailing))
@@ -237,7 +237,7 @@ private struct PreviewContent {
 
     SafeAreaPad(edge: .bottom)
     .safeAreaInset(edge: .bottom, spacing: .zero) {
-        CaptionRectangle(
+        CaptionedRectangle(
             "Bottom SafeArea", fill: .green.gradient.quaternary,
             width: 100, height: safeAreaInset,
             traits: .displayHeight, .alignment(.outerLeading))

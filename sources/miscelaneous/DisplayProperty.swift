@@ -78,7 +78,7 @@ extension Toggle {
     Text(property: property)
     Toggle(property: $property)
 
-    CaptionRectangle(
+    CaptionedRectangle(
         "Content", color: property.value ? .teal : .indigo,
         size: .square(of: 100))
 }

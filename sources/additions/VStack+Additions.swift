@@ -43,9 +43,9 @@ private struct PreviewContent {
 
 #Preview("Default", traits: .headerFooter, PreviewContent.layout) {
     let content = Group {
-        CaptionRectangle("First",  color: .mint, frame: [100, 50])
-        CaptionRectangle("Second", color: .mint, frame: [200, 50])
-        CaptionRectangle("Third",  color: .mint, frame: [150, 50])
+        CaptionedRectangle("First",  color: .mint, frame: [100, 50])
+        CaptionedRectangle("Second", color: .mint, frame: [200, 50])
+        CaptionedRectangle("Third",  color: .mint, frame: [150, 50])
     }
 
     VStack.expandingWidth(alignment: .leading) {

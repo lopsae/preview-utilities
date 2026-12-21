@@ -90,7 +90,7 @@ private struct PreviewContent {
     static let layout: PreviewTrait<Preview.ViewTraits> = .iPhoneProSizeForcedLayout
 
     static func fixedHeightContent(height: CGFloat = 100) -> some View {
-        CaptionRectangle(
+        CaptionedRectangle(
             "Preview\nContent", color: .red,
             width: 100, height: height)
     }

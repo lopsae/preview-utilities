@@ -137,7 +137,7 @@ private struct PreviewContent {
 
     ScrollView(.horizontal) {
         HStack(0...9, id: \.self) { index in
-            CaptionRectangle("Item \(index)", color: .pink, frame: .square(of: 100))
+            CaptionedRectangle("Item \(index)", color: .pink, frame: .square(of: 100))
         }
     }
     .onScrollGeometryChange(of: \.contentOffset.x, binding: $contentOffset)
@@ -164,7 +164,7 @@ private struct PreviewContent {
 
     ScrollView(.horizontal) {
         HStack(0...9, id: \.self) { index in
-            CaptionRectangle("Item \(index)", color: .pink, frame: .square(of: 100))
+            CaptionedRectangle("Item \(index)", color: .pink, frame: .square(of: 100))
         }
     }
     .onScrollGeometryChange(of: \.contentOffset.x, binding: $contentOffset)

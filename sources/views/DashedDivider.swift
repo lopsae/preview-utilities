@@ -46,30 +46,30 @@ private struct PreviewContent {
 
 #Preview("Default", traits: .headerFooter, PreviewContent.layout) {
     VStack {
-        CaptionRectangle("Content", color: .cyan, frame: [150, 40])
+        CaptionedRectangle("Content", color: .cyan, frame: [150, 40])
         DashedDivider()
-        CaptionRectangle("Content", color: .cyan, frame: [150, 40])
+        CaptionedRectangle("Content", color: .cyan, frame: [150, 40])
         DashedDivider()
-        CaptionRectangle("Content", color: .cyan, frame: [150, 40])
+        CaptionedRectangle("Content", color: .cyan, frame: [150, 40])
     }
     .floatingCaption("VStack", .colorStyle(.cyan), .alignment(.topLeading))
 
     HStack {
-        CaptionRectangle("Content\nfixed height", color: .mint, frame: .height(60))
+        CaptionedRectangle("Content\nfixed height", color: .mint, frame: .height(60))
         DashedDivider(axis: .vertical)
-        CaptionRectangle("Content", color: .mint, frame: .width(70))
+        CaptionedRectangle("Content", color: .mint, frame: .width(70))
         DashedDivider(axis: .vertical)
-        CaptionRectangle("Content", color: .mint)
+        CaptionedRectangle("Content", color: .mint)
     }
     .frame(height: 60)
     .floatingCaption("HStack with fixed height", .colorStyle(.cyan), .alignment(.topLeading))
 
     HStack {
-        CaptionRectangle("Content\nfixed height", color: .mint, frame: .height(60))
+        CaptionedRectangle("Content\nfixed height", color: .mint, frame: .height(60))
         DashedDivider(axis: .vertical)
-        CaptionRectangle("Content", color: .red, frame: .width(70))
+        CaptionedRectangle("Content", color: .red, frame: .width(70))
         DashedDivider(axis: .vertical)
-        CaptionRectangle("Content", color: .red)
+        CaptionedRectangle("Content", color: .red)
     }
     .floatingCaption("HStack", .colorStyle(.cyan), .alignment(.topLeading))
 }
@@ -110,24 +110,24 @@ private struct PreviewContent {
         properly.
         """)
 
-    CaptionRectangle("Fixed Height", color: .brown, frame: [150, 20])
+    CaptionedRectangle("Fixed Height", color: .brown, frame: [150, 20])
 
     HStack {
-        CaptionRectangle("Fixed height\nContent", color: .mint, frame: .height(40))
+        CaptionedRectangle("Fixed height\nContent", color: .mint, frame: .height(40))
         DashedDivider(axis: .vertical)
-        CaptionRectangle("Expanding\nContent", color: .mint, frame: .width(70))
+        CaptionedRectangle("Expanding\nContent", color: .mint, frame: .width(70))
         DashedDivider(axis: .vertical)
-        CaptionRectangle("Expanding\nContent", color: .mint)
+        CaptionedRectangle("Expanding\nContent", color: .mint)
     }
     .frame(height: 60)
     .floatingCaption("HStack with fixed height", .colorStyle(.cyan), .alignment(.outerTopLeading))
 
     HStack {
-        CaptionRectangle("Fixed height\nContent", color: .mint, frame: .height(60))
+        CaptionedRectangle("Fixed height\nContent", color: .mint, frame: .height(60))
         DashedDivider(axis: .vertical)
-        CaptionRectangle("Squished\nContent!", color: .red, frame: .width(70))
+        CaptionedRectangle("Squished\nContent!", color: .red, frame: .width(70))
         DashedDivider(axis: .vertical)
-        CaptionRectangle("Squished\nContent!", color: .red)
+        CaptionedRectangle("Squished\nContent!", color: .red)
     }
     .floatingCaption("HStack", .colorStyle(.cyan), .alignment(.outerBottomLeading))
 }
@@ -150,12 +150,12 @@ private struct PreviewContent {
 
     VStack {
         VStack {
-            CaptionRectangle("Fixed Height", color: .brown, frame: [150, fixedHeight])
+            CaptionedRectangle("Fixed Height", color: .brown, frame: [150, fixedHeight])
 
             HStack {
-                CaptionRectangle("Fixed Size", color: .mint, frame: [100, 100])
+                CaptionedRectangle("Fixed Size", color: .mint, frame: [100, 100])
                 DashedDivider(axis: .vertical)
-                CaptionRectangle("Squished\nMax Height", color: .red, frame: .width(100))
+                CaptionedRectangle("Squished\nMax Height", color: .red, frame: .width(100))
             }
             .floatingCaption("HStack", .colorStyle(.cyan), .alignment(.topLeading))
         }
