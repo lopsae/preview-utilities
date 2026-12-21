@@ -44,28 +44,27 @@ struct CaptionRectangleSnapshots {
     }
 
 
-    @Test func sizes() {
+    @Test func frames() {
         let long: CGFloat = 120
         let short: CGFloat = 40
 
-        Snapshots.assertView("expanding", spacing: 10) {
-            CaptionRectangle("Expanding\nTall", color: .pink)
-            .frame(size: [short, long])
-
+        Snapshots.assertView("expanding", layout: .hStack) {
             CaptionRectangle("Expanding\nWide", color: .pink)
             .frame(size: [long, short])
+            CaptionRectangle("Expanding\nTall", color: .pink, traits: .rotation(.upward))
+            .frame(size: [short, long])
         }
 
         Snapshots.assertView("fixedWidth") {
-            CaptionRectangle("Expanding", color: .pink, width: short)
-            .frame(size: .square(of: long))
-            .background(.quinary)
+            CaptionRectangle("Expanding\nHeight", color: .pink, frame: .width(short), traits: .rotation(.upward))
+            .frame(squareOf: long)
+            .background(.quaternary)
         }
 
         Snapshots.assertView("fixedHeight") {
-            CaptionRectangle("Expanding", color: .pink, height: short)
+            CaptionRectangle("Expanding\nWidth", color: .pink, frame: .height(short))
             .frame(size: .square(of: long))
-            .background(.quinary)
+            .background(.quaternary)
         }
     }
 
