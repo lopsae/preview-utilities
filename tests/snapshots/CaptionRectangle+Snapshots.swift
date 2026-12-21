@@ -110,8 +110,11 @@ struct CaptionRectangleSnapshots {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
                 let stroke: Color = alignment == .center ? .pink : .clear
-                // FIXME: Needs verbatim.
-                CaptionRectangle("\(alignment.abbreviatedName)", fill: .clear, stroke: stroke, traits: .alignment(alignment))
+                CaptionRectangle(
+                    verbatim: alignment.abbreviatedName,
+                    fill: .clear, stroke: stroke,
+                    traits: .alignment(alignment)
+                )
             }
         }
 
@@ -119,8 +122,23 @@ struct CaptionRectangleSnapshots {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
                 let stroke: Color = alignment == .center ? .pink : .clear
-                // FIXME: Needs verbatim.
-                CaptionRectangle("\(alignment.abbreviatedName)", fill: .clear, stroke: stroke, traits: .alignment(alignment), .drawsCaptionBorder)
+                CaptionRectangle(
+                    verbatim: alignment.abbreviatedName,
+                    fill: .clear, stroke: stroke,
+                    traits: .alignment(alignment), .drawsCaptionBorder
+                )
+            }
+        }
+
+        Snapshots.assertView("allWithAlignments") {
+            TestViews.quinaryGraySquare()
+            .overlayFloatingAlignments { alignment in
+                let stroke: Color = alignment == .center ? .pink : .clear
+                CaptionRectangle(
+                    verbatim: alignment.abbreviatedName,
+                    fill: .clear, stroke: stroke,
+                    traits: .alignment(alignment), .drawAlignmentGuides
+                )
             }
         }
 
@@ -128,8 +146,11 @@ struct CaptionRectangleSnapshots {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
                 let stroke: Color = alignment == .center ? .pink : .clear
-                // FIXME: Needs verbatim.
-                CaptionRectangle("\(alignment.abbreviatedName)", fill: .clear, stroke: stroke, borderWidth: 4, traits: .alignment(alignment))
+                CaptionRectangle(
+                    verbatim: alignment.abbreviatedName,
+                    fill: .clear, stroke: stroke,
+                    traits: .alignment(alignment), .borderWidth(10), .drawsCaptionBorder
+                )
             }
         }
     }
