@@ -22,7 +22,7 @@ public import SwiftUI
 /// Here it is labeled `expanding` since it is assumed the content will be an expanding rect.
 public struct Framing {
 
-    enum Length {
+    public enum Length {
         case fixed(CGFloat)
         case expanding
         case unconstrained
@@ -43,7 +43,7 @@ public struct Framing {
     var width: Length
     var height: Length
 
-    init(
+    public init(
         width: Length = .unconstrained,
         height: Length = .unconstrained
     ) {
@@ -51,7 +51,7 @@ public struct Framing {
         self.height = height
     }
 
-    init(
+    public init(
         width: CGFloat?,
         height: CGFloat?
     ) {
