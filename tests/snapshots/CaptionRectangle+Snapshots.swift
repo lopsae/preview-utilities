@@ -45,25 +45,61 @@ struct CaptionRectangleSnapshots {
 
 
     @Test func frames() {
-        let long: CGFloat = 120
-        let short: CGFloat = 40
-
         Snapshots.assertView("expanding", layout: .hStack) {
             CaptionRectangle("Expanding\nWide", color: .pink)
-            .frame(size: [long, short])
+            .frame(size: [100, 40])
             CaptionRectangle("Expanding\nTall", color: .pink, traits: .rotation(.upward))
-            .frame(size: [short, long])
+            .frame(size: [40, 100])
         }
 
+        let long: CGFloat = 160
+        let short: CGFloat = 40
+
         Snapshots.assertView("fixedWidth") {
-            CaptionRectangle("Expanding\nHeight", color: .pink, frame: .width(short), traits: .rotation(.upward))
+            CaptionRectangle("Fixed Width\n(Unconstrained Height)", color: .pink, frame: .width(short), traits: .rotation(.upward))
             .frame(squareOf: long)
             .background(.quaternary)
         }
 
         Snapshots.assertView("fixedHeight") {
-            CaptionRectangle("Expanding\nWidth", color: .pink, frame: .height(short))
+            CaptionRectangle("Fixed Height\n(Unconstrained Width)", color: .pink, frame: .height(short))
             .frame(size: .square(of: long))
+            .background(.quaternary)
+        }
+
+        Snapshots.assertView("expandingWidth") {
+            VStack(spacing: 10) {
+                CaptionRectangle(
+                    "Expanding Width\nFixed Height",
+                    color: .pink, frame: .init(width: .expanding, height: .fixed(short)),
+                    traits: .rotation(.identity)
+                )
+
+                CaptionRectangle(
+                    "Unconstrained Width\nFixed Height",
+                    color: .pink, frame: .init(width: .unconstrained, height: .fixed(short)),
+                    traits: .rotation(.identity)
+                )
+            }
+            .frame(squareOf: long)
+            .background(.quaternary)
+        }
+
+        Snapshots.assertView("expandingHeigth") {
+            HStack(spacing: 10) {
+                CaptionRectangle(
+                    "Expanding Height\nFixed Width",
+                    color: .pink, frame: .init(width: .fixed(short), height: .expanding),
+                    traits: .rotation(.upward)
+                )
+
+                CaptionRectangle(
+                    "Unconstrained Height\nFixed Width",
+                    color: .pink, frame: .init(width: .fixed(short), height: .unconstrained),
+                    traits: .rotation(.upward)
+                )
+            }
+            .frame(squareOf: long)
             .background(.quaternary)
         }
     }
