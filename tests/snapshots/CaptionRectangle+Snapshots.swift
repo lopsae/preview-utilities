@@ -15,24 +15,31 @@ import Testing
 @Suite(.snapshotTesting)
 struct CaptionRectangleSnapshots {
 
+    // FIXME: Test border trait.
+
     @Test func defaults() {
-        let rectSize: CGSize = [120, 40]
+        let rectSize: CGSize = [150, 60]
 
         Snapshots.assertView("default", spacing: 10, colorSchemes: .all) {
-            CaptionRectangle("Default", size: rectSize)
-            CaptionRectangle("Thick Border", borderWidth: 4, size: rectSize)
+            CaptionRectangle("Default\nwith _Formatting_", frame: .size(rectSize))
+            CaptionRectangle(verbatim: "Verbatim\nwithout _Formatting_, ", frame: .size(rectSize))
         }
 
         Snapshots.assertView("color", spacing: 10, colorSchemes: .all) {
-            CaptionRectangle("Color", color: .pink, frame: .size(rectSize))
-            CaptionRectangle("_Formatted_ Caption", color: .pink, frame: .size(rectSize))
-            CaptionRectangle("Thick Border", color: .pink, frame: .size(rectSize), traits: .borderWidth(4))
+            CaptionRectangle("Color\nwith _Formatting_", color: .pink, frame: .size(rectSize))
+            CaptionRectangle(verbatim: "Verbatim\nwithout _Formatting_", color: .pink, frame: .size(rectSize))
         }
 
         Snapshots.assertView("styled", spacing: 10, colorSchemes: .all) {
-            CaptionRectangle("Styled", fill: .brown, stroke: .pink, size: rectSize)
-            CaptionRectangle("_Formatted_ Caption", fill: .brown, stroke: .pink, size: rectSize)
-            CaptionRectangle("Thick Border", fill: .brown, stroke: .pink, borderWidth: 4, size: rectSize)
+            CaptionRectangle("Styled\nwith _Formatting_", fill: .brown.secondary, stroke: .pink, frame: .size(rectSize))
+            CaptionRectangle(verbatim: "Verbatim\nwithout _Formatting_", fill: .brown.secondary, stroke: .pink, frame: .size(rectSize))
+        }
+
+        Snapshots.assertView("expanding", spacing: 10) {
+            CaptionRectangle("LocalizedKey\nExpanding")
+            .frame(size: rectSize)
+            CaptionRectangle(verbatim: "Verbatim\nExpanding")
+            .frame(size: rectSize)
         }
     }
 
