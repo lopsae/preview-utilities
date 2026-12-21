@@ -267,8 +267,10 @@ where
 }
 
 
-// MARK: - Defaults
+// MARK: - Defaults & Alias
 
+@available(*, deprecated, renamed: "CaptionedRectangle", message: "Use `CaptionedRectangle` instead.")
+public typealias CaptionRectangle = CaptionedRectangle
 
 // FIXME: Document.
 enum CaptionedRectangleDefaults {
