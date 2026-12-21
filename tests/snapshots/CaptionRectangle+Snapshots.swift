@@ -16,6 +16,7 @@ import Testing
 struct CaptionRectangleSnapshots {
 
     // FIXME: Test border trait.
+    // FIXME: Test rotated captions.
 
     @Test func defaults() {
         let rectSize: CGSize = [150, 60]
@@ -106,7 +107,7 @@ struct CaptionRectangleSnapshots {
 
 
     @Test func geometry() {
-        let rectSize: CGSize = [120, 40]
+        let rectSize: CGSize = [160, 40]
         Snapshots.assertView("all", spacing: 10) {
             CaptionRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .displaySize)
             CaptionRectangle("Caption", color: .pink, frame: .size(rectSize), traits: .displayWidth)
