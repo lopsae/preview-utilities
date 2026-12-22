@@ -186,7 +186,7 @@ private struct PreviewContent {
 
         CaptionedRectangle(
             "Fixed Content", color: .red,
-            width: 150, height: fixedHeight,
+            frame: [150, fixedHeight],
             traits: .displayHeight)
     }
 

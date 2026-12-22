@@ -78,6 +78,7 @@ private struct PreviewContent {
 }
 
 
+// FIXME: Use rotated text for spacer.
 #Preview("Vertical", traits: .zeroSpacing, .headerFooter(.showDividers), PreviewContent.layout) {
     @Previewable @State var fixedHeight: Double = 100
 
@@ -91,7 +92,7 @@ private struct PreviewContent {
 
     CaptionedRectangle(
         "Fixed Content", fill: .mint.gradient.tertiary,
-        width: 150, height: fixedHeight,
+        frame: [150, fixedHeight],
         traits: .displayHeight)
 
     VisibleSpacer()

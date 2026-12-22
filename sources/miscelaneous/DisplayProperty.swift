@@ -80,6 +80,6 @@ extension Toggle {
 
     CaptionedRectangle(
         "Content", color: property.value ? .teal : .indigo,
-        size: .square(of: 100))
+        frame: .square(of: 100))
 }
 

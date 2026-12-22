@@ -129,7 +129,7 @@ private struct PreviewContent {
             vertical: verticalAlignment.alignment)
         ConstrainedFill(alignment: alignment) {
             CaptionedRectangle(
-                "Fixed Size", color: .red, size: .init(squareOf: 300),
+                "Fixed Size", color: .red, frame: .square(of: 300),
                 traits: .displaySize, .alignment(.topLeading))
             CaptionedRectangle("Flexible\nRectangle", color: .green)
             Text(Strings.sphinxOfBlackQuartz)

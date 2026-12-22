@@ -92,7 +92,8 @@ private struct PreviewContent {
     static func fixedHeightContent(height: CGFloat = 100) -> some View {
         CaptionedRectangle(
             "Preview\nContent", color: .red,
-            width: 100, height: height)
+            frame: [100, height]
+        )
     }
 
 }

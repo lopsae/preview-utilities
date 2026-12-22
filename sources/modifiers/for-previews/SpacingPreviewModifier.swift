@@ -29,9 +29,9 @@ private struct DebugSpacingPreviewModifier: PreviewModifier {
 
     func body(content: Content, context _: ()) -> some View {
         VStack(spacing: spacing) {
-            CaptionedRectangle("DebugSpacing Above", color: .gray, width: 150, height: 40)
+            CaptionedRectangle("DebugSpacing Above", color: .gray, frame: [150, 40])
             content
-            CaptionedRectangle("DebugSpacing Below", color: .gray, width: 150, height: 40)
+            CaptionedRectangle("DebugSpacing Below", color: .gray, frame: [150, 40])
         }
     }
 
@@ -80,10 +80,10 @@ private struct PreviewContent {
 
     struct Items: View {
         var body: some View {
-            CaptionedRectangle("First", color: .teal, size: .square(of: 100))
-            CaptionedRectangle("Second", color: .orange, size: .square(of: 100))
+            CaptionedRectangle("First", color: .teal, frame: .square(of: 100))
+            CaptionedRectangle("Second", color: .orange, frame: .square(of: 100))
             DashedDivider()
-            CaptionedRectangle("Third", color: .yellow, size: .square(of: 100))
+            CaptionedRectangle("Third", color: .yellow, frame: .square(of: 100))
         }
     }
 
