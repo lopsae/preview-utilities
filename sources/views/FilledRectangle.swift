@@ -11,10 +11,11 @@ public import SwiftUI
 public struct FilledRectangle<Style: ShapeStyle> : View {
 
     let fill: Style
-    private let size: FrameSize
+    // FIXME: Rename to frame.
+    private let size: Framing
 
 
-    /// Creates a filled rectangle constrained to width, height, or both.
+    /// Creates a filled rectangle optionally constrained to a given width or height.
     ///
     /// - Parameters:
     ///   - fill: The fill style of the rectangle.
@@ -42,65 +43,24 @@ public struct FilledRectangle<Style: ShapeStyle> : View {
     public var body: some View {
         Rectangle()
         .fill(fill)
-        .frame(size: size)
+        .frame(framing: size)
     }
 
 }
-
-
-/// Experimental structure to represent the possible frame constraints.
-/// See also `Framing` in `TestViews` for a parallel implementation.
-private struct FrameSize {
-
-    enum Length {
-        case fixed(CGFloat)
-        case unconstrained
-
-        init(_ value: CGFloat? = nil) {
-            self = value.map { .fixed($0) } ?? .unconstrained
-        }
-    }
-
-    let width: Length
-    let height: Length
-
-    init(width: CGFloat? = nil, height: CGFloat? = nil) {
-        self.width = .init(width)
-        self.height = .init(height)
-    }
-}
-
-
-private extension View {
-
-    func frame(size: FrameSize) -> some View {
-        let width: CGFloat? = switch size.width {
-        case .fixed(let length): length
-        case .unconstrained: nil
-        }
-        let height: CGFloat? = switch size.height {
-        case .fixed(let length): length
-        case .unconstrained: nil
-        }
-        return self.frame(width: width, height: height)
-    }
-
-}
-
 
 
 // MARK: - Previews
 
 
-#Preview(traits: .fixedHeader) {
+#Preview(traits: .spacing(30), .fixedHeader) {
     FilledRectangle(.cyan.gradient, width: 20)
     .frame(height: 100)
-    .floatingCaption(alignment: .outerTrailing, .size)
+    .floatingCaption(alignment: .outerBottom, .size)
 
     FilledRectangle(.cyan.gradient, height: 20)
     .frame(width: 100)
-    .floatingCaption(alignment: .outerTrailing, .size)
+    .floatingCaption(alignment: .outerBottom, .size)
 
     FilledRectangle(.cyan.gradient, size: .square(of: 50))
-    .floatingCaption(alignment: .outerTrailing, .size)
+    .floatingCaption(alignment: .outerBottom, .size)
 }
