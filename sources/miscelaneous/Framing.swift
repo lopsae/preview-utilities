@@ -20,9 +20,10 @@ public import SwiftUI
 /// intended to signify the frame is unconstrained, irrelevant of the content.
 ///
 /// Here it is labeled `expanding` since it is assumed the content will be an expanding rect.
-public struct Framing {
+nonisolated
+public struct Framing: Sendable {
 
-    public enum Length {
+    public enum Length: Sendable {
         case fixed(CGFloat)
         case expanding
         case unconstrained
@@ -40,8 +41,8 @@ public struct Framing {
         }
     }
 
-    var width: Length
-    var height: Length
+    public var width: Length
+    public var height: Length
 
     public init(
         width: Length = .unconstrained,
@@ -75,7 +76,7 @@ public struct Framing {
         .init(width: .fixed(value.width), height: .fixed(value.height))
     }
 
-    static func square(of value: CGFloat) -> Self {
+    public static func square(of value: CGFloat) -> Self {
         .size(.square(of: value))
     }
 
@@ -112,7 +113,7 @@ extension Framing: ExpressibleByArrayLiteral {
 extension View {
 
     // FIXME: Add alignment parameter.
-    func frame(framing: Framing) -> some View {
+    public func frame(framing: Framing) -> some View {
         // FIXME: Figure out a better name.
         let widthLengths  = framing.width.lengths
         let heightLengths = framing.height.lengths
