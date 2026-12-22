@@ -20,16 +20,9 @@ extension View {
     }
 
     @inlinable nonisolated
-    public func maxWidthFrame(alignment: Alignment = .center) -> some View {
-        self.frame(maxWidth: .infinity, alignment: alignment)
-    }
-
-
-    @inlinable nonisolated
     public func expandingWidthFrame(alignment: Alignment = .center) -> some View {
         self.frame(maxWidth: .infinity, alignment: alignment)
     }
-
 
     @inlinable nonisolated
     public func expandingWidthFrame(height: CGFloat, alignment: Alignment = .center) -> some View {
@@ -37,31 +30,16 @@ extension View {
             .frame(height: height, alignment: alignment)
     }
 
-
-    @inlinable nonisolated
-    public func maxHeightFrame(alignment: Alignment = .center) -> some View {
-        self.frame(maxHeight: .infinity, alignment: alignment)
-    }
-
-
     @inlinable nonisolated
     public func expandingHeightFrame(alignment: Alignment = .center) -> some View {
         self.frame(maxHeight: .infinity, alignment: alignment)
     }
 
-
     @inlinable nonisolated
-    public func maxHeightFrame(width: CGFloat, alignment: Alignment = .center) -> some View {
+    public func expandingHeightFrame(width: CGFloat, alignment: Alignment = .center) -> some View {
         self.frame(maxHeight: .infinity, alignment: alignment)
             .frame(width: width, alignment: alignment)
     }
-
-
-    @inlinable nonisolated
-    public func maxSizeFrame(alignment: Alignment = .center) -> some View {
-        self.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment)
-    }
-
 
     @inlinable nonisolated
     public func expandingFrame(alignment: Alignment = .center) -> some View {
@@ -104,6 +82,35 @@ extension View {
         .maxWidthFrame(
             alignment: textAlignment.horizontalAlignment.orthogonalCenterAlignment
         )
+    }
+
+
+    // MARK: Deprecated
+
+
+    @available(*, deprecated, renamed: "expandingWidthFrame")
+    @inlinable nonisolated
+    public func maxWidthFrame(alignment: Alignment = .center) -> some View {
+        self.expandingWidthFrame(alignment: alignment)
+    }
+
+    @available(*, deprecated, renamed: "expandingHeightFrame")
+    @inlinable nonisolated
+    public func maxHeightFrame(alignment: Alignment = .center) -> some View {
+        self.expandingHeightFrame(alignment: alignment)
+    }
+
+    @available(*, deprecated, renamed: "expandingHeightFrame")
+    @inlinable nonisolated
+    public func maxHeightFrame(width: CGFloat, alignment: Alignment = .center) -> some View {
+        self.frame(maxHeight: .infinity, alignment: alignment)
+            .frame(width: width, alignment: alignment)
+    }
+
+    @available(*, deprecated, renamed: "expandingFrame")
+    @inlinable nonisolated
+    public func maxSizeFrame(alignment: Alignment = .center) -> some View {
+        self.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment)
     }
 
 }
