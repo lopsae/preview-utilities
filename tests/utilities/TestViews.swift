@@ -44,7 +44,7 @@ enum TestViews {
 extension TestViews {
 
     struct GrayRectConfiguration: TraitInitializable {
-        fileprivate var framing: Framing = .init(width: 120, height: 20)
+        fileprivate var framing: Framing = [120, 20]
         init() {}
     }
 
@@ -87,56 +87,3 @@ extension TestViews {
     }
 
 }
-
-
-// MARK: Experimental
-
-
-/// Experimental structure to represent the possible frame constraints.
-/// See also `FrameSize` in `FilledRectangle` for a parallel implementation.
-///
-/// One difference is that at `FrameSize` expanding is called `unconstrained` since there it is
-/// intended to signify the frame is unconstrained, irrelevant of the content.
-///
-/// Here it is labeled `expanding` since it is assumed the content will be an expanding rect.
-private struct Framing {
-
-    enum Length {
-        case fixed(CGFloat)
-        case expanding
-
-        init(_ value: CGFloat? = nil) {
-            if let value {
-                self = .fixed(value)
-            } else {
-                self = .expanding
-            }
-        }
-    }
-
-    var width: Length
-    var height: Length
-
-    init(width: CGFloat? = nil, height: CGFloat? = nil) {
-        self.width = .init(width)
-        self.height = .init(height)
-    }
-}
-
-
-private extension View {
-
-    func frame(framing: Framing) -> some View {
-        let width: CGFloat? = switch framing.width {
-        case .fixed(let length): length
-        case .expanding: nil
-        }
-        let height: CGFloat? = switch framing.height {
-        case .fixed(let length): length
-        case .expanding: nil
-        }
-        return self.frame(width: width, height: height)
-    }
-
-}
-
