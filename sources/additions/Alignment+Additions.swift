@@ -62,6 +62,10 @@ protocol AlignmentWithOrthogonal: Sendable {
     func alignment(withOrthogonal orthogonalAlignment: OrthogonalAlignment) -> Alignment
 
     /// The `Alignment` with the center orthogonal alignment.
+    ///
+    /// Forms an `Alignment` instance using `self` and the centered alignment in the orthogonal
+    /// axis. E.g. `HorizontalAlignment.leading.orthogonalCenterAlignment` returns
+    /// `Alignment.leading`.
     var orthogonalCenterAlignment: Alignment { get }
 }
 
