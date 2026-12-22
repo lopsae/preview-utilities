@@ -177,7 +177,6 @@ struct FloatingAlignedContainerSnapshots {
 
             // "identityFlexible" & "downwardFlexible" & "inverseFlexible" & "upwardsFlexible"
             Snapshots.assertView(rotation.displayName + "Flexible", size: snapshotSize) {
-                let spacing: CGFloat = 4
                 LazyVGrid(
                     columns: .repeating(.fixed(rectSize.width, spacing: gridSpacing.width), count: 3),
                     spacing: gridSpacing.height
