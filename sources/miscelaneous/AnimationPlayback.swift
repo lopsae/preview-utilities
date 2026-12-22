@@ -126,8 +126,7 @@ extension Animation {
         ZStack {
             let caption = tuple.property.displayString.formatted(.capitalize.removingSpaces)
             let alignment: HorizontalAlignment = tuple.toggle ? .leading : .trailing
-            // FIXME: Needs verbatim.
-            CaptionedRectangle("\(caption)", color: .brown, frame: [100, 50])
+            CaptionedRectangle(verbatim: caption, color: .brown, frame: [100, 50])
             .expandingWidthFrame(alignment: alignment.orthogonalCenterAlignment)
             .animation(tuple.property.value.playback(playback), value: alignment)
 
