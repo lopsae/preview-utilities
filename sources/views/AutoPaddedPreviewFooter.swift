@@ -44,7 +44,7 @@ struct AutoPaddedPreviewFooter: View {
                 .padding(.top)
                 .padding(.top)
                 .minimumSafeAreaPadding(.bottom, minimumInset: textMinimumBottomSafeArea, printsUpdates: printsUpdates)
-                .maxWidthFrame()
+                .expandingWidthFrame()
         }  // VStack
         .background {
             ConcentricRectangle(minimumConcentricRadius: HeaderFooterContainer.minimumConcentricRadius)
@@ -102,12 +102,12 @@ private struct PreviewContent {
         VStack {
             content()
         }
-        .maxWidthFrame()
+        .expandingWidthFrame()
         .concentricSafeAreaBackground(fill: .orange, contentPaddingEdges: .not(.top))
 
         Text("Flexible")
         .foregroundStyle(.secondary)
-        .maxSizeFrame()
+        .expandingFrame()
         .concentricSafeAreaBackground(fill: .orange, paddingEdges: .not(.top))
     }
 
@@ -186,7 +186,7 @@ private struct PreviewContent {
     if !useDeviceSafeArea {
         Text("clear from device safe area")
         .font(.caption)
-        .maxWidthFrame()
+        .expandingWidthFrame()
         .concentricSafeAreaBackground(fill: .orange.tertiary)
     }
 

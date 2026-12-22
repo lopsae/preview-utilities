@@ -32,7 +32,7 @@ struct PreviewFooter: View {
             Image(systemName: "shoeprints.fill")
         }  // VStack
         .foregroundStyle(.tertiary)
-        .maxWidthFrame()
+        .expandingWidthFrame()
         .concentricSafeAreaBackground(
             fill: HeaderFooterContainer.backgroundStyle,
             contentPaddingEdges: paddingEdges,
@@ -65,13 +65,13 @@ private struct PreviewContent {
         VStack {
             content()
         }
-        .maxWidthFrame()
+        .expandingWidthFrame()
         .concentricSafeAreaBackground(fill: .orange, contentPaddingEdges: .not(.top))
 
         Text("Flexible")
         .foregroundStyle(.secondary)
         .font(.caption)
-        .maxSizeFrame()
+        .expandingFrame()
         .concentricSafeAreaBackground(fill: .orange, paddingEdges: .not(.top))
     }
 
@@ -121,29 +121,29 @@ private struct PreviewContent {
             "bottom of the window."
         )
         .fixedSize(horizontal: false, vertical: true)
-        .maxWidthFrame(alignment: .leading)
+        .expandingWidthFrame(alignment: .leading)
     }
 
     VisibleSpacer()
 
     PreviewFooter(enableBottomPadding: true, flexibleHeight: false)
-        .floatingCaption("**Enabled** padding", .alignment(.inner(.topLeading)), .padding(25))
-        .debugGeometry(.bordersWidth(2))
+    .floatingCaption("**Enabled** padding", .alignment(.inner(.topLeading)), .padding(25))
+    .debugGeometry(.bordersWidth(2))
 
     VisibleSpacer()
 
     PreviewFooter(enableBottomPadding: false, flexibleHeight: false)
-        .floatingCaption("**Disabled** padding", .alignment(.inner(.topLeading)), .padding(25))
-        .debugGeometry(.bordersWidth(2))
+    .floatingCaption("**Disabled** padding", .alignment(.inner(.topLeading)), .padding(25))
+    .debugGeometry(.bordersWidth(2))
 
     VisibleSpacer()
 
     PreviewFooter(enableBottomPadding: PreviewContent.platformEnableBottomPadding, flexibleHeight: false)
-        .floatingCaption(
-            "Platform padding: **`\(PreviewContent.platformEnableBottomPadding.description)`**",
-            .alignment(.inner(.topLeading)),
-            .padding(25))
-        .debugGeometry(.bordersWidth(2))
+    .floatingCaption(
+        "Platform padding: **`\(PreviewContent.platformEnableBottomPadding.description)`**",
+        .alignment(.inner(.topLeading)),
+        .padding(25))
+    .debugGeometry(.bordersWidth(2))
 }
 
 

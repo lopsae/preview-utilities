@@ -200,14 +200,14 @@ private struct PreviewContent {
 
     TransposedLayout { view }
     .debugGeometry(.size, .alignment(.outerBottom))
-    .maxSizeFrame()
+    .expandingFrame()
 
     DashedDivider()
     Text.caption("Transposed View")
 
     view.transposeLayout(.downward)
     .debugGeometry(.size, .alignment(.outerBottom))
-    .maxSizeFrame()
+    .expandingFrame()
 }
 
 
@@ -322,12 +322,12 @@ private struct PreviewContent {
 
     TransposedLayout { view }
     .debugGeometry(.size, .alignment(.bottom))
-    .maxSizeFrame()
+    .expandingFrame()
 
     DashedDivider()
     Text.caption("Transposed Views")
 
     view.transposeLayout(.downward)
     .debugGeometry(.size, .alignment(.outerTrailingBottom))
-    .maxSizeFrame()
+    .expandingFrame()
 }

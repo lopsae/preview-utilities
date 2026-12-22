@@ -203,7 +203,7 @@ private struct PreviewContent {
         }
         .visibleParent()
         .floatingCaption("Parent", .colorStyle(.purple), .alignment(.outerTrailingUnder))
-        .maxSizeFrame()
+        .expandingFrame()
 
         DashedDivider(axis: .vertical)
 
@@ -218,7 +218,7 @@ private struct PreviewContent {
         }
         .visibleParent()
         .floatingCaption("Parent", .colorStyle(.purple), .alignment(.outerTrailingUnder))
-        .maxSizeFrame()
+        .expandingFrame()
 
         DashedDivider(axis: .vertical)
 
@@ -233,7 +233,7 @@ private struct PreviewContent {
         }
         .visibleParent()
         .floatingCaption("Parent", .colorStyle(.purple), .alignment(.outerTrailingUnder))
-        .maxSizeFrame()
+        .expandingFrame()
     }
     .frame(height: 70)
 }
