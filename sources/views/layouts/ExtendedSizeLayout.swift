@@ -178,7 +178,7 @@ private struct PreviewContent {
                     Text("Leading")
                     .font(.caption)
                     .foregroundStyle(.red)
-                    .maxWidthFrame(alignment: .leading)
+                    .expandingWidthFrame(alignment: .leading)
                     .rotationEffect(.turn(-1/4))
                 }
                 .padding(.leading, 4)
@@ -225,7 +225,7 @@ private struct PreviewContent {
                 Text("Top")
                 .font(.caption)
                 .foregroundStyle(.red)
-                .maxWidthFrame(alignment: .trailing)
+                .expandingWidthFrame(alignment: .trailing)
                 .padding(.trailing, 4)
                 .padding(.top, 4)
             }

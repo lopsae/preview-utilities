@@ -158,7 +158,7 @@ extension View {
         Text("Minimum Inset: \(minimumInset, format: .fractionLength(2))")
             .font(.caption.monospaced())
     }
-    .maxWidthFrame()
+    .expandingWidthFrame()
     .minimumSafeAreaPadding(.bottom, minimumInset: minimumInset, printsUpdates: true)
     .debugGeometry(.safeAreaInsets, .alignment(.outerTopTrailing))
     .padding(.horizontal)
@@ -171,7 +171,7 @@ extension View {
     if !useDeviceSafeArea {
         Text("clear from device safe area")
         .font(.caption)
-        .maxWidthFrame()
+        .expandingWidthFrame()
         .concentricSafeAreaBackground(fill: .orange.tertiary)
     }
 

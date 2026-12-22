@@ -98,7 +98,7 @@ private struct PreviewContent {
 
 #Preview("Default", traits: PreviewContent.layout) {
     Text("Along top safe area")
-        .maxWidthFrame()
+        .expandingWidthFrame()
         .debugGeometry()
         .concentricSafeAreaBackground(fill: PreviewContent.backgroundFill)
         .debugGeometry()
@@ -106,7 +106,7 @@ private struct PreviewContent {
     VisibleSpacer()
 
     Text("Not adyacent to safe areas")
-        .maxWidthFrame()
+        .expandingWidthFrame()
         .debugGeometry()
         .concentricSafeAreaBackground(fill: PreviewContent.backgroundFill)
         .debugGeometry()
@@ -114,7 +114,7 @@ private struct PreviewContent {
     VisibleSpacer()
 
     Text("Along bottom safe area")
-        .maxWidthFrame()
+        .expandingWidthFrame()
         .debugGeometry()
         .concentricSafeAreaBackground(fill: PreviewContent.backgroundFill)
         .debugGeometry()
@@ -127,7 +127,7 @@ private struct PreviewContent {
         Text("Content along the top safe area usually needs only the default top padding.")
             .font(.caption)
     }
-    .maxWidthFrame()
+    .expandingWidthFrame()
     .debugGeometry()
     .concentricSafeAreaBackground(
         fill: PreviewContent.backgroundFill,
@@ -137,7 +137,7 @@ private struct PreviewContent {
     VisibleSpacer()
 
     Text("Surrounded by safe areas")
-        .maxWidthFrame()
+        .expandingWidthFrame()
         .debugGeometry()
         .concentricSafeAreaBackground(
             fill: PreviewContent.backgroundFill,
@@ -155,7 +155,7 @@ private struct PreviewContent {
         Text("However, in macOS this leaves the content touching the bottom of the background.")
             .font(.caption)
     }
-    .maxWidthFrame()
+    .expandingWidthFrame()
     .debugGeometry()
     .concentricSafeAreaBackground(
         fill: PreviewContent.backgroundFill,
@@ -166,7 +166,7 @@ private struct PreviewContent {
 
 #Preview("Adyacent", traits: PreviewContent.layout) {
     Text("Adyacent content above")
-        .maxWidthFrame()
+        .expandingWidthFrame()
         .debugGeometry()
         .concentricSafeAreaBackground(
             fill: PreviewContent.backgroundFill,
@@ -174,7 +174,7 @@ private struct PreviewContent {
         .debugGeometry()
 
     Text("Content with default paddings")
-        .maxWidthFrame()
+        .expandingWidthFrame()
         .concentricSafeAreaBackground(fill: PreviewContent.backgroundFill)
 
     VStack {
@@ -182,13 +182,12 @@ private struct PreviewContent {
         Text("Paddings in content adyacent to other backgrounds can be modified to keep consistent spacing")
             .font(.caption)
     }
-
-        .maxWidthFrame()
-        .debugGeometry()
-        .concentricSafeAreaBackground(
-            fill: PreviewContent.backgroundFill,
-            paddingEdges: .not(.top))
-        .debugGeometry()
+    .expandingWidthFrame()
+    .debugGeometry()
+    .concentricSafeAreaBackground(
+        fill: PreviewContent.backgroundFill,
+        paddingEdges: .not(.top))
+    .debugGeometry()
 }
 
 
@@ -198,7 +197,7 @@ private struct PreviewContent {
         Text("In iOS, since it does have a safe area, all content paddings are removed to allow the header to hug the top.")
             .font(.caption)
     }
-    .maxWidthFrame()
+    .expandingWidthFrame()
     .debugGeometry()
     .concentricSafeAreaBackground(
         fill: PreviewContent.backgroundFill,
@@ -213,7 +212,7 @@ private struct PreviewContent {
         Text("In iOS, since it does have a safe area, all content paddings are removed to allow the footer to hug the bottom.")
             .font(.caption)
     }
-    .maxWidthFrame()
+    .expandingWidthFrame()
     .debugGeometry()
     .concentricSafeAreaBackground(
         fill: PreviewContent.backgroundFill,

@@ -73,7 +73,8 @@ public struct ThreadInfo: Sendable {
     Grid(alignment: .leading, horizontalSpacing: 20) {
         GridRow {
             Text("Context").bold()
-            Text("Thread").bold().maxWidthFrame(alignment: .leading)
+            Text("Thread").bold()
+            .expandingWidthFrame(alignment: .leading)
         }
 
         Divider().gridCellUnsizedAxes(.horizontal)

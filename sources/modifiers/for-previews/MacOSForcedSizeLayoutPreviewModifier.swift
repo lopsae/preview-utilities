@@ -80,7 +80,7 @@ private struct PreviewContent {
         var body: some View {
             VStack {
                 Text(caption)
-                    .maxWidthFrame(alignment: .leading)
+                    .expandingWidthFrame(alignment: .leading)
                     .padding(8)
                     .background(.gray.tertiary)
                     .containerShape(.rect(cornerRadius: 8))

@@ -21,7 +21,7 @@ extension VStack {
         @ViewBuilder content: () -> Content
     ) -> some View {
         VStack(alignment: alignment, spacing: spacing, content: content)
-            .maxWidthFrame(alignment: .init(horizontal: alignment, vertical: .center))
+        .expandingWidthFrame(alignment: alignment.orthogonalCenterAlignment)
     }
 
 }
@@ -48,15 +48,11 @@ private struct PreviewContent {
         CaptionedRectangle("Third",  color: .mint, frame: [150, 50])
     }
 
-    VStack.expandingWidth(alignment: .leading) {
-        content
-    }
+    VStack.expandingWidth(alignment: .leading) { content }
     .floatingCaption("VStack.expandingWidth", alignment: .topTrailing, .colorStyle(.orange))
 
     DashedDivider()
 
-    VStack(alignment: .leading) {
-        content
-    }
+    VStack(alignment: .leading) { content }
     .floatingCaption("VStack", alignment: .topTrailing, .colorStyle(.orange))
 }

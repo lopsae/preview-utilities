@@ -223,11 +223,10 @@ private struct PreviewContent {
         _ captionKey: LocalizedStringKey,
         @ViewBuilder content: () -> some View
     ) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack.expandingWidth(alignment: .leading, spacing: 2) {
             Text.caption(captionKey)
             content()
         }
-        .maxWidthFrame(alignment: .leading)
         .padding(.horizontal)
         .padding(.bottom, 5)
     }

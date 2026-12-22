@@ -347,7 +347,7 @@ private struct PreviewContent {
                     Text(generationStatus?.statusText ?? "Idle")
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                        .maxWidthFrame(alignment: .leading)
+                        .expandingWidthFrame(alignment: .leading)
                 } // HStack
 
                 switch generationStatus?.case {
@@ -372,7 +372,7 @@ private struct PreviewContent {
             } // Grid Row
         }
     } // Grid
-    .maxWidthFrame()
+    .expandingWidthFrame()
 }
 
 
@@ -436,7 +436,7 @@ private struct PreviewContent {
             .monospaced()
         }
     } // HStack
-    .maxWidthFrame()
+    .expandingWidthFrame()
 
     let columns: Int = 3
     LazyVGrid(
@@ -460,7 +460,7 @@ private struct PreviewContent {
                 Text(generationStatus?.minimalStatusText ?? "Idle")
                     .font(.caption.monospaced())
                     .lineLimit(1)
-                    .maxWidthFrame(alignment: .leading)
+                    .expandingWidthFrame(alignment: .leading)
             }
         } // ForEach
     } // LazyVGrid

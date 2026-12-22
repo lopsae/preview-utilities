@@ -45,7 +45,8 @@ final class NonisolatedThreadChecker: Sendable {
     Grid(alignment: .leading, horizontalSpacing: 20) {
         GridRow {
             Text("In Task").bold()
-            Text("Thread").bold().maxWidthFrame(alignment: .leading)
+            Text("Thread").bold()
+            .expandingWidthFrame(alignment: .leading)
         }
 
         Divider().gridCellUnsizedAxes(.horizontal)
@@ -71,7 +72,8 @@ final class NonisolatedThreadChecker: Sendable {
 
         GridRow {
             Text("In Detached").bold()
-            Text("Thread").bold().maxWidthFrame(alignment: .leading)
+            Text("Thread").bold()
+            .expandingWidthFrame(alignment: .leading)
         }
 
         Divider().gridCellUnsizedAxes(.horizontal)
@@ -152,7 +154,8 @@ public final class DefaultIsolationThreadChecker: Sendable {
     Grid(alignment: .leading, horizontalSpacing: 20) {
         GridRow {
             Text("In Task").bold()
-            Text("Thread").bold().maxWidthFrame(alignment: .leading)
+            Text("Thread").bold()
+            .expandingWidthFrame(alignment: .leading)
         }
 
         Divider().gridCellUnsizedAxes(.horizontal)
@@ -170,7 +173,8 @@ public final class DefaultIsolationThreadChecker: Sendable {
 
         GridRow {
             Text("In Detached").bold()
-            Text("Thread").bold().maxWidthFrame(alignment: .leading)
+            Text("Thread").bold()
+            .expandingWidthFrame(alignment: .leading)
         }
 
         Divider().gridCellUnsizedAxes(.horizontal)

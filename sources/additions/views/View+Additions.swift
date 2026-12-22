@@ -79,7 +79,7 @@ extension View {
     public func expandingWidthFrame(textAlignment: TextAlignment) -> some View {
         self
         .multilineTextAlignment(textAlignment)
-        .maxWidthFrame(
+        .expandingWidthFrame(
             alignment: textAlignment.horizontalAlignment.orthogonalCenterAlignment
         )
     }
