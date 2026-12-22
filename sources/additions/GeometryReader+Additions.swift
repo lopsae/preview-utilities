@@ -200,13 +200,13 @@ private struct PreviewContent {
     Rectangle().fill(.quinary)
     .frame(squareOf: 200)
     .geometryReaderOverlay { geometry in
-        Text("\(geometry.size.debugDescription)")
+        Text(geometry.size.debugDescription)
     }
 
     Rectangle().fill(.quinary)
     .frame(squareOf: 200)
     .geometryReaderOverlay(alignment: .center) { geometry in
-        Text("\(geometry.size.debugDescription)")
+        Text(geometry.size.debugDescription)
     }
 
 }
