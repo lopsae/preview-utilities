@@ -48,7 +48,7 @@ public struct SheetPreview<Content>: View where Content: View {
                     .expandingWidthFrame()
                     .padding(.not(.top), SpacingDefaults.padding*1.5)
                 }
-                .maxWidthFrame()
+                .expandingWidthFrame()
                 .background {
                     ConcentricRectangle(
                         uniformTopCorners: .concentric,

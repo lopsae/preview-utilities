@@ -31,7 +31,7 @@ struct PreviewHeader: View {
             }
         }  // VStack
         .foregroundStyle(.tertiary)
-        .maxWidthFrame()
+        .expandingWidthFrame()
         .concentricSafeAreaBackground(
             fill: HeaderFooterContainer.backgroundStyle,
             contentPaddingEdges: contentPaddingEdges,
@@ -64,13 +64,13 @@ private struct PreviewContent {
         Text("Flexible")
         .foregroundStyle(.secondary)
         .font(.caption)
-        .maxSizeFrame()
+        .expandingFrame()
         .concentricSafeAreaBackground(fill: .orange, paddingEdges: .not(.bottom))
 
         VStack {
             content()
         }
-        .maxWidthFrame()
+        .expandingWidthFrame()
         .concentricSafeAreaBackground(fill: .orange)
     }
 
@@ -141,7 +141,7 @@ private struct PreviewContent {
             "bottom of the window."
         )
         .fixedSize(horizontal: false, vertical: true)
-        .maxWidthFrame(alignment: .leading)
+        .expandingWidthFrame(alignment: .leading)
     }
 }
 
@@ -168,7 +168,7 @@ private struct PreviewContent {
 
     PreviewContent.bottomControls {
         Slider.captioned(
-            "Top SafeArea",
+            "Top SafeArea", 
             value: $topSafeAreaInset,
             in: 0...100,
             currentValueFormat: .fractionLength(2),

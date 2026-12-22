@@ -262,7 +262,7 @@ private struct PreviewContent {
     @Previewable @State var useFormatter: Bool = true
     let step: Double = 0.12345
 
-    VStack(alignment: .leading) {
+    VStack.expandingWidth(alignment: .leading) {
         if useFormatter {
             HistoricValue(value: value, isMarked: $isMarked, format: .fractionLength(2))
                 .configure(spacing: 35, edge: .trailing)
@@ -293,7 +293,6 @@ private struct PreviewContent {
             .buttonStyle(.borderedProminent)
         } // HStack
     } // VStack
-    .maxWidthFrame(alignment: .leading)
 
     Toggle("Use Formatter", isOn: $useFormatter)
 }

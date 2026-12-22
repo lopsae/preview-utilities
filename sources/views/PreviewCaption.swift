@@ -35,8 +35,8 @@ public struct PreviewCaption: View {
                 let markdownString = (try? AttributedString(markdown: string))
                     ?? AttributedString("[markdown failed!] " + string)
                 Text(markdownString)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .maxWidthFrame(alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .expandingWidthFrame(alignment: .leading)
             }
         }
         .concentricSafeAreaBackground(

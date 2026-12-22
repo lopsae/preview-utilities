@@ -194,11 +194,11 @@ private struct PreviewContent {
 #Preview("SafeArea", traits: .zeroSpacing, PreviewContent.layout) {
     @Previewable @State var safeAreaInset: Double = 60
 
-    Text("Device Edge")
+    Text("Top Device Edge")
         .font(.caption)
         .foregroundStyle(.tertiary)
         .padding(.bottom, 8)
-        .maxWidthFrame()
+        .expandingWidthFrame()
         .background {
             let padding: CGFloat = 12
             let minorRadius: CGFloat = 4
@@ -243,11 +243,11 @@ private struct PreviewContent {
             traits: .displayHeight, .alignment(.outerLeading))
     }
 
-    Text("Device Edge")
+    Text("Bottom Device Edge")
         .font(.caption)
         .foregroundStyle(.tertiary)
         .padding(.top, 8)
-        .maxWidthFrame()
+        .expandingWidthFrame()
         .background {
             let padding: CGFloat = 12
             let minorRadius: CGFloat = 4
