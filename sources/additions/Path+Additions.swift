@@ -51,7 +51,9 @@ extension Path: Pathable {
 
 extension Path {
 
-    // FIXME: Document.
+    /// Appends the path produced by the given `Pathable` to to this path.
+    ///
+    /// - Parameter pathable: The pathable to append.
     nonisolated
     public mutating func addPathable(_ pathable: some Pathable) {
         addPath(pathable.path)

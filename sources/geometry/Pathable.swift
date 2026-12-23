@@ -7,13 +7,26 @@
 public import SwiftUI
 
 
-// FIXME: Document.
+/// A type that produces a `Path`.
+///
+/// A type implementing this protocol can produce a path to be consumed, or can directly modify
+/// a given path through regular path operations.
+///
+/// Implementers must implement the ``path`` property. The default implementation for ``add(to:)``
+/// appends ``path`` to the given path. Provide a custom implementation of ``add(to:)`` if the
+/// instance is intended to modify a path directly.
 nonisolated
 public protocol Pathable: Sendable {
 
+    /// The produced path.
     var path: Path { get }
 
-    // returns self to allow for method chaining.
+    /// Modifies the given path with the operations of this instance.
+    ///
+    /// Returns `self` to allow for method chaining.
+    ///
+    /// - Parameter container: The path to modify.
+    /// - Returns: `self`, to allow for method chaining.
     @discardableResult
     func add(to container: inout Path) -> Self
 
@@ -23,7 +36,15 @@ public protocol Pathable: Sendable {
 nonisolated
 extension Pathable {
 
-    // FIXME: Document.
+    // FIXME: Check where this comment appears in documentation, since the function exists in the protocol.
+    /// Default implementation to modify the given path with the operations of this instance.
+    ///
+    /// This function appends the produced path to the given path instance.
+    ///
+    /// Provide a custom implementation if the instance is intended to modify a path directly.
+    ///
+    /// - Parameter container: The path to modify.
+    /// - Returns: `self`, to allow for method chaining.
     @discardableResult
     public func add(to container: inout Path) -> Self {
         container.addPath(path)
