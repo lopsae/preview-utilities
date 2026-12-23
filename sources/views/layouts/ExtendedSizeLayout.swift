@@ -173,14 +173,11 @@ private struct PreviewContent {
                 .fill(.red.secondary)
                 .frame(width: 4)
 
-                // FIXME: Use transposeLayout instead.
-                TransposedLayout {
-                    Text("Leading")
-                    .font(.caption)
-                    .foregroundStyle(.red)
-                    .expandingWidthFrame(alignment: .leading)
-                    .rotationEffect(.turn(-1/4))
-                }
+                Text("Leading")
+                .transposeLayout(.upward)
+                .font(.caption)
+                .foregroundStyle(.red)
+                .expandingHeightFrame(alignment: .bottom)
                 .padding(.leading, 4)
                 .padding(.bottom, 4)
             }
@@ -255,6 +252,7 @@ private struct PreviewContent {
         Rectangle()
         .fill(.indigo.secondary)
         .frame(width: 20)
+        // TODO: Could use rotated floating caption.
         .floatingCaption("Fixed Width", .height, .captionStyle(.purple), .alignment(.outerTrailingTop))
     }
     .frame(squareOf: 200)
