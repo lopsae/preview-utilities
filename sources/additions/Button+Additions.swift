@@ -370,7 +370,7 @@ private struct PreviewContent {
     @Previewable @State var guidepointToggle: Bool = false
 
     PreviewCaption("""
-        Buttons providing an `Image` directly as  also have size size issues.
+        Buttons providing an `Image` directly also have size size issues.
         """)
     .paragraph("""
         This direct `Image` case is necessary for using custom symbols.
@@ -382,47 +382,36 @@ private struct PreviewContent {
             // TODO: for custom symbols, button can be created using `image:` or creating the Label directly.
             // There is no single api to use either system symbols or custom symbols. One might need to be created.
             Button("Offcenter", image: .moduleCatalog(.envelopeOffcenterBadgeTopTrailing), action: {})
-            .buttonStyle(.borderedProminent)
-            .labelStyle(.iconOnly)
 
-            // FIXME: Bring specialized Button(icon) init from separate project.
-            Button(action: {}) {
-                Label(title: { Text("Offcenter") }, icon: { Image(.moduleCatalog(.envelopeOffcenterBadgeTopTrailing)) } )
+            Button("Offcenter", action: {}) {
+                Image(.moduleCatalog(.envelopeOffcenterBadgeTopTrailing))
             }
-            .buttonStyle(.borderedProminent)
-            .labelStyle(.iconOnly)
-
-            Button(action: {}) {
-                Label(title: { Text("Offcenter") }, icon: { Image(.moduleCatalog(.envelopeOffcenterBadgeBottomTrailing)) } )
-            }
-            .buttonStyle(.borderedProminent)
-            .labelStyle(.iconOnly)
 
             Button("Offcenter", image: .moduleCatalog(.envelopeOffcenterBadgeBottomTrailing), action: {})
-            .buttonStyle(.borderedProminent)
-            .labelStyle(.iconOnly)
+
+            Button("Offcenter", action: {}) {
+                Image(.moduleCatalog(.envelopeOffcenterBadgeBottomTrailing))
+            }
         }
+        .buttonStyle(.borderedProminent)
+        .labelStyle(.iconOnly)
 
         Text.caption("System Symbols")
         HStack {
-            Button(action: {}) {
-                Label(title: { Text("Minus") }, icon: { Image(systemName: "minus") } )
+            Button("Minus", action: {}) {
+                Image(systemName: "minus")
             }
-            .buttonStyle(.borderedProminent)
-            .labelStyle(.iconOnly)
 
-            Button(action: {}) {
-                Label(title: { Text("Horizontal") }, icon: { Image(systemName: "guidepoint.horizontal") } )
+            Button("Horizontal", action: {}) {
+                Image(systemName: "guidepoint.horizontal")
             }
-            .buttonStyle(.borderedProminent)
-            .labelStyle(.iconOnly)
 
-            Button(action: {}) {
-                Label(title: { Text("Circle") }, icon: { Image(systemName: "circle") } )
+            Button("Circle", action: {}) {
+                Image(systemName: "circle")
             }
-            .buttonStyle(.borderedProminent)
-            .labelStyle(.iconOnly)
         }
+        .buttonStyle(.borderedProminent)
+        .labelStyle(.iconOnly)
     }
 }
 
@@ -437,30 +426,25 @@ private struct PreviewContent {
         VStack {
             Text.caption("Constrained")
             Button("Label", constrainedSystemImage: "guidepoint.horizontal", action: {})
-                .buttonStyle(.borderedProminent)
             Button("Label", systemImage: "guidepoint.horizontal", action: {})
-                .buttonStyle(.borderedProminent)
             Text.caption("Regular")
         }
 
         VStack {
             Text.caption("Constrained")
             Button("Label", constrainedSystemImage: "guidepoint.vertical", action: {})
-                .buttonStyle(.borderedProminent)
             Button("Label", systemImage: "guidepoint.vertical", action: {})
-                .buttonStyle(.borderedProminent)
             Text.caption("Regular")
         }
 
         VStack {
             Text.caption("Constrained")
             Button("Label", constrainedSystemImage: "circle", action: {})
-                .buttonStyle(.borderedProminent)
             Button("Label", systemImage: "circle", action: {})
-                .buttonStyle(.borderedProminent)
             Text.caption("Regular")
         }
     }
+    .buttonStyle(.borderedProminent)
 
     PreviewCaption("""
         Font modifiers still work as expected.
@@ -470,30 +454,25 @@ private struct PreviewContent {
         VStack {
             Text.caption("Constrained")
             Button("Caption", constrainedSystemImage: "circle", action: {})
-                .buttonStyle(.borderedProminent)
             Button("Caption", systemImage: "circle", action: {})
-                .buttonStyle(.borderedProminent)
             Text.caption("Regular")
         }.font(.caption)
 
         VStack {
             Text.caption("Constrained")
             Button("Body", constrainedSystemImage: "circle", action: {})
-                .buttonStyle(.borderedProminent)
             Button("Body", systemImage: "circle", action: {})
-                .buttonStyle(.borderedProminent)
             Text.caption("Regular")
         }
 
         VStack {
             Text.caption("Constrained")
             Button("Title", constrainedSystemImage: "circle", action: {})
-                .buttonStyle(.borderedProminent)
             Button("Title", systemImage: "circle", action: {})
-                .buttonStyle(.borderedProminent)
             Text.caption("Regular")
         }.font(.title)
     }
+    .buttonStyle(.borderedProminent)
 }
 
 
@@ -509,13 +488,10 @@ private struct PreviewContent {
             Group {
                 let imageName = "heart.badge.bolt"
                 Button("Align", constrainedSystemImage: imageName, action: {})
-                    .buttonStyle(.borderedProminent)
                     .debugAlignmentGuide(vertical: .firstTextBaseline)
                 Button("Align", constrainedSystemImage: imageName, visibleConstraint: true, action: {})
-                    .buttonStyle(.borderedProminent)
                     .debugAlignmentGuide(vertical: .firstTextBaseline)
                 Button("Align", systemImage: imageName, action: {})
-                    .buttonStyle(.borderedProminent)
                     .debugAlignmentGuide(vertical: .firstTextBaseline)
             }
             .font(.title)
@@ -527,19 +503,17 @@ private struct PreviewContent {
             Group {
                 let imageName = "clock.badge.airplane"
                 Button("Align", constrainedSystemImage: imageName, action: {})
-                    .buttonStyle(.borderedProminent)
                     .debugAlignmentGuide(vertical: .firstTextBaseline)
                 Button("Align", constrainedSystemImage: imageName, visibleConstraint: true, action: {})
-                    .buttonStyle(.borderedProminent)
                     .debugAlignmentGuide(vertical: .firstTextBaseline)
                 Button("Align", systemImage: imageName, action: {})
-                    .buttonStyle(.borderedProminent)
                     .debugAlignmentGuide(vertical: .firstTextBaseline)
             }
             .font(.title)
             Text.caption("Regular")
         }
     }
+    .buttonStyle(.borderedProminent)
 }
 
 
@@ -554,11 +528,8 @@ private struct PreviewContent {
             Group {
                 let imageName = "guidepoint.horizontal"
                 Button("Horiz", constrainedSystemImage: imageName, action: {})
-                    .buttonStyle(.borderedProminent)
                 Button("Horiz", constrainedSystemImage: imageName, visibleConstraint: true, action: {})
-                    .buttonStyle(.borderedProminent)
                 Button("Horiz", systemImage: imageName, action: {})
-                    .buttonStyle(.borderedProminent)
             }
             .font(.title)
             Text.caption("Regular")
@@ -569,16 +540,14 @@ private struct PreviewContent {
             Group {
                 let imageName = "guidepoint.vertical"
                 Button("Vert", constrainedSystemImage: imageName, action: {})
-                    .buttonStyle(.borderedProminent)
                 Button("Vert", constrainedSystemImage: imageName, visibleConstraint: true, action: {})
-                    .buttonStyle(.borderedProminent)
                 Button("Vert", systemImage: imageName, action: {})
-                    .buttonStyle(.borderedProminent)
             }
             .font(.title)
             Text.caption("Regular")
         }
     }
+    .buttonStyle(.borderedProminent)
 }
 
 
