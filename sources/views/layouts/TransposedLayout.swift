@@ -17,19 +17,24 @@ public import SwiftUI
 /// resulting size reported to the container view. This enables the geometry of the rotated view to
 /// participate with the layout system.
 ///
-/// This layout does not modify how the views are presented. Apply the `.rotationEffect` modifier to
-/// visually rotate the views.
+/// This layout does not rotate the display of its content. Apply the `.rotationEffect` modifier to
+/// visually rotate the subviews.
 ///
 /// The subviews are arranged in the same manner as a centered `ZStack`.
 nonisolated
 public struct TransposedLayout: Layout {
 
-    let isTransposed: Bool
+    /// Indicates if the layout transposes its content.
+    public let isTransposed: Bool
 
+    /// Creates a layout that transposes the width and height of its content.
+    ///
+    /// - Parameter isTransposed: Indicates if the layout transposes its content.
     public init(isTransposed: Bool = true) {
         self.isTransposed = isTransposed
     }
 
+    @_documentation(visibility: internal)
     public func sizeThatFits(
         proposal: ProposedViewSize,
         subviews: Subviews,
@@ -41,6 +46,7 @@ public struct TransposedLayout: Layout {
     }
 
 
+    @_documentation(visibility: internal)
     public func placeSubviews(
         in bounds: CGRect,
         proposal: ProposedViewSize,
@@ -72,18 +78,21 @@ extension View {
 
 
 // FIXME: Document.
-// Identifies the rotations in which content can be transposed and rotated.
-// `downward` and `inverse` transpose the content.
-// `normal` does not transpose. `inverse` does not transpose, but content is rotated half a
-// turn.
 
-// Names to consider: TransposeRotation.
+/// Rotations in which content can be transposed and rotated.
+///
+/// Identifies the angles and enables transposing so that a view is both visually rotated and its
+/// layout transposed.
 nonisolated
 public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
 
+    /// No rotation or transposing is applied.
     case identity
+    /// Transposes and rotates content by a quarter turn, clockwise.
     case downward
+    /// Rotates content half a turn with no transposing.
     case inverse
+    /// Transposes and rotates content by a quarter turn, counter-clockwise.
     case upward
 
     public var rotationAngle: Angle {
