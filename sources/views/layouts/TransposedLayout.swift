@@ -66,9 +66,8 @@ public struct TransposedLayout: Layout {
 
 extension View {
 
-    // FIXME: rename to rotateLayout.
     /// Transposes the view layout negotiations, and applies a rotation effect.
-    public func transposeLayout(_ rotation: LayoutRotation) -> some View {
+    public func rotateLayout(_ rotation: LayoutRotation) -> some View {
         TransposedLayout(isTransposed: rotation.isTransposed) {
             self
         }.rotationEffect(rotation.rotationAngle, anchor: .center)
@@ -214,7 +213,7 @@ private struct PreviewContent {
     DashedDivider()
     Text.caption("Transposed View")
 
-    view.transposeLayout(.downward)
+    view.rotateLayout(.downward)
     .debugGeometry(.size, .alignment(.outerBottom))
     .expandingFrame()
 }
@@ -261,7 +260,7 @@ private struct PreviewContent {
     DashedDivider()
     Text.caption("Transposed Text")
 
-    view.transposeLayout(.downward)
+    view.rotateLayout(.downward)
     .debugGeometry(.size, .alignment(.outerBottom))
     .frame(size: [fixedWidth, fixedHeight])
     .border(.gray.tertiary, width: 2)
@@ -276,7 +275,7 @@ private struct PreviewContent {
 #Preview("Transpose", traits: .spacing(30)) {
     ForEach(LayoutRotation.allCases) { rotation in
         Text("Sphinx of\nBlack Quartz")
-        .transposeLayout(rotation)
+        .rotateLayout(rotation)
         .floatingCaption(verbatim: rotation.displayName.capitalized, alignment: .outerBottomTrailing, .colorStyle(.cyan))
     }
     .font(.title)
@@ -298,7 +297,7 @@ private struct PreviewContent {
         HStack {
             Image(systemName: "tortoise.fill")
             Text("Sphinx of\nBlack Quartz")
-            .transposeLayout(rotation)
+            .rotateLayout(rotation)
             .floatingCaption(verbatim: rotation.displayName.capitalized, alignment: .outerTrailingUnder, .colorStyle(.cyan))
             Image(systemName: "hare.fill")
         }
@@ -336,7 +335,7 @@ private struct PreviewContent {
     DashedDivider()
     Text.caption("Transposed Views")
 
-    view.transposeLayout(.downward)
+    view.rotateLayout(.downward)
     .debugGeometry(.size, .alignment(.outerTrailingBottom))
     .expandingFrame()
 }

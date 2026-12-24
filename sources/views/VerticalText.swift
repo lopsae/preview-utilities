@@ -6,7 +6,7 @@
 
 import SwiftUI
 
-// FIXME: Is this still needed with transposeLayout?
+// FIXME: Is this still needed with rotateLayout?
 
 
 /// Experimental view that displays a vertical text, reading either upwards or downwards.

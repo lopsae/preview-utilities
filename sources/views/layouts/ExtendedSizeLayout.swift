@@ -174,7 +174,7 @@ private struct PreviewContent {
                 .frame(width: 4)
 
                 Text("Leading")
-                .transposeLayout(.upward)
+                .rotateLayout(.upward)
                 .font(.caption)
                 .foregroundStyle(.red)
                 .expandingHeightFrame(alignment: .bottom)

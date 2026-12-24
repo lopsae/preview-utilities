@@ -79,7 +79,7 @@ struct FloatingAlignedContainer<Content: View>: View {
                 .frame(size: contentFrame, alignment: contentAlignments.content)
             }
             .multilineTextAlignment(contentAlignments.text)
-            .transposeLayout(layoutRotation)
+            .rotateLayout(layoutRotation)
             // Padding provides the space from the edge of the content.
             .padding(.horizontal, horizontalSpacing)
             .padding(.vertical, verticalSpacing)

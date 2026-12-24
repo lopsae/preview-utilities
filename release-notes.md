@@ -4,7 +4,7 @@ Release Notes
 v0.5.3 - CaptionedRectangle Traits
 ----------------------------------
 In Development
-+ Publicized `TransposedLayout` and add `View/transposeLayout(_:)`.
++ Publicized `TransposedLayout` and add `View/rotateLayout(_:)`.
 + Publicized `Pathable`, and updated `Path` to implement `Pathable`.
 + Added `Framing`.
 + Updated `FloatingAlignedContainer` to use `ZStack` as its internal layout.

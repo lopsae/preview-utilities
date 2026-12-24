@@ -41,11 +41,11 @@ struct TransposedLayoutSnapshots {
         Snapshots.assertView("transposed") {
             HStack(spacing: 10) {
                 Text("Sphinx of Black Quartz, Judge my Vow.")
-                .transposeLayout(.downward)
+                .rotateLayout(.downward)
                 .border(.yellow.secondary, width: 2)
 
                 Text("Sphinx of Black Quartz, Judge my Vow.")
-                .transposeLayout(.upward)
+                .rotateLayout(.upward)
                 .border(.yellow.secondary, width: 2)
             }
             .frame(size: .square(of: 150))
@@ -55,11 +55,11 @@ struct TransposedLayoutSnapshots {
         Snapshots.assertView("nonTransposed") {
             VStack(spacing: 10) {
                 Text("Sphinx of Black Quartz, Judge my Vow.")
-                .transposeLayout(.identity)
+                .rotateLayout(.identity)
                 .border(.yellow.secondary, width: 2)
 
                 Text("Sphinx of Black Quartz, Judge my Vow.")
-                .transposeLayout(.inverse)
+                .rotateLayout(.inverse)
                 .border(.yellow.secondary, width: 2)
             }
             .frame(size: .square(of: 150))
@@ -70,12 +70,12 @@ struct TransposedLayoutSnapshots {
             HStack(spacing: 10) {
                 Text("Sphinx of Black Quartz,\nJudge my Vow.")
                 .fixedSize()
-                .transposeLayout(.downward)
+                .rotateLayout(.downward)
                 .border(.yellow.secondary, width: 2)
 
                 Text("Sphinx of Black Quartz,\nJudge my Vow.")
                 .fixedSize()
-                .transposeLayout(.upward)
+                .rotateLayout(.upward)
                 .border(.yellow.secondary, width: 2)
             }
             .frame(size: .square(of: 150))
@@ -86,12 +86,12 @@ struct TransposedLayoutSnapshots {
             VStack(spacing: 10) {
                 Text("Sphinx of Black Quartz,\nJudge my Vow.")
                 .fixedSize()
-                .transposeLayout(.identity)
+                .rotateLayout(.identity)
                 .border(.yellow.secondary, width: 2)
 
                 Text("Sphinx of Black Quartz,\nJudge my Vow.")
                 .fixedSize()
-                .transposeLayout(.inverse)
+                .rotateLayout(.inverse)
                 .border(.yellow.secondary, width: 2)
             }
             .frame(size: .square(of: 150))
@@ -120,7 +120,7 @@ struct TransposedLayoutSnapshots {
                         Paths.arrow(tip: rect.trailingCenterPoint, towards: .trailing, size: .square(of: 10))
                         .add(to: &path)
                     }
-                    .transposeLayout(orientation)
+                    .rotateLayout(orientation)
                 }
                 .frame(size: .square(of: 120))
                 .border(.gray.secondary, width: 2)
@@ -135,7 +135,7 @@ struct TransposedLayoutSnapshots {
                     .overlay {
                         Text.caption("expanding height")
                         .fixedSize(horizontal: false, vertical: true)
-                        .transposeLayout(.upward)
+                        .rotateLayout(.upward)
                     }
                     .overlayPath(stroke: .orange, strokeStyle: .solid(2)) { rect, path in
                         Paths.arrow(tip: rect.topCenterPoint, towards: .top, size: .square(of: 10))
@@ -143,7 +143,7 @@ struct TransposedLayoutSnapshots {
                         Paths.arrow(tip: rect.bottomCenterPoint, towards: .bottom, size: .square(of: 10))
                         .add(to: &path)
                     }
-                    .transposeLayout(orientation)
+                    .rotateLayout(orientation)
                 }
                 .frame(size: .square(of: 120))
                 .border(.gray.secondary, width: 2)

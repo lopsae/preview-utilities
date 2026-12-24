@@ -42,7 +42,7 @@ public struct VisibleSpacer: View {
             .font(.caption)
             .fixedSize()
             .padding(.horizontal, SpacingDefaults.padding / 2)
-            .transposeLayout(rotation)
+            .rotateLayout(rotation)
             .frame(
                 minWidth: minWidth,
                 maxWidth: maxWidth,
