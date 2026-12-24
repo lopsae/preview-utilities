@@ -18,13 +18,13 @@ enum TestViews {
         .frame(squareOf: length)
     }
 
+    static var quinaryGraySquare: some View { quinaryGraySquare() }
+
     static func quinaryGrayRect(size: CGSize = [120, 20]) -> some View {
         Rectangle()
         .fill(.gray.quinary)
         .frame(size: size)
     }
-
-    static var quinaryGrayRect: some View { quinaryGrayRect() }
 
     @ViewBuilder
     static func quinaryGrayRect(_ traits: ConfigurationTrait<GrayRectConfiguration>...) -> some View {
@@ -37,6 +37,8 @@ enum TestViews {
     static func quinaryGrayRect(height: CGFloat) -> some View {
         quinaryGrayRect(.height(height))
     }
+
+    static var quinaryGrayRect: some View { quinaryGrayRect() }
 
 }
 
