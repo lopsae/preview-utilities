@@ -135,6 +135,30 @@ public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
     /// The name of the rotation. Intended for development use.
     public var displayName: String { rawValue }
 
+    /// The next rotation in clockwise order.
+    ///
+    /// The next rotation has an angle adding ¼ of a turn from `self`.
+    public var next: Self {
+        switch self {
+        case .identity: .downward
+        case .downward: .inverse
+        case .inverse:  .upward
+        case .upward:   .identity
+        }
+    }
+
+    /// The previous rotation in clockwise order.
+    ///
+    /// The previous rotation has an angle subtracting ¼ of a turn from `self`.
+    public var previous: Self {
+        switch self {
+        case .identity: .upward
+        case .downward: .identity
+        case .inverse:  .downward
+        case .upward:   .inverse
+        }
+    }
+
     /// All transposed rotations.
     public static let allTransposed: [Self] = [.downward, .upward]
 
