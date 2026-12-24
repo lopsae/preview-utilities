@@ -11,8 +11,7 @@ public import SwiftUI
 public struct FilledRectangle<Style: ShapeStyle> : View {
 
     let fill: Style
-    // FIXME: Rename to frame.
-    private let size: Framing
+    let framing: Framing
 
 
     /// Creates a filled rectangle optionally constrained to a given width or height.
@@ -23,7 +22,7 @@ public struct FilledRectangle<Style: ShapeStyle> : View {
     ///   - height: The height of the rectangle, or `nil` to expand height-wise; defaults to `nil`.
     public init(_ fill: Style, width: CGFloat? = nil, height: CGFloat? = nil) {
         self.fill = fill
-        self.size = .init(width: width, height: height)
+        self.framing = .init(width: width, height: height)
     }
 
 
@@ -35,7 +34,7 @@ public struct FilledRectangle<Style: ShapeStyle> : View {
     ///   - size: The size of the rectangle.
     public init(_ fill: Style, size: CGSize) {
         self.fill = fill
-        self.size = .init(width: size.width, height: size.height)
+        self.framing = .size(size)
     }
 
 
@@ -43,7 +42,7 @@ public struct FilledRectangle<Style: ShapeStyle> : View {
     public var body: some View {
         Rectangle()
         .fill(fill)
-        .frame(framing: size)
+        .frame(framing: framing)
     }
 
 }
