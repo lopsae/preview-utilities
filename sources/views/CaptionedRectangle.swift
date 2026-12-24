@@ -7,7 +7,11 @@
 public import SwiftUI
 
 
-/// Rectangle view configured with stroke, fill, floating caption, and optionally a fixed size.
+/// Rectangle configured with stroke, fill, floating caption, and framing.
+///
+/// Convenience view to create a styled rounded rectangle with a caption. The view expands to the
+/// available space by default, a ``Framing`` can be provided to constrain its size. The caption
+/// can also display the view size.
 public struct CaptionedRectangle<FillStyle, StrokeStyle>: View
 where
     FillStyle: ShapeStyle,
@@ -25,12 +29,6 @@ where
 
     // MARK: Inits
 
-    // FIXME: Rethink inits:
-    /// key, alignment, color, frame, traits
-    /// verbatim
-    /// key, alignment, color, frame, traits
-
-    // FIXME: Document inits.
 
     init(
         source: TextSource,
@@ -47,6 +45,17 @@ where
     }
 
 
+    /// Creates a rectangle view with the given localized key and styles.
+    ///
+    /// The traits are applied in order. Later traits may override earlier ones depending on the
+    /// configuration each trait modifies.
+    ///
+    /// - Parameters:
+    ///   - localizedKey: The localized key to display as caption.
+    ///   - fill: The rectangle fill style; defaults to `gray.tertiary`.
+    ///   - stroke: The rectangle stroke style; defaults to `tertiary`.
+    ///   - framing: The framing for the rectangle size, defaults to `unconstrained`.
+    ///   - traits: The traits to customize the rectangle.
     public init(
         _ localizedKey: LocalizedStringKey,
         fill: FillStyle = .gray.gradient.tertiary,
@@ -62,6 +71,17 @@ where
     }
 
 
+    /// Creates a rectangle view with the given string caption and styles.
+    ///
+    /// The traits are applied in order. Later traits may override earlier ones depending on the
+    /// configuration each trait modifies.
+    ///
+    /// - Parameters:
+    ///   - string: The string to display as caption.
+    ///   - fill: The rectangle fill style; defaults to `gray.tertiary`.
+    ///   - stroke: The rectangle stroke style; defaults to `tertiary`.
+    ///   - framing: The framing for the rectangle size, defaults to `unconstrained`.
+    ///   - traits: The traits to customize the rectangle.
     public init(
         verbatim string: String,
         fill: FillStyle = .gray.gradient.tertiary,
@@ -77,6 +97,18 @@ where
     }
 
 
+    /// Creates a rectangle view with the given localized key and style based on a color.
+    ///
+    /// The rectangle uses `color` tertiary gradient as fill, and secondary as stroke.
+    ///
+    /// The traits are applied in order. Later traits may override earlier ones depending on the
+    /// configuration each trait modifies.
+    ///
+    /// - Parameters:
+    ///   - localizedKey: The localized key to display as caption.
+    ///   - color: The color to use for the rectangle fill and stroke styles.
+    ///   - framing: The framing for the rectangle size, defaults to `unconstrained`.
+    ///   - traits: The traits to customize the rectangle.
     public init(
         _ localizedKey: LocalizedStringKey,
         color: Color,
@@ -95,6 +127,18 @@ where
     }
 
 
+    /// Creates a rectangle view with the given caption string and style based on a color.
+    ///
+    /// The rectangle uses `color` tertiary gradient as fill, and secondary as stroke.
+    ///
+    /// The traits are applied in order. Later traits may override earlier ones depending on the
+    /// configuration each trait modifies.
+    ///
+    /// - Parameters:
+    ///   - string: The string to display as caption.
+    ///   - color: The color to use for the rectangle fill and stroke styles.
+    ///   - framing: The framing for the rectangle size, defaults to `unconstrained`.
+    ///   - traits: The traits to customize the rectangle.
     public init(
         verbatim string: String,
         color: Color,
@@ -112,8 +156,6 @@ where
         )
     }
 
-
-    // FIXME: Delete older inits:
 
     @available(*, deprecated, message: "Use initializers with `frame` parameter.")
     public init(
@@ -272,11 +314,11 @@ where
 @available(*, deprecated, renamed: "CaptionedRectangle", message: "Use `CaptionedRectangle` instead.")
 public typealias CaptionRectangle = CaptionedRectangle
 
-// FIXME: Document.
+
 enum CaptionedRectangleDefaults {
 
     static let borderWidth: CGFloat = .one
-    static let cornerRadius: CGFloat = 16/2 // FIXME: Update to 8
+    static let cornerRadius: CGFloat = 16/2
 
 }
 
@@ -309,20 +351,21 @@ public enum CaptionedRectangleTrait: IdentifiableCase {
     /// Aligns the caption to the given floating alignment.
     case alignment(FloatingAlignment)
 
-    // FIXME: Document.
+    /// Rotates the caption to the given rotation.
     case rotation(LayoutRotation)
 
-    // FIXME: Document.
+    /// Sets the rectangle border width to the given value.
     case borderWidth(CGFloat)
 
-    // FIXME: Rename to drawCaptionBorder
     /// Enables drawing a border around the caption.
     ///
     /// Used internally for alignment visualization and debugging.
     case drawCaptionBorder
 
 
-    // FIXME: Document
+    /// Enables drawing the alignment guides of the caption.
+    ///
+    /// Used internally for alignment visualization and debugging.
     case drawAlignmentGuides
 
     /// Applies the associated traits.
