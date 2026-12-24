@@ -21,27 +21,28 @@ public struct VisibleSpacer: View {
     public var body: some View {
         let minWidth:  CGFloat?, maxWidth:  CGFloat?
         let minHeight: CGFloat?, maxHeight: CGFloat?
-        let paddingEdges: Edge.Set
+        let rotation: LayoutRotation
         switch axis {
         case .horizontal:
             minWidth = .zero
             maxWidth = .infinity
             minHeight = nil
             maxHeight = nil
-            paddingEdges = .vertical
+            rotation = .upward
         case .vertical:
             minHeight = .zero
             maxHeight = .infinity
             minWidth = nil
             maxWidth = nil
-            paddingEdges = .horizontal
+            rotation = .identity
         }
 
         return Text("Spacer")
             .foregroundStyle(.tertiary)
             .font(.caption)
             .fixedSize()
-            .padding(paddingEdges, SpacingDefaults.padding / 2)
+            .padding(.horizontal, SpacingDefaults.padding / 2)
+            .transposeLayout(rotation)
             .frame(
                 minWidth: minWidth,
                 maxWidth: maxWidth,
@@ -78,7 +79,6 @@ private struct PreviewContent {
 }
 
 
-// FIXME: Use rotated text for spacer.
 #Preview("Vertical", traits: .zeroSpacing, .headerFooter(.showDividers), PreviewContent.layout) {
     @Previewable @State var fixedHeight: Double = 100
 
