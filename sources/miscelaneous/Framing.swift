@@ -6,10 +6,8 @@
 
 public import SwiftUI
 
-// FIXME: replace FrameSize, and Framing in tests.
 // FIXME: Document.
 // FIXME: Publicize inits and accessors.
-// FIXME: Add some tests.
 
 
 /// Experimental structure to represent the possible frame constraints.
@@ -133,9 +131,6 @@ extension View {
 
 
 // MARK: - Previews
-
-
-// FIXME: Add snapshots based in these previews.
 
 
 #Preview("Default", traits: .spacing(20)) {
