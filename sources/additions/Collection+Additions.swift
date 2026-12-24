@@ -11,14 +11,15 @@ extension Collection {
 
     var containsAny: Bool { !isEmpty }
 
-    /// Returns the element at the given distance from the start index, wrapping around through a
-    /// modulo operation if the distance is greater that number of elements in the collection.
+    /// Returns the element at the given distance from the start index.
     ///
-    /// The parameter must be positive. Negative values will produce a fatal error.
+    /// The index is wrapped around through a modulo operation if the distance is greater that the
+    /// number of elements in the collection, or for negative distances.
     public subscript(wrapping wrappingDistance: Int) -> Element {
         let totalDistance = distance(fromStartTo: endIndex)
-        let indexDistance = wrappingDistance % totalDistance
-        let moduloIndex = index(startOffsetBy: indexDistance)
+        let interimDistance = wrappingDistance % totalDistance
+        let wrappedDistance = (interimDistance + totalDistance) % totalDistance
+        let moduloIndex = index(startOffsetBy: wrappedDistance)
         return self[moduloIndex]
     }
 

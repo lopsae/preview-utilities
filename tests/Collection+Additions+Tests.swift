@@ -25,6 +25,10 @@ struct CollectionAdditionsTests {
         #expect(array[wrapping: 100] == "zero")
         #expect(array[wrapping: 103] == "three")
         #expect(array[wrapping: 104] == "four")
+
+        #expect(array[wrapping: -1] == "four")
+        #expect(array[wrapping: -4] == "one")
+        #expect(array[wrapping: -100] == "zero")
     }
 
 
