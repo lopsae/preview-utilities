@@ -4,7 +4,7 @@
 //
 
 
-import SwiftUI
+public import SwiftUI
 
 
 /// Alignment positions for floating content.
@@ -130,50 +130,32 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
     }
 
 
-    /// Alignment for floating content placed through a floating alignment.
+    /// The alignment for floating content placed through a floating alignment.
     ///
-    /// Aligns floating content towards the edge of the owner view where the content is aligned.
-    var alignmentForContent: SwiftUI.Alignment {
+    /// Apply this alignment to floating content to align it towards the edge of the owner view
+    /// that the content is aligned to.
+    var innerAlignmentForContent: InnerAlignment {
         switch self {
-        case .inner(let innerAlignment): innerAlignment.swiftAlignment
-        case .outer(let outerAlignment): outerAlignment.contentAlignment
+        case .inner(let innerAlignment): innerAlignment
+        case .outer(let outerAlignment): outerAlignment.innerAlignmentForContent
         }
     }
 
 
-    // FIXME: Document.
-    func alignmentForContent(rotation: LayoutRotation) -> SwiftUI.Alignment {
+    /// The alignment for rotated floating content placed through a floating alignment.
+    ///
+    /// Apply this alignment to rotated floating content to align it towards the edge of the owner
+    /// view that the content is aligned to.
+    ///
+    /// This function returns the same alignment as ``innerAlignmentForContent`` for ``LayoutRotation.identity``.
+    /// For all other rotations, the alignment is adjusted to keep the content aligned towards the
+    /// aligning edge.
+    func innerAlignmentForContent(rotation: LayoutRotation) -> InnerAlignment {
         return switch self {
         case .inner(let innerAlignment):
-            innerAlignment.rotated(from: rotation).swiftAlignment
+            innerAlignment.rotated(from: rotation)
         case .outer(let outerAlignment):
-            outerAlignment.rotated(from: rotation).contentAlignment
-        }
-    }
-
-
-    /// Alignment for text in floating content placed through a floating alignment.
-    ///
-    /// Aligns text towards the edge of the owner view where the content is aligned.
-    var alignmentForText: SwiftUI.TextAlignment {
-        switch self {
-        case .inner(let innerAlignment):
-            return innerAlignment.horizontal.textAlignment
-        case .outer(let outerAlignment):
-            return outerAlignment.textAlignment
-        }
-    }
-
-
-    // FIXME: Document.
-    func alignmentForText(rotation: LayoutRotation) -> SwiftUI.TextAlignment {
-        // FIXME: use alignmentForContent directly? Or likely, a rotated func result.
-        switch self {
-        case .inner(let innerAlignment):
-            let innerRotated = innerAlignment.rotated(from: rotation)
-            return innerRotated.horizontal.textAlignment
-        case .outer(let outerAlignment):
-            return outerAlignment.rotated(from: rotation).textAlignment
+            outerAlignment.rotated(from: rotation).innerAlignmentForContent
         }
     }
 
@@ -418,8 +400,14 @@ extension FloatingAlignment {
             .init(horizontal: horizontal.opposite, vertical: vertical.opposite)
         }
 
+        /// The equivalent SwiftUI alignment.
         var swiftAlignment: SwiftUI.Alignment {
             .init(horizontal: horizontal.swiftAlignment, vertical: vertical.swiftAlignment)
+        }
+
+        /// The matching SwiftUI text alignment.
+        var swiftTextAlignment: SwiftUI.TextAlignment {
+            horizontal.swiftTextAlignment
         }
 
         // FIXME: Document.
@@ -510,7 +498,7 @@ extension FloatingAlignment {
             }
         }
 
-        var textAlignment: SwiftUI.TextAlignment {
+        var swiftTextAlignment: SwiftUI.TextAlignment {
             switch self {
             case .leading:  .leading
             case .center:   .center
@@ -693,21 +681,6 @@ extension FloatingAlignment {
                 }
             }
 
-            var swiftHorizontal: SwiftUI.HorizontalAlignment {
-                switch self {
-                case .top, .bottom: .center
-                case .leading:  .leading
-                case .trailing: .trailing
-                }
-            }
-
-            var swiftVertical: SwiftUI.VerticalAlignment {
-                switch self {
-                case .leading, .trailing: .center
-                case .top:    .top
-                case .bottom: .bottom
-                }
-            }
         }
 
         var key: Key {
@@ -780,30 +753,7 @@ extension FloatingAlignment {
             }
         }
 
-        var contentAlignment: SwiftUI.Alignment {
-            switch self {
-            case .top(let horizontalAlignment), .bottom(let horizontalAlignment):
-                // Same horizontal, opposite vertical, to hug the top/bottom.
-                return .init(horizontal: horizontalAlignment.swiftAlignment, vertical: oppositeKey.swiftVertical)
-            case .leading(let outerVerticalAlignment), .trailing(let outerVerticalAlignment):
-                let vertical: SwiftUI.VerticalAlignment = switch outerVerticalAlignment {
-                // Same vertical.
-                case .center: .center
-                case .top:    .top
-                case .bottom: .bottom
-                // Opposite verticals, to hug top/bottom from the outside.
-                case .above: .bottom
-                case .under: .top
-                }
-                // Opposite horizontal, to hug leading/trailing from the outside.
-                return .init(horizontal: oppositeKey.swiftHorizontal, vertical: vertical)
-            }
-        }
-
-
-        // FIXME: Figure out name, same as current contentAlignment, but with local InnerAlignment. Delete if unused.
-        // FIXME: Could be used to map contentAlignment or swift alignment from this.
-        var contentInner: InnerAlignment {
+        var innerAlignmentForContent: InnerAlignment {
             switch self {
             case .top(let horizontalAlignment), .bottom(let horizontalAlignment):
                 // Same horizontal, opposite vertical, to hug the top/bottom.
@@ -824,16 +774,7 @@ extension FloatingAlignment {
         }
 
 
-        var textAlignment: SwiftUI.TextAlignment {
-            switch self {
-            case .top(let horizontalAlignment), .bottom(let horizontalAlignment):
-                horizontalAlignment.textAlignment
-            case .leading: .trailing
-            case .trailing: .leading
-            }
-        }
-
-
+        // FIXME: Figure out if function can instead receive the rotation, and rotation can be rotated.
         func rotated(from rotation: LayoutRotation) -> Self {
             switch rotation {
             case .identity:  return self
@@ -1013,10 +954,10 @@ extension FloatingAlignment {
 
 extension FloatingAlignment {
 
-    /// Container of alignments that can be applied to content aligned by `FloatingAlignment`.
+    /// Container of alignments that can be applied to content aligned by a `FloatingAlignment`.
     ///
-    /// Use these alignments to align floating content towards the edge to which the `FloatingAlignment`
-    /// is aligned to.
+    /// Apply these alignments to floating content to align it towards the edge of the owner view
+    /// that the content is aligned to.
     ///
     /// For example, floating content aligned to ``FloatingAlignment/outerTrailing`` will receive
     /// `SwiftUI/HorizontalAlignment/leading` for its `content` alignment, and `SwiftUI/TextAlignment/leading`
@@ -1025,20 +966,24 @@ extension FloatingAlignment {
     public nonisolated
     struct ContentAlignments {
 
-        let content: SwiftUI.Alignment
-        let text: SwiftUI.TextAlignment
+        /// The SwiftUI alignment for floating content.
+        public let content: SwiftUI.Alignment
+        /// The SwiftUI test alignment for text in floating content.
+        public let text: SwiftUI.TextAlignment
 
         init(floatingAlignment: FloatingAlignment) {
-            content = floatingAlignment.alignmentForContent
-            text    = floatingAlignment.alignmentForText
+            let contentInnerAlignment = floatingAlignment.innerAlignmentForContent
+            content = contentInnerAlignment.swiftAlignment
+            text    = contentInnerAlignment.swiftTextAlignment
         }
 
         init(
             floatingAlignment: FloatingAlignment,
             rotation: LayoutRotation
         ) {
-            content = floatingAlignment.alignmentForContent(rotation: rotation)
-            text    = floatingAlignment.alignmentForText(rotation: rotation)
+            let contentInnerAlignment = floatingAlignment.innerAlignmentForContent(rotation: rotation)
+            content = contentInnerAlignment.swiftAlignment
+            text    = contentInnerAlignment.swiftTextAlignment
         }
 
     }

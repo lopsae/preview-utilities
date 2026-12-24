@@ -62,10 +62,9 @@ struct FloatingAlignedContainer<Content: View>: View {
 
     @_documentation(visibility: internal)
     var body: some View {
-
         /// Content is framed, for inner alignments it remains in place.
         /// For outer alignments, it is offset into its outer position.
-        let frameAlignment = alignment.alignmentForContent
+        let frameAlignment = alignment.innerAlignmentForContent.swiftAlignment
         /// Only content is rotated, along with its internal alignments.
         let contentAlignments = alignment.contentAlignments(rotation: layoutRotation)
 
