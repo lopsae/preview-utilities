@@ -9,13 +9,12 @@ public import SwiftUI
 // FUTURE: Can the layout expose the firstBaseLine and lastBaseline alignments through custom
 // horizontal alignment properties?
 
-// FIXME: Update docs.
 
 /// A custom layout that transposes the width and height of its subviews.
 ///
 /// This layout swaps the width and height in both the size proposal sent to the subviews and the
-/// resulting size reported to the container view. This enables the geometry of the rotated view to
-/// participate with the layout system.
+/// resulting size reported to the container view. This enables the transposed geometry of subviews
+/// to participate in the layout negotiations.
 ///
 /// This layout does not rotate the display of its content. Apply the `.rotationEffect` modifier to
 /// visually rotate the subviews.
@@ -67,6 +66,9 @@ public struct TransposedLayout: Layout {
 extension View {
 
     /// Transposes the view layout negotiations, and applies a rotation effect.
+    ///
+    /// - Parameter rotation: The rotation to apply.
+    /// - Returns: `self` with its layout transposed and visually rotated.
     public func rotateLayout(_ rotation: LayoutRotation) -> some View {
         TransposedLayout(isTransposed: rotation.isTransposed) {
             self
@@ -76,16 +78,14 @@ extension View {
 }
 
 
-// FIXME: Document.
-
-/// Rotations in which content can be transposed and rotated.
+/// Rotations for which content can be transposed and rotated.
 ///
-/// Identifies the angles and enables transposing so that a view is both visually rotated and its
-/// layout transposed.
+/// Identifies the transposing and angles to apply to a view to have its layout transposed with a
+/// matching rotation effect.
 nonisolated
 public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
 
-    /// No rotation or transposing is applied.
+    /// No rotation nor transposing is applied.
     case identity
     /// Transposes and rotates content by a quarter turn, clockwise.
     case downward
@@ -94,6 +94,7 @@ public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
     /// Transposes and rotates content by a quarter turn, counter-clockwise.
     case upward
 
+    /// The angle for the rotation effect.
     public var rotationAngle: Angle {
         switch self {
         case .identity: .zero
@@ -103,7 +104,7 @@ public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
         }
     }
 
-    // maybe: isTransposing
+    /// Indicates if this rotation enables layout transposing.
     public var isTransposed: Bool {
         switch self {
         case .identity, .inverse:  false
@@ -111,6 +112,7 @@ public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
         }
     }
 
+    // FIXME: Document.
     public var transposing: Transposing? {
         switch self {
         case .identity:  nil
@@ -120,6 +122,7 @@ public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
         }
     }
 
+    // FIXME: Document.
     public var nonTransposing: NonTransposing? {
         switch self {
         case .identity: .normal
@@ -129,20 +132,28 @@ public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
         }
     }
 
+    /// The name of the rotation. Intended for development use.
     public var displayName: String { rawValue }
 
+    /// All transposed rotations.
     public static let allTransposed: [Self] = [.downward, .upward]
+
+    /// All non-transposed rotations.
     public static let allNonTransposed: [Self] = [.identity, .inverse]
 
 }
 
 extension LayoutRotation {
 
+    /// Rotations for which content is transposed.
     nonisolated
     public enum Transposing: String, CaseIterable, SelfIdentifiable, Sendable {
+        /// Transposes and rotates content by a quarter turn, clockwise.
         case downward
+        /// Transposes and rotates content by a quarter turn, counter-clockwise.
         case upward
 
+        /// The equivalent `LayoutRotation` instance.
         var rotation: LayoutRotation {
             switch self {
             case .downward: .downward
@@ -151,11 +162,15 @@ extension LayoutRotation {
         }
     }
 
+    /// Rotations for which content is not transposed.
     nonisolated
     public enum NonTransposing: String, CaseIterable, SelfIdentifiable, Sendable {
+        /// No rotation nor transposing is applied.
         case normal
+        /// Rotates content half a turn with no transposing.
         case inverse
 
+        /// The equivalent `LayoutRotation` instance.
         var rotation: LayoutRotation {
             switch self {
             case .normal:  .identity
