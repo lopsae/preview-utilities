@@ -9,7 +9,7 @@ public import SwiftUI
 
 extension Axis {
 
-    /// The name of the axis. Intended for development.
+    /// The name of the axis. Intended for development use.
     @inlinable nonisolated
     public var displayName: String {
         switch self {

@@ -36,7 +36,7 @@ public struct ThreadInfo: Sendable {
     public var isBackground: Bool { number != nil && number != 1 }
 
 
-    /// Returns the name and number of the thread for display.
+    /// The name and number of the thread for display.
     ///
     /// E.g.: `Main 1` or `Background 7`.
     public var displayName: String {
@@ -49,7 +49,7 @@ public struct ThreadInfo: Sendable {
     }
 
 
-    /// Returns the number and name of the thread for display, with the number first.
+    /// The number and name of the thread for display, with the number first.
     ///
     /// E.g.: `1 Main` or `7 Background`.
     public var numberLeadingDisplayName: String {

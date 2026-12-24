@@ -17,6 +17,7 @@ extension CGLineCap: @retroactive CaseIterable {
 
 extension CGLineCap {
 
+    /// The name of the line cap. Intended for development use.
     @inlinable nonisolated
     public var displayName: String {
         switch self {
