@@ -9,6 +9,7 @@ import Foundation
 
 extension Sequence {
 
+    nonisolated
     var toArray: [Element] {
         Array(self)
     }
