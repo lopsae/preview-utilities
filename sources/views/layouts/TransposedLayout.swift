@@ -207,7 +207,7 @@ extension LayoutRotation {
         public static let allCases: [LayoutRotation.Transposition] = [
             Transposing.allCases.map { .transposing($0) },
             NonTransposing.allCases.map { .nonTransposing($0) }
-        ].flatMap { $0 }
+        ].joined().toArray
     }
 
 }
