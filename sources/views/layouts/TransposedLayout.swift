@@ -113,6 +113,16 @@ public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
     }
 
     // FIXME: Document.
+    public var categorized: Categorized {
+        switch self {
+        case .identity: .nonTransposing(.identity)
+        case .downward: .transposing   (.downward)
+        case .inverse:  .nonTransposing(.inverse)
+        case .upward:   .transposing   (.upward)
+        }
+    }
+
+    // FIXME: Document.
     public var transposing: Transposing? {
         switch self {
         case .identity:  nil
@@ -125,7 +135,7 @@ public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
     // FIXME: Document.
     public var nonTransposing: NonTransposing? {
         switch self {
-        case .identity: .normal
+        case .identity: .identity
         case .downward:  nil
         case .inverse:  .inverse
         case .upward:    nil
@@ -167,6 +177,10 @@ public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
 
 }
 
+
+// MARK: - Transposing
+
+
 extension LayoutRotation {
 
     /// Rotations for which content is transposed.
@@ -186,22 +200,67 @@ extension LayoutRotation {
         }
     }
 
+}
+
+
+// MARK: - NonTransposing
+
+
+extension LayoutRotation {
+
     /// Rotations for which content is not transposed.
     nonisolated
     public enum NonTransposing: String, CaseIterable, SelfIdentifiable, Sendable {
         /// No rotation nor transposing is applied.
-        case normal
+        case identity
         /// Rotates content half a turn with no transposing.
         case inverse
 
         /// The equivalent `LayoutRotation` instance.
         var rotation: LayoutRotation {
             switch self {
-            case .normal:  .identity
-            case .inverse: .inverse
+            case .identity: .identity
+            case .inverse:  .inverse
             }
         }
     }
+
+}
+
+
+// MARK: - Categorized
+
+
+extension LayoutRotation {
+
+    /// Rotations categorized by its transposing transformation.
+    ///
+    /// This enumeration contains the same cases as ``LayoutRotation``, but split into transposable
+    /// and non-transposable cases. ``LayoutRotation`` is kept as a flat enumeration to allow for
+    /// more succinct `switch` statements, while this enumeration allows for specific transposable
+    /// separation.
+    nonisolated
+    public enum Categorized: CaseIterable, SelfIdentifiable, Sendable {
+
+        case transposing(Transposing)
+        case nonTransposing(NonTransposing)
+
+        /// The equivalent `LayoutRotation` instance.
+        var rotation: LayoutRotation {
+            switch self {
+            case .transposing(let transposing):
+                transposing.rotation
+            case .nonTransposing(let nonTransposing):
+                nonTransposing.rotation
+            }
+        }
+
+        public static let allCases: [LayoutRotation.Categorized] = [
+            Transposing.allCases.map { .transposing($0) },
+            NonTransposing.allCases.map { .nonTransposing($0) }
+        ].flatMap { $0 }
+    }
+
 }
 
 

@@ -422,16 +422,10 @@ extension FloatingAlignment {
         /// - Parameter rotation: The rotation to apply to the alignment.
         /// - Returns: The rotated inner alignment.
         func rotated(to rotation: LayoutRotation) -> Self {
-            switch rotation {
-            case .identity:  return self
-            case .inverse: return opposite
-            case .downward, .upward:
-                if let transposing = rotation.transposing {
-                    return rotated(toTransposing: transposing)
-                }
-                // FIXME: This should not happen, can it be enforced?
-                // Can rotation have another enum that identifies transposing or nonTransposing?
-                return self
+            switch rotation.categorized {
+            case .nonTransposing(.identity):    self
+            case .nonTransposing(.inverse):     opposite
+            case .transposing(let transposing): rotated(toTransposing: transposing)
             }
         }
 
@@ -671,7 +665,8 @@ extension FloatingAlignment {
             // FIXME: maybe these could be used instead of swiftHorizonta/swiftVertical.
             var horizontal: HorizontalAlignment {
                 switch self {
-                case .top, .bottom: .center
+                case .top:      .center
+                case .bottom:   .center
                 case .leading:  .leading
                 case .trailing: .trailing
                 }
@@ -679,9 +674,10 @@ extension FloatingAlignment {
 
             var vertical: VerticalAlignment {
                 switch self {
-                case .leading, .trailing: .center
-                case .top:    .top
-                case .bottom: .bottom
+                case .leading:  .center
+                case .trailing: .center
+                case .top:      .top
+                case .bottom:   .bottom
                 }
             }
 
@@ -790,16 +786,10 @@ extension FloatingAlignment {
         /// - Parameter rotation: The rotation to apply to the alignment.
         /// - Returns: The rotated outer alignment.
         func rotated(to rotation: LayoutRotation) -> Self {
-            switch rotation {
-            case .identity:  return self
-            case .inverse: return opposite
-            case .downward, .upward:
-                if let transposing = rotation.transposing {
-                    return rotated(toTransposing: transposing)
-                }
-                // FIXME: This should not happen, can it be enforced?
-                // Can rotation have another enum that identifies transposing or nonTransposing?
-                return self
+            switch rotation.categorized {
+            case .nonTransposing(.identity):    self
+            case .nonTransposing(.inverse):     opposite
+            case .transposing(let transposing): rotated(toTransposing: transposing)
             }
         }
 
