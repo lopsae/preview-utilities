@@ -94,6 +94,7 @@ public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
     /// Transposes and rotates content by a quarter turn, counter-clockwise.
     case upward
 
+
     /// The angle for the rotation effect.
     public var rotationAngle: Angle {
         switch self {
@@ -104,6 +105,7 @@ public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
         }
     }
 
+
     /// Indicates if this rotation enables layout transposing.
     public var isTransposed: Bool {
         switch self {
@@ -112,7 +114,8 @@ public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
         }
     }
 
-    // FIXME: Document.
+
+    /// The rotation grouped by wether it transposes the layout.
     public var transposition: Transposition {
         switch self {
         case .identity: .nonTransposing(.identity)
@@ -122,7 +125,10 @@ public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
         }
     }
 
-    // FIXME: Document.
+
+    /// The equivalent transposing rotation.
+    ///
+    /// Returns `nil` for non-transposing rotations (``identity`` and ``inverse``).
     public var transposing: Transposing? {
         switch self {
         case .identity:  nil
@@ -132,7 +138,10 @@ public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
         }
     }
 
-    // FIXME: Document.
+
+    /// The equivalent non-transposing rotation.
+    ///
+    /// Returns `nil` for transposing rotations (``downward`` and ``upward``).
     public var nonTransposing: NonTransposing? {
         switch self {
         case .identity: .identity
@@ -187,7 +196,7 @@ extension LayoutRotation {
     ///
     /// This enumeration contains equivalent cases to ``LayoutRotation``grouped into transposable
     /// and non-transposable. ``LayoutRotation`` is kept as a flat enumeration to allow for flat
-    /// `switch` statements, while this enumeration allows for specific transposition separation.
+    /// `switch` statements, while this enumeration allows for specific transposition logic.
     nonisolated
     public enum Transposition: CaseIterable, SelfIdentifiable, Sendable {
 
