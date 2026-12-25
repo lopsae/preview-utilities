@@ -236,13 +236,3 @@ struct FloatingAlignedContainerSnapshots {
     }
 
 }
-
-
-// FIXME: Move to geometry additions.
-extension CGSize {
-
-    mutating func transpose() {
-        self = self.transposed
-    }
-
-}
