@@ -940,16 +940,21 @@ extension FloatingAlignment {
             }
         }
 
-        // FIXME: Document. Make CaseIterable.
+        // FIXME: Document
         // Separates into the inner and outer alignments of OuterVerticalAlignment.
-        enum Placement: /*CaseIterable,*/ SelfIdentifiable, Sendable {
+        enum Placement: CaseIterable, SelfIdentifiable, Sendable {
             case side(VerticalAlignment)
             case corner(Corner)
+
+            static let allCases: [FloatingAlignment.OuterVerticalAlignment.Placement] = [
+                VerticalAlignment.allCases.map { .side($0) },
+                Corner.allCases.map { .corner($0) }
+            ].joined().toArray
         }
 
-        // FIXME: Document. Make CaseIterable.
+        // FIXME: Document
         // Specific outer cases of OuterVerticalAlignment.
-        enum Corner: /*CaseIterable,*/ SelfIdentifiable, Sendable {
+        enum Corner: CaseIterable, SelfIdentifiable, Sendable {
             case above, under
         }
 
