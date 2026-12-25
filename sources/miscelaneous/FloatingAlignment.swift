@@ -422,7 +422,7 @@ extension FloatingAlignment {
         /// - Parameter rotation: The rotation to apply to the alignment.
         /// - Returns: The rotated inner alignment.
         func rotated(to rotation: LayoutRotation) -> Self {
-            switch rotation.categorized {
+            switch rotation.transposition {
             case .nonTransposing(.identity):    self
             case .nonTransposing(.inverse):     opposite
             case .transposing(let transposing): rotated(toTransposing: transposing)
@@ -786,7 +786,7 @@ extension FloatingAlignment {
         /// - Parameter rotation: The rotation to apply to the alignment.
         /// - Returns: The rotated outer alignment.
         func rotated(to rotation: LayoutRotation) -> Self {
-            switch rotation.categorized {
+            switch rotation.transposition {
             case .nonTransposing(.identity):    self
             case .nonTransposing(.inverse):     opposite
             case .transposing(let transposing): rotated(toTransposing: transposing)

@@ -113,8 +113,7 @@ public enum LayoutRotation: String, CaseIterable, SelfIdentifiable, Sendable {
     }
 
     // FIXME: Document.
-    // FIXME: Rename to transposition
-    public var categorized: Transposition {
+    public var transposition: Transposition {
         switch self {
         case .identity: .nonTransposing(.identity)
         case .downward: .transposing   (.downward)
