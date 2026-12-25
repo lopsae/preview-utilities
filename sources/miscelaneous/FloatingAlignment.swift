@@ -793,6 +793,7 @@ extension FloatingAlignment {
             }
         }
 
+
         func rotated(toTransposing transposing: LayoutRotation.Transposing) -> Self {
             switch self {
             case .top(let horizontalOfTop):
@@ -801,60 +802,61 @@ extension FloatingAlignment {
                 case .downward: return .leading (outerVertical)
                 case .upward:   return .trailing(outerVertical)
                 }
-            case .leading(let verticalOfLeading):
-                // This maps only to horizontal, not above/under
-                if let rotatedHorizontal = verticalOfLeading.rotated(toTransposing: transposing) {
-                    return switch transposing {
-                    case .downward: .bottom(rotatedHorizontal)
-                    case .upward:   .top   (rotatedHorizontal)
-                    }
-                }
-                switch verticalOfLeading {
-                case .above:
-                    return switch transposing {
-                    case .downward: .leading (.under)
-                    case .upward:   .trailing(.above)
-                    }
-                case .top, .center, .bottom: break;
-                case .under:
-                    return switch transposing {
-                    case .downward: .trailing (.under)
-                    case .upward:   .leading(.above)
-                    }
-                }
 
-                // FIXME: should not happen, see if can be fixed with corner enum.
-                return .leading(verticalOfLeading)
             case .bottom(let horizontalOfBottom):
                 let outerVertical = horizontalOfBottom.rotated(toTransposing: transposing).outerEquivalent
                 switch transposing {
                 case .downward: return .trailing(outerVertical)
                 case .upward:   return .leading(outerVertical)
                 }
-            case .trailing(let verticalOfTrailing):
-                // This maps only to horizontal, not above/under
-                if let rotatedHorizontal = verticalOfTrailing.rotated(toTransposing: transposing) {
+
+            case .leading(let verticalOfLeading):
+                switch verticalOfLeading.placement {
+                case .side(let sideVertical):
+                    let rotatedHorizontal = sideVertical.rotated(toTransposing: transposing)
                     return switch transposing {
-                    case .downward: .top(rotatedHorizontal)
-                    case .upward:   .bottom(rotatedHorizontal)
+                    case .downward: .bottom(rotatedHorizontal)
+                    case .upward:   .top   (rotatedHorizontal)
                     }
-                }
-                switch verticalOfTrailing {
-                case .above:
-                    return switch transposing {
-                    case .downward: .leading (.above)
-                    case .upward:   .trailing(.under)
-                    }
-                case .top, .center, .bottom: break;
-                case .under:
-                    return switch transposing {
-                    case .downward: .trailing(.above)
-                    case .upward:   .leading (.under)
+                case .corner(let corner):
+                    // FIXME: Could be me moved to corner?
+                    switch corner {
+                    case .above:
+                        return switch transposing {
+                        case .downward: .leading (.under)
+                        case .upward:   .trailing(.above)
+                        }
+                    case .under:
+                        return switch transposing {
+                        case .downward: .trailing(.under)
+                        case .upward:   .leading (.above)
+                        }
                     }
                 }
 
-                // FIXME: should not happen, see if can be fixed with corner enum.
-                return .trailing(verticalOfTrailing)
+            case .trailing(let verticalOfTrailing):
+                switch verticalOfTrailing.placement {
+                case .side(let sideVertical):
+                    let rotatedHorizontal = sideVertical.rotated(toTransposing: transposing)
+                    return switch transposing {
+                    case .downward: .top   (rotatedHorizontal)
+                    case .upward:   .bottom(rotatedHorizontal)
+                    }
+                case .corner(let corner):
+                    // FIXME: Could be me moved to corner?
+                    switch corner {
+                    case .above:
+                        return switch transposing {
+                        case .downward: .leading (.above)
+                        case .upward:   .trailing(.under)
+                        }
+                    case .under:
+                        return switch transposing {
+                        case .downward: .trailing(.above)
+                        case .upward:   .leading (.under)
+                        }
+                    }
+                }
             }
         }
 
@@ -928,30 +930,29 @@ extension FloatingAlignment {
         }
 
         // FIXME: Document.
-        func rotated(
-            toTransposing transposing: LayoutRotation.Transposing
-        ) -> HorizontalAlignment? {
-            switch transposing {
-            case .downward:
-                return switch self {
-                case .above:   nil
-                case .top:    .leading
-                case .center: .center
-                case .bottom: .trailing
-                case .under:   nil
-                }
-            case .upward:
-                return switch self {
-                case .above:   nil
-                case .top:    .trailing
-                case .center: .center
-                case .bottom: .leading
-                case .under:   nil
-                }
+        var placement: Placement {
+            switch self {
+            case .above:  .corner(.above)
+            case .top:    .side(.top)
+            case .center: .side(.center)
+            case .bottom: .side(.bottom)
+            case .under:  .corner(.under)
             }
         }
 
-        // FIXME: Consider en enum for cornerPositions, that could solve the ifs when transposing outer alignments.
+        // FIXME: Document. Make CaseIterable.
+        // Separates into the inner and outer alignments of OuterVerticalAlignment.
+        enum Placement: /*CaseIterable,*/ SelfIdentifiable, Sendable {
+            case side(VerticalAlignment)
+            case corner(Corner)
+        }
+
+        // FIXME: Document. Make CaseIterable.
+        // Specific outer cases of OuterVerticalAlignment.
+        enum Corner: /*CaseIterable,*/ SelfIdentifiable, Sendable {
+            case above, under
+        }
+
     }
 
 }
