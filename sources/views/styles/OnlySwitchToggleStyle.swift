@@ -67,6 +67,6 @@ extension ToggleStyle where Self == OnlySwitchToggleStyle {
         .border(.orange.secondary, width: 2)
     }
     .toggleStyle(.onlySwitch)
-    .scaledLayout(3)
+    .scaleLayout(3)
 }
 

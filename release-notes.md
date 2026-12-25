@@ -13,6 +13,7 @@ In Development
     + Added initializers with verbatim string caption and `Framing` parameters.
     + Deprecated previous initializers.
     + Renamed geometry traits to `displayWidth`, `displayHeight`, and `displaySize`.
++ Renamed `View/scaledLayout(_:)` to `scaleLayout(_:)`.
 + Deprecated `View/maxWidthFrame(alignment:)`, `View/maxHeightFrame(alignment:)`, `View/maxHeightFrame(width:alignment:)`, and `View/maxSizeFrame(alignment:)`.
 
 

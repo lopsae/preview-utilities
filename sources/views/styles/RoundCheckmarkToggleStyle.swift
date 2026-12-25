@@ -121,5 +121,5 @@ extension ToggleStyle where Self == RoundCheckmarkToggleStyle {
     comparisonView
 
     comparisonView
-    .scaledLayout(3)
+    .scaleLayout(3)
 }

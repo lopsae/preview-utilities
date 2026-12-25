@@ -129,5 +129,5 @@ where FirstStyle: ShapeStyle, SecondStyle: ShapeStyle
 
     DashedDivider()
 
-    stack.scaledLayout(2)
+    stack.scaleLayout(2)
 }

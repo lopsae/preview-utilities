@@ -112,7 +112,7 @@ struct PopCapsuleIconButtonStyle: ButtonStyle {
     comparisonView
 
     comparisonView
-    .scaledLayout(3)
+    .scaleLayout(3)
 
     Button("Pop Capsule", systemImage: "checkmark") { }
     .buttonStyle(PopCapsuleIconButtonStyle(style: .green))
@@ -164,5 +164,5 @@ struct PopCapsuleIconButtonStyle: ButtonStyle {
         Button(playback.displayName.capitalized, systemImage: "popcorn") { styleToggle.toggle() }
         .buttonStyle(buttonStyle)
     }
-    .scaledLayout(2)
+    .scaleLayout(2)
 }

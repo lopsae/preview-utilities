@@ -795,7 +795,7 @@ private struct PreviewContent {
     .safeAreaPadding(.init(horizontal: 40, vertical: 30))
     .border(.gray.tertiary)
 
-    debugContent.scaledLayout(3)
+    debugContent.scaleLayout(3)
 
     DashedDivider()
 
@@ -948,5 +948,5 @@ private struct PreviewContent {
     .debugAlignmentGuide(vertical: .center, .extendedLength(80))
     .debugAlignmentGuide(vertical: .bottom, .extendedLength(80))
     .padding(.vertical, 40)
-    .scaledLayout(2)
+    .scaleLayout(2)
 }

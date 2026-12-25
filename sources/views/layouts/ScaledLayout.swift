@@ -41,10 +41,8 @@ private struct ScaledLayout: Layout {
 
 extension View {
 
-    // FIXME: rename to scaleLayout.
-
-    /// Scales the view and makes it occupy its scaled size in layout.
-    func scaledLayout(_ scale: CGFloat) -> some View {
+    /// Scales the view and uses its scaled size in layout negotiations.
+    func scaleLayout(_ scale: CGFloat) -> some View {
         ScaledLayout(scale: scale) {
             self
         }.scaleEffect(scale)
@@ -58,11 +56,11 @@ extension View {
 
 #Preview("Default", traits: .paddingSpacing) {
     Image(systemName: "guidepoint.horizontal")
-    .scaledLayout(4)
+    .scaleLayout(4)
     .border(.orange.secondary, width: 2)
 
     Image(systemName: "guidepoint.vertical")
-    .scaledLayout(3)
+    .scaleLayout(3)
     .border(.orange.secondary, width: 2)
 
     ScaledLayout(scale: 3) {
@@ -92,7 +90,7 @@ extension View {
         Text("Sphinx of Black Quartz,")
         Text("Judge my vow.")
     }
-    .scaledLayout(2.5)
+    .scaleLayout(2.5)
     .frame(width: fixedWidth)
     .border(.orange.secondary, width: 2)
     .layoutPriority(1)
