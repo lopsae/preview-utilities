@@ -412,7 +412,7 @@ extension FloatingAlignment {
 
         /// Rotates the inner alignment.
         ///
-        /// The rotated alignment corresponds to the alignment that when rotated from the given
+        /// The returned alignment corresponds to the alignment that when rotated from the given
         /// rotation, results in `self`. When applied to content that is rotated, the content is
         /// aligned towards the edge of the owner view that the floating content is aligned to.
         ///
@@ -504,7 +504,16 @@ extension FloatingAlignment {
             }
         }
 
-        // FIXME: Document.
+
+        /// Rotates the horizontal alignment.
+        ///
+        /// Rotates to a transposing rotation, which results in a ``VerticalAlignment``.
+        ///
+        /// The returned alignment corresponds to the alignment that when rotated from the given
+        /// rotation, results in `self`.
+        ///
+        /// - Parameter transposing: The transposing rotation to apply to the alignment.
+        /// - Returns: The rotated vertical alignment.
         func rotated(toTransposing transposing: LayoutRotation.Transposing) -> VerticalAlignment {
             return switch self {
             case .center: .center
@@ -565,7 +574,15 @@ extension FloatingAlignment {
             }
         }
 
-        // FIXME: Document.
+        /// Rotates the vertical alignment.
+        ///
+        /// Rotates to a transposing rotation, which results in a ``HorizontalAlignment``.
+        ///
+        /// The returned alignment corresponds to the alignment that when rotated from the given
+        /// rotation, results in `self`.
+        ///
+        /// - Parameter transposing: The transposing rotation to apply to the alignment.
+        /// - Returns: The rotated horizontal alignment.
         func rotated(toTransposing transposing: LayoutRotation.Transposing) -> HorizontalAlignment {
             return switch self {
             case .center: .center
@@ -776,7 +793,7 @@ extension FloatingAlignment {
 
         /// Rotates the outer alignment.
         ///
-        /// The rotated alignment corresponds to the alignment that when rotated from the given
+        /// The returned alignment corresponds to the alignment that when rotated from the given
         /// rotation, results in `self`. When applied to content that is rotated, the content is
         /// aligned towards the edge of the owner view that the floating content is aligned to.
         ///
@@ -819,7 +836,6 @@ extension FloatingAlignment {
                     case .upward:   .top   (rotatedHorizontal)
                     }
                 case .corner(let corner):
-                    // FIXME: Could be me moved to corner?
                     switch corner {
                     case .above:
                         return switch transposing {
@@ -843,7 +859,6 @@ extension FloatingAlignment {
                     case .upward:   .bottom(rotatedHorizontal)
                     }
                 case .corner(let corner):
-                    // FIXME: Could be me moved to corner?
                     switch corner {
                     case .above:
                         return switch transposing {
@@ -929,7 +944,7 @@ extension FloatingAlignment {
             }
         }
 
-        // FIXME: Document.
+        /// The alignment grouped by its placement alongside or at the corners.
         var placement: Placement {
             switch self {
             case .above:  .corner(.above)
@@ -940,8 +955,14 @@ extension FloatingAlignment {
             }
         }
 
-        // FIXME: Document
-        // Separates into the inner and outer alignments of OuterVerticalAlignment.
+
+        /// Outer vertical alignment components grouped by their placement alongside or at the
+        /// corners.
+        ///
+        /// This enumeration contains equivalent cases to ``OuterVerticalAlignment``grouped into
+        /// side and corner placements. ``OuterVerticalAlignment`` is kept as a flat enumeration to
+        /// allow for flat `switch` statements, while this enumeration allows for specific placement
+        /// logic.
         enum Placement: CaseIterable, SelfIdentifiable, Sendable {
             case side(VerticalAlignment)
             case corner(Corner)
@@ -952,8 +973,8 @@ extension FloatingAlignment {
             ].joined().toArray
         }
 
-        // FIXME: Document
-        // Specific outer cases of OuterVerticalAlignment.
+
+        /// Outer vertical alignment components placed at the corners.
         enum Corner: CaseIterable, SelfIdentifiable, Sendable {
             case above, under
         }
