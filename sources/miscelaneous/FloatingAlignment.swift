@@ -557,8 +557,8 @@ extension FloatingAlignment {
             }
         }
 
-        // FIXME: figure out better name, toOuterVertical? outerVertical?
-        var outerEquivalent: OuterVerticalAlignment {
+        /// The equivalent outer vertical alignment.
+        var outerVertical: OuterVerticalAlignment {
             switch self {
             case .top:    .top
             case .center: .center
@@ -679,7 +679,9 @@ extension FloatingAlignment {
         public enum Key: String, CaseIterable, SelfIdentifiable, Sendable {
             case top, leading, bottom, trailing
 
-            // FIXME: maybe these could be used instead of swiftHorizonta/swiftVertical.
+            /// The equivalent horizontal alignment.
+            ///
+            /// Returns ``HorizontalAlignment/center`` for ``top`` and ``bottom`` cases.
             var horizontal: HorizontalAlignment {
                 switch self {
                 case .top:      .center
@@ -689,6 +691,9 @@ extension FloatingAlignment {
                 }
             }
 
+            /// The equivalent vertical alignment.
+            ///
+            /// Returns ``VerticalAlignment/center`` for ``leading`` and ``trailing`` cases.
             var vertical: VerticalAlignment {
                 switch self {
                 case .leading:  .center
@@ -814,14 +819,14 @@ extension FloatingAlignment {
         func rotated(toTransposing transposing: LayoutRotation.Transposing) -> Self {
             switch self {
             case .top(let horizontalOfTop):
-                let outerVertical = horizontalOfTop.rotated(toTransposing: transposing).outerEquivalent
+                let outerVertical = horizontalOfTop.rotated(toTransposing: transposing).outerVertical
                 switch transposing {
                 case .downward: return .leading (outerVertical)
                 case .upward:   return .trailing(outerVertical)
                 }
 
             case .bottom(let horizontalOfBottom):
-                let outerVertical = horizontalOfBottom.rotated(toTransposing: transposing).outerEquivalent
+                let outerVertical = horizontalOfBottom.rotated(toTransposing: transposing).outerVertical
                 switch transposing {
                 case .downward: return .trailing(outerVertical)
                 case .upward:   return .leading(outerVertical)
