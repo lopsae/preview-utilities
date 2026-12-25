@@ -70,8 +70,11 @@ struct FloatingAlignedContainer<Content: View>: View {
 
         GeometryReader(alignment: frameAlignment) { geometry in
             let offset = calculateOffset(geometry: geometry)
-            // FIXME: Utility function, replace also in tests.
-            let contentFrame = layoutRotation.isTransposed ? geometry.size.transposed : geometry.size
+            let contentFrame = mutate(
+                geometry.size,
+                if: layoutRotation.isTransposed,
+                then: \.transposed
+            )
 
             ZStack(alignment: contentAlignments.content) {
                 content(contentAlignments)
@@ -346,6 +349,37 @@ private struct PreviewContent {
     }
 
     VisibleSpacer()
+}
+
+
+// MARK: - Experimental
+
+
+func mutate<Value, Result>(
+    _ value: Value,
+    if condition: Bool,
+    then: KeyPath<Value, Result>,
+    else: KeyPath<Value, Result>
+) -> Result {
+    if condition {
+        value[keyPath: then]
+    } else {
+        value[keyPath: `else`]
+    }
+}
+
+
+func mutate<Value>(
+    _ value: Value,
+    if condition: Bool,
+    then: KeyPath<Value, Value> = \.self,
+    else: KeyPath<Value, Value> = \.self
+) -> Value {
+    if condition {
+        value[keyPath: then]
+    } else {
+        value[keyPath: `else`]
+    }
 }
 
 
