@@ -176,4 +176,18 @@ struct FramingSnapshots {
         }
     }
 
+    @Test func alignment() {
+        Snapshots.assertView("alignments") {
+            TestViews.quinaryGraySquare
+            .overlay {
+                FilledRectangle(.yellow, size: .square(of: 30))
+                .frame(framing: .expanding, alignment: .top)
+                FilledRectangle(.orange, size: .square(of: 30))
+                .frame(framing: .expanding, alignment: .bottomLeading)
+                FilledRectangle(.mint, size: .square(of: 30))
+                .frame(framing: .expanding, alignment: .bottomTrailing)
+            }
+        }
+    }
+
 }
