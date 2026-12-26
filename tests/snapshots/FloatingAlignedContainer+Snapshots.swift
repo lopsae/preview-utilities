@@ -132,70 +132,49 @@ struct FloatingAlignedContainerSnapshots {
         LayoutRotation.allCases.forEach { rotation in
             var snapshotSize: CGSize = [300, 400]
             var rectSize: CGSize = [40, 60]
-            var gridSpacing: CGSize = [20, 10]
+            var spacing: CGSize = [20, 10]
             if rotation.isTransposed {
                 snapshotSize.transpose()
                 rectSize.transpose()
-                gridSpacing.transpose()
+                spacing.transpose()
             }
 
-            // FIXME: Also dry next grids.
             // "identityFlexible" & "downwardFlexible" & "inverseFlexible" & "upwardsFlexible"
             Snapshots.assertView(rotation.displayName + "Flexible", size: snapshotSize) {
-                LazyVGrid(
-                    columns: .repeating(.fixed(rectSize.width, spacing: gridSpacing.width), count: 3),
-                    spacing: gridSpacing.height
-                ) {
-                    ForEach(FloatingAlignment.InnerAlignment.allCases) { innerAlignment in
-                        FilledRectangle(.gray.tertiary, size: rectSize)
-                        .overlay {
-                            ForEach(FloatingAlignment.allCases(adjacentTo: innerAlignment)) { alignment in
-                                FloatingAlignedContainer(alignment: alignment, spacing: 2, rotation: rotation) { contentAlignments in
-                                    FilledRectangle(.teal.secondary)
-                                    .debugAlignmentGuide(contentAlignments.content)
-                                    Text("\(alignment.abbreviatedName) flexible")
-                                    .font(.caption)
-                                }
-                            }
-                        }
+                FilledRectangle(.gray.tertiary)
+                .innerAlignmentGrid(size: rectSize, spacing: spacing) { alignment in
+                    FloatingAlignedContainer(alignment: alignment, spacing: 2, rotation: rotation) { contentAlignments in
+                        FilledRectangle(.teal.secondary)
+                        .debugAlignmentGuide(contentAlignments.content)
+                        Text("\(alignment.abbreviatedName) flexible")
+                        .font(.caption)
                     }
                 }
-                .fixedSize(horizontal: true, vertical: false)
-            } // Snapshots.assertView
+            }
         } // forEach
 
         LayoutRotation.allCases.forEach { rotation in
             var snapshotSize: CGSize = [350, 350]
             var rectSize: CGSize = [30, 50]
-            var gridSpacing: CGSize = [50, 10]
+            var spacing: CGSize = [50, 10]
             if rotation.isTransposed {
                 snapshotSize.transpose()
                 rectSize.transpose()
-                gridSpacing.transpose()
+                spacing.transpose()
             }
 
             // "identityFixed" & "downwardFixed" & "inverseFixed" & "upwardsFixed"
             Snapshots.assertView(rotation.displayName + "Fixed", size: snapshotSize) {
-                LazyVGrid(
-                    columns: .repeating(.fixed(rectSize.width, spacing: gridSpacing.width), count: 3),
-                    spacing: gridSpacing.height
-                ) {
-                    ForEach(FloatingAlignment.InnerAlignment.allCases) { innerAlignment in
-                        FilledRectangle(.gray.tertiary, size: rectSize)
-                        .overlay {
-                            ForEach(FloatingAlignment.allCases(adjacentTo: innerAlignment)) { alignment in
-                                FloatingAlignedContainer(alignment: alignment, spacing: 4, rotation: rotation) { contentAlignments in
-                                    FilledRectangle(.teal.secondary)
-                                    .debugAlignmentGuide(contentAlignments.content)
-                                    Text("\(alignment.abbreviatedName) fix")
-                                    .font(.caption.monospaced())
-                                    .fixedSize()
-                                }
-                            }
-                        }
+                FilledRectangle(.gray.tertiary)
+                .innerAlignmentGrid(size: rectSize, spacing: spacing) { alignment in
+                    FloatingAlignedContainer(alignment: alignment, spacing: 4, rotation: rotation) { contentAlignments in
+                        FilledRectangle(.teal.secondary)
+                        .debugAlignmentGuide(contentAlignments.content)
+                        Text("\(alignment.abbreviatedName) fix")
+                        .font(.caption.monospaced())
+                        .fixedSize()
                     }
                 }
-                .fixedSize(horizontal: true, vertical: false)
             } // Snapshots.assertView
         } // forEach
     }
