@@ -92,7 +92,7 @@ struct PhasedRect: InsettableShape {
 
     ZStack {
         PhasedRect(phase: phase, inset: inset)
-        .stroke(.red, style: .dashed(width: lineWidth, dash: 4, space: 4))
+        .stroke(.red, style: .dashed(width: lineWidth, dashRatio: 4, spaceRatio: 4))
 
         PathShape { [phase, inset, lineWidth] rect in
             let offset: CGFloat = 4 + lineWidth

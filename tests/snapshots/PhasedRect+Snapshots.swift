@@ -38,7 +38,7 @@ struct PhasedRectSnapshots {
                 TestViews.quinaryGrayRect(size: size)
                 .overlay {
                     PhasedRect(phase: phase, inset: inset)
-                        .stroke(.green.secondary, style: .dashed(width: lineWidth, dash: 3, space: 3))
+                        .stroke(.green.secondary, style: .dashed(width: lineWidth, dashRatio: 3, spaceRatio: 3))
                     phaseArrow(phase: phase, lineWidth: lineWidth, inset: inset)
                 }
             }
@@ -50,7 +50,7 @@ struct PhasedRectSnapshots {
                 TestViews.quinaryGrayRect(size: size)
                 .overlay {
                     PhasedRect(phase: phase, inset: inset)
-                        .stroke(.green.secondary, style: .dashed(width: lineWidth, dash: 3, space: 3))
+                        .stroke(.green.secondary, style: .dashed(width: lineWidth, dashRatio: 3, spaceRatio: 3))
                     phaseArrow(phase: phase, lineWidth: lineWidth, inset: inset)
                 }
             }
@@ -62,7 +62,7 @@ struct PhasedRectSnapshots {
                 TestViews.quinaryGrayRect(size: size)
                 .overlay {
                     PhasedRect(phase: phase, inset: inset)
-                        .stroke(.green.secondary, style: .dashed(width: lineWidth, dash: 3, space: 3))
+                        .stroke(.green.secondary, style: .dashed(width: lineWidth, dashRatio: 3, spaceRatio: 3))
                     phaseArrow(phase: phase, lineWidth: lineWidth, inset: inset)
                 }
             }
@@ -74,7 +74,7 @@ struct PhasedRectSnapshots {
                 TestViews.quinaryGrayRect(size: size)
                 .overlay {
                     PhasedRect(phase: phase, inset: inset)
-                        .stroke(.green.secondary, style: .dashed(width: lineWidth, dash: 3, space: 3))
+                        .stroke(.green.secondary, style: .dashed(width: lineWidth, dashRatio: 3, spaceRatio: 3))
                     phaseArrow(phase: phase, lineWidth: lineWidth, inset: inset)
                 }
             }
