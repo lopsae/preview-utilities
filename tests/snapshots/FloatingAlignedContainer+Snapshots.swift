@@ -90,76 +90,40 @@ struct FloatingAlignedContainerSnapshots {
         } // forEach
 
         Snapshots.assertView("expandingRect", size: [300, 300]) {
-            let rectLength: CGFloat = 40
-            let spacing: CGFloat = 12
-            LazyVGrid(
-                columns: .repeating(.fixed(rectLength, spacing: spacing), count: 3),
-                spacing: spacing
-            ) {
-                ForEach(FloatingAlignment.InnerAlignment.allCases) { innerAlignment in
-                    FilledRectangle(.gray.tertiary, size: .square(of: rectLength))
-                    .overlay {
-                        ForEach(FloatingAlignment.allCases(adjacentTo: innerAlignment)) { alignment in
-                            FloatingAlignedContainer(alignment: alignment, spacing: 4) { contentAlignments in
-                                FilledRectangle(.teal.secondary)
-                                Text(alignment.abbreviatedName)
-                            }
-                        }
-                    }
+            FilledRectangle(.gray.tertiary)
+            .innerAlignmentGrid(size: .square(of: 40), spacing: .square(of: 12)) { alignment in
+                FloatingAlignedContainer(alignment: alignment, spacing: 4) { contentAlignments in
+                    FilledRectangle(.teal.secondary)
+                    Text(alignment.abbreviatedName)
                 }
             }
-            .fixedSize(horizontal: true, vertical: false)
         }
     }
 
 
     @Test func sizing() {
-        // FIXME: LazyVGrid could be DRYed with a helper view extension function.
         Snapshots.assertView("zero", size: [300, 300]) {
-            let rectLength: CGFloat = 40
-            let spacing: CGFloat = 12
-            LazyVGrid(
-                columns: .repeating(.fixed(rectLength, spacing: spacing), count: 3),
-                spacing: spacing
-            ) {
-                ForEach(FloatingAlignment.InnerAlignment.allCases) { innerAlignment in
-                    FilledRectangle(.gray.secondary, size: .square(of: rectLength))
-                    .border(.gray.secondary, width: 4)
-                    .overlay {
-                        ForEach(FloatingAlignment.allCases(adjacentTo: innerAlignment)) { alignment in
-                            FloatingAlignedContainer(alignment: alignment, spacing: .zero) { contentAlignments in
-                                FilledRectangle(.teal.tertiary)
-                                .border(.teal.secondary, width: 1)
-                            }
-                        }
-                    }
+            FilledRectangle(.gray.secondary)
+            .border(.gray.secondary, width: 4)
+            .innerAlignmentGrid(size: .square(of: 40), spacing: .square(of: 12)) { alignment in
+                FloatingAlignedContainer(alignment: alignment, spacing: .zero) { contentAlignments in
+                    FilledRectangle(.teal.tertiary)
+                    .border(.teal.secondary, width: 1)
                 }
             }
-            .fixedSize(horizontal: true, vertical: false)
         }
 
         Snapshots.assertView("thick", size: [300, 300]) {
-            let rectLength: CGFloat = 40
-            let spacing: CGFloat = 24
-            LazyVGrid(
-                columns: .repeating(.fixed(rectLength, spacing: spacing), count: 3),
-                spacing: spacing
-            ) {
-                let floatingSpacing: CGFloat = 10
-                ForEach(FloatingAlignment.InnerAlignment.allCases) { innerAlignment in
-                    FilledRectangle(.gray.tertiary, size: .square(of: rectLength))
-                    .edgeGraticule(outsetSpacing: floatingSpacing)
-                    .overlay {
-                        ForEach(FloatingAlignment.allCases(adjacentTo: innerAlignment)) { alignment in
-                            FloatingAlignedContainer(alignment: alignment, spacing: floatingSpacing) { contentAlignments in
-                                FilledRectangle(.teal.secondary)
-                                Text(alignment.abbreviatedName)
-                            }
-                        }
-                    }
+            let floatingSpacing: CGFloat = 10
+
+            FilledRectangle(.gray.tertiary)
+            .edgeGraticule(outsetSpacing: floatingSpacing)
+            .innerAlignmentGrid(size: .square(of: 40), spacing: .square(of: 24)) { alignment in
+                FloatingAlignedContainer(alignment: alignment, spacing: floatingSpacing) { contentAlignments in
+                    FilledRectangle(.teal.secondary)
+                    Text(alignment.abbreviatedName)
                 }
             }
-            .fixedSize(horizontal: true, vertical: false)
         }
     }
 
@@ -175,6 +139,7 @@ struct FloatingAlignedContainerSnapshots {
                 gridSpacing.transpose()
             }
 
+            // FIXME: Also dry next grids.
             // "identityFlexible" & "downwardFlexible" & "inverseFlexible" & "upwardsFlexible"
             Snapshots.assertView(rotation.displayName + "Flexible", size: snapshotSize) {
                 LazyVGrid(
@@ -233,6 +198,35 @@ struct FloatingAlignedContainerSnapshots {
                 .fixedSize(horizontal: true, vertical: false)
             } // Snapshots.assertView
         } // forEach
+    }
+
+}
+
+
+// FIXME: Experimental.
+
+extension View {
+
+    func innerAlignmentGrid(
+        size: CGSize,
+        spacing: CGSize,
+        @ViewBuilder content: @escaping (_ alignment: FloatingAlignment) -> some View
+    ) -> some View {
+        LazyVGrid(
+            columns: .repeating(.fixed(size.width, spacing: spacing.width), count: 3),
+            spacing: spacing.height
+        ) {
+            ForEach(FloatingAlignment.InnerAlignment.allCases) { innerAlignment in
+                ZStack { self }
+                .frame(height: size.height)
+                .overlay {
+                    ForEach(FloatingAlignment.allCases(adjacentTo: innerAlignment)) { alignment in
+                        content(alignment)
+                    }
+                }
+            }
+        }
+        .fixedSize(horizontal: true, vertical: false)
     }
 
 }
