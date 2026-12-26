@@ -121,11 +121,12 @@ public struct FloatingCaptionModifier: ViewModifier {
         content.overlay {
             GeometryReader { geometry in
                 let alignment = flatTraits.alignment ?? .inner(.center)
+                let rotation = flatTraits.rotation ?? .identity
                 // TODO: for internal alignments, padding should also consider the border width, when border is present!
                 let padding: CGFloat? = flatTraits.containsCase(.padding)
                     ? flatTraits.padding // The trait can specify a nil value for a default padding.
                     : 2 // Default without trait.
-                FloatingAlignedContainer(alignment: alignment) { alignments in
+                FloatingAlignedContainer(alignment: alignment, rotation: rotation) { alignments in
                     VStack(alignment: alignments.content.horizontal) {
                         let textStyle: any ShapeStyle = flatTraits.captionStyle ?? .secondary
 
@@ -238,8 +239,6 @@ extension FloatingCaptionModifier {
         /// Sets the border line width.
         case borderWidth(CGFloat)
 
-        // FIXME: Add strokeStyle tests.
-
         /// Sets the stroke style for the border.
         ///
         /// This trait always takes precedence over ``borderWidth(_:)``.
@@ -247,6 +246,10 @@ extension FloatingCaptionModifier {
 
         /// Aligns the caption to the given floating alignment.
         case alignment(FloatingAlignment)
+
+        // FIXME: Add rotation tests.
+        /// Rotates the caption to the given rotation.
+        case rotation(LayoutRotation)
 
         /// Applies the associated traits.
         case traits([Trait])
@@ -259,7 +262,7 @@ extension FloatingCaptionModifier {
             case width, height
             case captionStyle, borderStyle, borderWidth
             case strokeStyle
-            case alignment
+            case alignment, rotation
             case traits
         }
 
@@ -276,6 +279,7 @@ extension FloatingCaptionModifier {
             case .borderWidth:  .borderWidth
             case .strokeStyle:  .strokeStyle
             case .alignment:    .alignment
+            case .rotation:     .rotation
             case .traits:       .traits
             }
         }
@@ -384,6 +388,15 @@ extension BidirectionalCollection where Element == FloatingCaptionModifier.Trait
         let caseInstance = lastCase(.alignment)
         if case .alignment(let alignment) = caseInstance {
             return alignment
+        }
+        return nil
+    }
+
+
+    var rotation: LayoutRotation? {
+        let caseInstance = lastCase(.rotation)
+        if case .rotation(let rotation) = caseInstance {
+            return rotation
         }
         return nil
     }
@@ -625,6 +638,35 @@ private struct PreviewContent {
                 alignment: alignment,
                 .borderStyle(borderStyle),
                 .borderWidth(borderWidth)
+            )
+        }
+    }
+
+    VisibleSpacer()
+}
+
+
+// MARK: Rotation
+
+// FIXME: Join rotate and border previews.
+#Preview("Rotation", traits: .fixedHeaderFooter) {
+    @Previewable @State var rotation: LayoutRotation = .downward
+
+    Picker("Layout Rotation", selection: $rotation, caseString: \.displayName.capitalized)
+    .pickerStyle(.segmented)
+
+    VisibleSpacer()
+
+    FilledRectangle(.indigo.gradient.tertiary, size: .square(of: 200))
+    .overlay {
+        ForEach(FloatingAlignment.allCases) { alignment in
+            let borderStyle: AnyShapeStyle = .if(alignment == .center, then: .indigo, else: .clear)
+            ClearRectangle()
+            .floatingCaption(
+                verbatim: alignment.multilineName,
+                alignment: alignment,
+                .borderStyle(borderStyle),
+                .rotation(rotation)
             )
         }
     }
