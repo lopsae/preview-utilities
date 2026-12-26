@@ -163,8 +163,9 @@ public struct FloatingCaptionModifier: ViewModifier {
                 // Border.
                 if let borderStyle = flatTraits.borderStyle {
                     let borderWidth = flatTraits.borderWidth ?? 1
+                    let strokeStyle = flatTraits.strokeStyle ?? .solid(borderWidth)
                     Rectangle()
-                    .strokeBorder(AnyShapeStyle(borderStyle), lineWidth: borderWidth)
+                    .strokeBorder(AnyShapeStyle(borderStyle), style: strokeStyle)
                 }
             } // GeometryReader
         } // overlay
@@ -234,8 +235,15 @@ extension FloatingCaptionModifier {
         /// Sets the shape style for the border.
         case borderStyle(any ShapeStyle)
 
-        /// Sets the border to the given width
+        /// Sets the border line width.
         case borderWidth(CGFloat)
+
+        // FIXME: Add strokeStyle tests.
+
+        /// Sets the stroke style for the border.
+        ///
+        /// This trait always takes precedence over ``borderWidth(_:)``.
+        case strokeStyle(StrokeStyle)
 
         /// Aligns the caption to the given floating alignment.
         case alignment(FloatingAlignment)
@@ -250,6 +258,7 @@ extension FloatingCaptionModifier {
             case padding
             case width, height
             case captionStyle, borderStyle, borderWidth
+            case strokeStyle
             case alignment
             case traits
         }
@@ -265,6 +274,7 @@ extension FloatingCaptionModifier {
             case .captionStyle: .captionStyle
             case .borderStyle:  .borderStyle
             case .borderWidth:  .borderWidth
+            case .strokeStyle:  .strokeStyle
             case .alignment:    .alignment
             case .traits:       .traits
             }
@@ -349,6 +359,15 @@ extension BidirectionalCollection where Element == FloatingCaptionModifier.Trait
         let caseInstance = lastCase(.borderWidth)
         if case .borderWidth(let borderWidth) = caseInstance {
             return borderWidth
+        }
+        return nil
+    }
+
+
+    var strokeStyle: StrokeStyle? {
+        let caseInstance = lastCase(.strokeStyle)
+        if case .strokeStyle(let strokeStyle) = caseInstance {
+            return strokeStyle
         }
         return nil
     }
@@ -491,38 +510,81 @@ private struct PreviewContent {
 }
 
 
+// MARK: Default
 #Preview("Default", traits: PreviewContent.layout) {
     Rectangle()
-        .fill(.indigo.gradient.tertiary)
-        .frame(width: 40, height: 100)
-        .floatingCaption("Tall Rectangle", .height)
+    .fill(.gray.gradient.quaternary)
+    .frame(size: [40, 100])
+    .floatingCaption("Tall Rectangle", .height)
 
     Rectangle()
-        .fill(.indigo.gradient.tertiary)
-        .frame(width: 150, height: 15)
-        .floatingCaption(.width, .border)
-        .floatingCaption("No Caption", alignment: .outerTrailing)
+    .fill(.gray.gradient.quaternary)
+    .frame(size: [150, 30])
+    .floatingCaption(.width, .colorStyle(.indigo), .strokeStyle(.dividerDash()))
+    .floatingCaption("No Caption", alignment: .outerTrailing)
 
     Rectangle()
-        .fill(.indigo.gradient.tertiary)
-        .frame(width: 200, height: 100)
-        .floatingCaption("Default Padding\n(no trait)", alignment: .innerLeading)
-        .floatingCaption("Zero Padding",   alignment: .trailing,       .zeroPadding)
-        .floatingCaption("10 Padding",     alignment: .bottomLeading,  .padding(10))
-        .floatingCaption("System Padding", alignment: .bottomTrailing, .systemPadding)
+    .fill(.gray.gradient.quaternary)
+    .frame(size: [200, 100])
+    .floatingCaption("Default Padding\n(no trait)", alignment: .innerLeading)
+    .floatingCaption("Zero Padding",   alignment: .trailing,       .zeroPadding)
+    .floatingCaption("10 Padding",     alignment: .bottomLeading,  .padding(10))
+    .floatingCaption("System Padding", alignment: .bottomTrailing, .systemPadding)
 
-    Rectangle()
-        .fill(.indigo.gradient.tertiary)
-        .frame(squareOf: 100)
-        .floatingCaption(verbatim:"`verbatim`", alignment: .center)
-        .floatingCaption(
-            "External", alignment: .outerBottom,
-            .size, .borderWidth(3),
-            .captionStyle(.indigo), .borderStyle(.indigo.tertiary)
-        )
+    RoundedRectangle(cornerRadius: 20)
+    .fill(.gray.gradient.tertiary)
+    .frame(squareOf: 100)
+    .floatingCaption(verbatim:"_verbatim_", alignment: .center)
+    .floatingCaption(
+        "Outer", alignment: .outerBottom,
+        .size, .borderWidth(3),
+        .captionStyle(.indigo), .borderStyle(.indigo.tertiary)
+    )
 }
 
 
+// MARK: Strokes
+#Preview("Strokes", traits: PreviewContent.layout) {
+    let rectangle = RoundedRectangle(cornerRadius: 20)
+    .fill(.gray.gradient.tertiary)
+    .frame(size: [100, 50])
+
+    rectangle.floatingCaption(
+        "Default", alignment: .outerTrailing,
+        .colorStyle(.indigo)
+    )
+
+    DashedDivider()
+
+    rectangle.floatingCaption(
+        "Divider Dash", alignment: .outerTrailing,
+        .colorStyle(.indigo),
+        .strokeStyle(.dividerDash())
+    )
+
+    DashedDivider()
+
+    rectangle.floatingCaption(
+        "Divider Dash", alignment: .outerTrailing,
+        .colorStyle(.indigo),
+        .strokeStyle(.dividerDash(width: 2))
+    )
+
+    rectangle.floatingCaption(
+        "Custom Dash", alignment: .outerTrailing,
+        .colorStyle(.indigo),
+        .strokeStyle(.dashed(width: .one, dashRatio: 8, spaceRatio: 8 ))
+    )
+
+    rectangle.floatingCaption(
+        "Custom Dash", alignment: .outerTrailing,
+        .colorStyle(.indigo),
+        .strokeStyle(.dashed(width: .one, dashRatio: 3, spaceRatio: 4))
+    )
+}
+
+
+// MARK: Alignments
 #Preview("Alignments", traits: PreviewContent.layout) {
     Rectangle()
     .fill(.indigo.gradient.tertiary)
