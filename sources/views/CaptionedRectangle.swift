@@ -566,11 +566,11 @@ extension BidirectionalCollection where Element == CaptionedRectangleTrait {
 }
 
 
-// MARK: Rotate
+// MARK: Rotation
 
 // FIXME: Join rotate and border previews.
 
-#Preview("Rotate", traits: .fixedHeaderFooter) {
+#Preview("Rotation", traits: .fixedHeaderFooter) {
     @Previewable @State var rotation: LayoutRotation = .downward
 
     Picker("Layout Rotation", selection: $rotation, caseString: \.displayName.capitalized)
