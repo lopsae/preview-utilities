@@ -26,9 +26,9 @@ struct TestViewsSnapshots {
 
 
     @Test func quinaryGrayRect() {
-        Snapshots.assertView("default", colorSchemes: .all) {
-            // FIXME: Test quinaryGrayRect convenience property.
+        Snapshots.assertView("default", spacing: 20, colorSchemes: .all) {
             TestViews.quinaryGrayRect()
+            TestViews.quinaryGrayRect
         }
 
         Snapshots.assertView("sized") {
