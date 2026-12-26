@@ -30,7 +30,7 @@ public struct Framing: Sendable {
             self = value.map { .fixed($0) } ?? .unconstrained
         }
 
-        var lengths: (max: CGFloat?, ideal: CGFloat?, min: CGFloat?) {
+        var configuration: (max: CGFloat?, ideal: CGFloat?, min: CGFloat?) {
             switch self {
             case .fixed(let value): (max: value,     ideal: value, min: value)
             case .expanding:        (max: .infinity, ideal: nil,   min: nil)
@@ -110,20 +110,18 @@ extension Framing: ExpressibleByArrayLiteral {
 
 extension View {
 
-    // FIXME: Add alignment parameter.
-    public func frame(framing: Framing) -> some View {
-        // FIXME: Figure out a better name.
-        let widthLengths  = framing.width.lengths
-        let heightLengths = framing.height.lengths
+    public func frame(framing: Framing, alignment: Alignment = .center) -> some View {
+        let widthConfig  = framing.width.configuration
+        let heightConfig = framing.height.configuration
 
         return self.frame(
-            minWidth: widthLengths.min,
-            idealWidth: widthLengths.ideal,
-            maxWidth: widthLengths.max,
-            minHeight: heightLengths.min,
-            idealHeight: heightLengths.ideal,
-            maxHeight: heightLengths.max,
-            alignment: .center
+            minWidth:    widthConfig.min,
+            idealWidth:  widthConfig.ideal,
+            maxWidth:    widthConfig.max,
+            minHeight:   heightConfig.min,
+            idealHeight: heightConfig.ideal,
+            maxHeight:   heightConfig.max,
+            alignment:   alignment
         )
     }
 
