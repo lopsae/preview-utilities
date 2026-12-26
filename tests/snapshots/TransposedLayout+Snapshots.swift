@@ -197,19 +197,3 @@ extension View {
         }
     }
 }
-
-
-// FIXME: Move to library.
-extension StrokeStyle {
-
-    static var solid: Self { .solid() }
-    static func solid(
-        _ width: CGFloat = .one,
-        cap: CGLineCap = .butt,
-        join: CGLineJoin = .miter,
-        miterLimit: CGFloat = 10
-    ) -> Self {
-        .init(lineWidth: width, lineCap: cap, lineJoin: join, miterLimit: miterLimit)
-    }
-
-}

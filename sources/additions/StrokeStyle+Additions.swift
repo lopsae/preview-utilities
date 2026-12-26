@@ -9,6 +9,29 @@ public import SwiftUI
 
 extension StrokeStyle {
 
+    /// Creates a solid stroke style.
+    ///
+    /// - Parameters:
+    ///   - width: The width of the stroke.
+    ///   - cap: The endpoint style.
+    ///   - join: The join type.
+    ///   - miterLimit: The threshold used to determine whether to use a bevel instead of a miter at
+    ///       a join.
+    /// - Returns: A solid stroke style with the given configuration.
+    public static func solid(
+        _ width: CGFloat = .one,
+        cap: CGLineCap = .butt,
+        join: CGLineJoin = .miter,
+        miterLimit: CGFloat = 10
+    ) -> Self {
+        .init(lineWidth: width, lineCap: cap, lineJoin: join, miterLimit: miterLimit)
+    }
+
+
+    /// Solid stroke style with the default configuration.
+    public static var solid: Self { .solid() }
+
+
     /// Default dashed stroke style used by `DashedDivider`.
     /// 
     /// Creates a dashed stroke based on the line width: 5 measures of dash followed by 6 measures
@@ -17,18 +40,21 @@ extension StrokeStyle {
     ///
     /// - Parameters:
     ///   - width: The line width of the stroke style.
-    ///   - cap: The endpoint style.
+    ///   - cap: The endpoint style; defaults to `round`.
     /// - Returns: A `DashedDivider` stroke style.
     public static func dividerDash(width: CGFloat = 1, cap: CGLineCap = .round) -> Self {
         .dashed(width: width, dash: 5, space: 6, cap: cap)
     }
 
 
-    /// Dashed stroke style with dash and space length based on line width.
+    /// Creates a dashed stroke style with dash and space lengths proportional to the line width.
     ///
-    /// Creates a dashed stroke with a dash and space length measured in line-widths. With a `butt`
-    /// line cap, the dash and space will measure the given values; with a `round` or `square` line
-    /// caps the dash will measure `length+1`, and the space will measure `space-1`.
+    /// The dash and space length are measured multiples of line-widths. E.g. With a `width` of 5, a
+    /// `dash` of 4 results on a dash length of 20 (`5 * 4`).
+    ///
+    /// With a `butt` line cap, the dash and space will measure the expected lengths; with a
+    /// `round` or `square` line caps the dash will measure `dash+1`, and the space will measure
+    /// `space-1`.
     ///
     /// ```
     /// // Dashed stroke with a 70 point dash, and 30 point space.
@@ -45,8 +71,9 @@ extension StrokeStyle {
     ///   - space: The length of the space, in line-widths
     ///   - cap: The endpoint style.
     /// - Returns: A dashed stroke style with the given measures.
+    // FIXME: Rename to proportionalDash?
     public static func dashed(
-        width: CGFloat = 1,
+        width: CGFloat = .one,
         dash: CGFloat,
         space: CGFloat,
         cap: CGLineCap = .butt
