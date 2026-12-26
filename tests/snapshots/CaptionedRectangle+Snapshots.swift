@@ -166,7 +166,16 @@ struct CaptionedRectangleSnapshots {
         }
     }
 
-
+    @Test func borderWidth() {
+        let rectSize: CGSize = [160, 30]
+        Snapshots.assertView("all", spacing: 5) {
+            ForEach(hashing: [CGFloat.zero, 1, 2, 4, 8]) { borderWidth in
+                CaptionedRectangle(
+                    "Border \(borderWidth.description)", color: .pink,
+                    frame: .size(rectSize), traits: .borderWidth(borderWidth))
+            }
+        }
+    }
 
 
 }
