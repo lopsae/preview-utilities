@@ -158,63 +158,20 @@ private struct PreviewContent {
 
 
 // MARK: Alignments
-
-// FIXME: Update to use AlignmentPicker.
 #Preview("Alignments", traits: .zeroSpacing, .fixedHeaderFooter, PreviewContent.layout) {
     @Previewable @State var isLargeParent: Bool = true
     @Previewable @State var contentOption: PreviewContent.ContentOption = .multiline
     @Previewable @State var horizontalSpacing: Double = 5
     @Previewable @State var verticalSpacing: Double = 5
 
-    @Previewable @State var alignmentKey: FloatingAlignment.Key = .outer
-    @Previewable @State var innerHorizontalAlignment: FloatingAlignment.HorizontalAlignment = .center
-    @Previewable @State var innerVerticalAlignment: FloatingAlignment.VerticalAlignment = .top
-
-    @Previewable @State var outerMajorAlignment: FloatingAlignment.OuterAlignment.Key = .bottom
-    @Previewable @State var outerMinorHorizontalAlignment: FloatingAlignment.HorizontalAlignment = .center
-    @Previewable @State var outerMinorVerticalAlignment: FloatingAlignment.OuterVerticalAlignment = .center
-
-    let makeAlignment: () -> FloatingAlignment = {
-        switch alignmentKey {
-        case .inner:
-            return .inner(.init(horizontal: innerHorizontalAlignment, vertical: innerVerticalAlignment))
-        case .outer:
-            let outerAlignment: FloatingAlignment.OuterAlignment = switch outerMajorAlignment {
-            case .top:      .top(     outerMinorHorizontalAlignment)
-            case .bottom:   .bottom(  outerMinorHorizontalAlignment)
-            case .leading:  .leading( outerMinorVerticalAlignment)
-            case .trailing: .trailing(outerMinorVerticalAlignment)
-            }
-            return .outer(outerAlignment)
-        }
-    }
-
-    let alignment = makeAlignment()
+    @Previewable @State var alignment: FloatingAlignment = .bottom
+    @Previewable @State var rotation: LayoutRotation = .identity
 
     VStack {
-        Picker("Alignment", selection: $alignmentKey, caseFormat: .rawValueCapitalized())
-            .pickerStyle(.segmented)
+        FloatingAlignmentPicker(alignment: $alignment)
 
-        switch alignmentKey {
-        case .inner:
-            Picker("Horizontal Alignment", selection: $innerHorizontalAlignment, caseFormat: .rawValueCapitalized())
-                .pickerStyle(.segmented)
-            Picker("Vertical Alignment", selection: $innerVerticalAlignment, caseFormat: .rawValueCapitalized())
-                .pickerStyle(.segmented)
-
-        case .outer:
-            Picker("Outer Major Alignment", selection: $outerMajorAlignment, caseFormat: .rawValueCapitalized())
-                .pickerStyle(.segmented)
-
-            switch outerMajorAlignment {
-            case .top, .bottom:
-                Picker("Horizontal Minor Alignment", selection: $outerMinorHorizontalAlignment, caseFormat: .rawValueCapitalized())
-                    .pickerStyle(.segmented)
-            case .leading, .trailing:
-                Picker("Vertical Minor Alignment", selection: $outerMinorVerticalAlignment, caseFormat: .rawValueCapitalized())
-                    .pickerStyle(.segmented)
-            }
-        }
+        Picker("Layout Rotation", selection: $rotation, caseString: \.displayName.capitalized)
+        .pickerStyle(.segmented)
 
         DashedDivider()
 
@@ -239,7 +196,8 @@ private struct PreviewContent {
     let floatingContent = FloatingAlignedContainer(
         alignment: alignment,
         horizontalSpacing: horizontalSpacing,
-        verticalSpacing: verticalSpacing
+        verticalSpacing: verticalSpacing,
+        rotation: rotation
     ) { alignments in
         switch contentOption {
         case .text:
@@ -381,6 +339,3 @@ func mutate<Value>(
         value[keyPath: `else`]
     }
 }
-
-
-// FIXME: Add snapshots for transposed options.
