@@ -164,7 +164,7 @@ struct FloatingAlignedContainerSnapshots {
     }
 
 
-    @Test func rotated() {
+    @Test func rotation() {
         LayoutRotation.allCases.forEach { rotation in
             var snapshotSize: CGSize = [300, 400]
             var rectSize: CGSize = [40, 60]
