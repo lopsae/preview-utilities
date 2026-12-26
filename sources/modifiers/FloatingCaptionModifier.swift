@@ -585,14 +585,35 @@ private struct PreviewContent {
 
 
 // MARK: Alignments
-#Preview("Alignments", traits: PreviewContent.layout) {
+#Preview("Alignments", traits: .fixedHeaderFooter, PreviewContent.layout) {
+    @Previewable @State var borderWidth: CGFloat = .one
+
+    VisibleSpacer()
+
+    Slider.captioned(
+        "Border Width", value: $borderWidth, in: 0...10,
+        currentValueFormat: .twoFractionals,
+        boundsValueFormat: .arithmeticRoundedInteger
+    )
+
+    DashedDivider()
+    .padding(.bottom, 50)
+
     Rectangle()
     .fill(.indigo.gradient.tertiary)
     .frame(squareOf: 200)
     .overlay {
         ForEach(FloatingAlignment.allCases) { alignment in
+            let borderStyle: AnyShapeStyle = .if(alignment == .center, then: .indigo.secondary, else: .clear)
             ClearRectangle()
-            .floatingCaption("aligned\n\(alignment.abbreviatedName)\ncontent", alignment: alignment)
+            .floatingCaption(
+                "aligned\n\(alignment.abbreviatedName)\ncontent",
+                alignment: alignment,
+                .borderStyle(borderStyle),
+                .borderWidth(borderWidth)
+            )
         }
     }
+
+    VisibleSpacer()
 }
