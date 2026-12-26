@@ -235,4 +235,31 @@ struct FloatingCaptionModifierSnapshots {
         }
     }
 
+
+    @Test func strokeStyle() {
+        Snapshots.assertView("dashBorder", spacing: 10, colorSchemes: .all) {
+            TestViews.quinaryGrayRect
+            .floatingCaption(
+                "`dashBorder`", alignment: .leading,
+                .borderStyle(.secondary), .dashBorder
+            )
+            TestViews.quinaryGrayRect
+            .floatingCaption(
+                "`shortDashBorder`", alignment: .leading,
+                .borderStyle(.secondary), .shortDashBorder
+            )
+        }
+
+        Snapshots.assertView("dividerDash", spacing: 10, colorSchemes: .all) {
+            ForEach(hashing: [CGFloat.one, 2, 4]) { borderWidth in
+                TestViews.quinaryGrayRect
+                .floatingCaption(
+                    "`dividerDash \(borderWidth.description)`", alignment: .leading,
+                    .borderStyle(.secondary),
+                    .dividerDashBorder(borderWidth)
+                )
+            }
+        }
+    }
+
 }
