@@ -318,6 +318,13 @@ extension FloatingCaptionModifier {
             .traits([.captionStyle(color), .borderStyle(color.secondary)])
         }
 
+        // FIXME: Document.
+        public static var shortDashBorder: Self { .strokeStyle(.dashed(dashRatio: 2, spaceRatio: 2)) }
+        public static var dashBorder: Self { .strokeStyle(.dashed(dashRatio: 8, spaceRatio: 8)) }
+        public static func dividerDashBorder(_ width: CGFloat) -> Self {
+            .strokeStyle(.dividerDash(width: width))
+        }
+
     }
 
 }
@@ -557,9 +564,15 @@ private struct PreviewContent {
     DashedDivider()
 
     rectangle.floatingCaption(
-        "Divider Dash", alignment: .outerTrailing,
+        "Short Dash", alignment: .outerTrailing,
         .colorStyle(.indigo),
-        .strokeStyle(.dividerDash())
+        .shortDashBorder
+    )
+
+    rectangle.floatingCaption(
+        "Regular Dash", alignment: .outerTrailing,
+        .colorStyle(.indigo),
+        .dashBorder
     )
 
     DashedDivider()
@@ -567,20 +580,21 @@ private struct PreviewContent {
     rectangle.floatingCaption(
         "Divider Dash", alignment: .outerTrailing,
         .colorStyle(.indigo),
-        .strokeStyle(.dividerDash(width: 2))
+        .dividerDashBorder(1)
     )
 
     rectangle.floatingCaption(
-        "Custom Dash", alignment: .outerTrailing,
+        "Divider Dash 2", alignment: .outerTrailing,
         .colorStyle(.indigo),
-        .strokeStyle(.dashed(width: .one, dashRatio: 8, spaceRatio: 8 ))
+        .dividerDashBorder(2)
     )
 
     rectangle.floatingCaption(
-        "Custom Dash", alignment: .outerTrailing,
+        "Divider Dash 4", alignment: .outerTrailing,
         .colorStyle(.indigo),
-        .strokeStyle(.dashed(width: .one, dashRatio: 3, spaceRatio: 4))
+        .dividerDashBorder(4)
     )
+
 }
 
 
