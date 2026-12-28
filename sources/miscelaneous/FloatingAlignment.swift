@@ -103,9 +103,9 @@ enum FloatingAlignment: CaseIterable, SelfIdentifiable, Sendable {
     }
 
 
-    var displayName:    String { displayNameComponents.joined(separator: .space) }
-    var hyphenatedName: String { displayNameComponents.joined(separator: .hyphen) }
-    var multilineName:  String { displayNameComponents.joined(separator: .newLine) }
+    public var displayName:    String { displayNameComponents.joined(separator: .space) }
+    public var hyphenatedName: String { displayNameComponents.joined(separator: .hyphen) }
+    public var multilineName:  String { displayNameComponents.joined(separator: .newLine) }
 
     /// The abbreviated name.
     ///
