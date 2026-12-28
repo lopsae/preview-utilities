@@ -7,6 +7,7 @@ In Development
 + Publicized `TransposedLayout` and add `View/rotateLayout(_:)`.
 + Publicized `Pathable`, and updated `Path` to implement `Pathable`.
 + Added `Framing`.
++ Added `View/overlayPath(fill:stroke:strokeStyle:pathMutator:)`.
 + Updated `FloatingAlignedContainer` to use `ZStack` as its internal layout.
 + Updated `CaptionedRectangle` api:
     + Renamed from `CaptionRectangle`.

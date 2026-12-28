@@ -175,25 +175,3 @@ struct TransposedLayoutSnapshots {
     }
 
 }
-
-
-// FIXME: Move to library.
-extension View {
-
-    func overlayPath<FillShapeStyle, StrokeShapeStyle>(
-        fill: FillShapeStyle = .clear,
-        stroke: StrokeShapeStyle = .clear,
-        strokeStyle: StrokeStyle = .init(),
-        pathMutator: @escaping PathShape.PathMutator
-    ) -> some View
-    where
-        FillShapeStyle: ShapeStyle,
-        StrokeShapeStyle: ShapeStyle
-    {
-        self.overlay {
-            PathShape(pathMutator: pathMutator)
-            .fill(fill)
-            .stroke(stroke, style: strokeStyle)
-        }
-    }
-}

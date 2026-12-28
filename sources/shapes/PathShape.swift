@@ -7,10 +7,10 @@
 public import SwiftUI
 
 
-/// A shape that draws a path provided through a closure.
+/// A shape that draws a path produced through a closure.
 ///
-/// The path the shape draws is provided by a closure that receives the rect where the shape will
-/// be drawn.
+/// The path the shape draws is produced through a closure that receives the bounds where the shape
+/// will be drawn.
 nonisolated
 public struct PathShape: Shape {
 
@@ -51,20 +51,60 @@ public struct PathShape: Shape {
 }
 
 
+// MARK: - View overlayPath
+
+
+extension View {
+
+    // FIXME: Document.
+    public func overlayPath<FillShapeStyle, StrokeShapeStyle>(
+        fill: FillShapeStyle = .clear,
+        stroke: StrokeShapeStyle = .clear,
+        strokeStyle: StrokeStyle = .init(),
+        pathMutator: @escaping PathShape.PathMutator
+    ) -> some View
+    where
+        FillShapeStyle: ShapeStyle,
+        StrokeShapeStyle: ShapeStyle
+    {
+        self.overlay {
+            PathShape(pathMutator: pathMutator)
+            .fill(fill)
+            .stroke(stroke, style: strokeStyle)
+        }
+    }
+
+}
+
+
+// MARK: - Previews
+
+
 #Preview("Default", traits: .paddingSpacing) {
     PathShape { rect in
-        Paths.arrow(tip: rect.centerPoint, towards: .trailing, size: .square(of: 16))
+        Paths.arrow(tip: rect.centerPoint, towards: .trailing, size: .square(of: 40))
     }
-    .stroke(.red, lineWidth: 2)
+    .stroke(.orange, lineWidth: 2)
     .frame(squareOf: 100)
     .floatingCaption("Path Provider", alignment: .outerBottomTrailing, .colorStyle(.yellow))
 
     DashedDivider()
 
     PathShape { rect, path in
-        CGSize.square(of: 20).centered(in: rect).addToPath(&path) //.add(to: &path)
+        path.addRect(CGSize.square(of: 40).centered(in: rect))
     }
     .stroke(.orange, lineWidth: 2)
     .frame(squareOf: 100)
     .floatingCaption("Path Mutator", alignment: .outerBottomTrailing, .colorStyle(.yellow))
+
+    DashedDivider()
+
+    FilledRectangle(.gray.gradient.quinary, size: .square(of: 100))
+    .overlayPath(
+        stroke: .orange,
+        strokeStyle: .dashed(width: 2, dashRatio: 5, spaceRatio: 4)
+    ) { rect, path in
+        Paths.arrow(tip: rect.centerPoint, towards: .leading, size: .square(of: 40))
+        .add(to: &path)
+    }
 }
