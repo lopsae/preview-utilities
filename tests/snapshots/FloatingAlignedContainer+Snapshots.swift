@@ -182,10 +182,15 @@ struct FloatingAlignedContainerSnapshots {
 }
 
 
-// FIXME: Experimental.
+// MARK: InnerAlignmentGrid
+
 
 extension View {
 
+    /// Caller view is repeated in a 3x3 grid for each inner alignment position, the given content
+    /// is overlaid for each floating alignment adjacent to the inner alignment position.
+    ///
+    /// Move elsewhere if used used on other tests.
     func innerAlignmentGrid(
         size: CGSize,
         spacing: CGSize,
