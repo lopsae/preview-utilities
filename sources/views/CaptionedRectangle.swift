@@ -534,15 +534,20 @@ extension BidirectionalCollection where Element == CaptionedRectangleTrait {
 }
 
 
-// MARK: Border
+// MARK: Rotation&Border
 
-#Preview("Border", traits: .fixedHeaderFooter) {
+
+#Preview("Rotation&Border", traits: .fixedHeaderFooter) {
+    @Previewable @State var rotation: LayoutRotation = .downward
     @Previewable @State var borderWidth: CGFloat = 8
+
+    Picker("Layout Rotation", selection: $rotation, caseString: \.displayName.capitalized)
+    .pickerStyle(.segmented)
 
     Slider.captioned(
         "Border Width",
         value: $borderWidth,
-        in: 1...16,
+        in: 0...20,
         currentValueFormat: .fractionLength(2),
         boundsValueFormat: .arithmeticRoundedInteger
     )
@@ -556,38 +561,9 @@ extension BidirectionalCollection where Element == CaptionedRectangleTrait {
                 "aligned\n\(alignment.abbreviatedName)\ncontent",
                 fill: .clear, stroke: stroke,
                 frame: .square(of: 200),
-                traits: .alignment(alignment), .borderWidth(borderWidth),
-                .drawAlignmentGuides
-            )
-        }
-    }
-
-    VisibleSpacer()
-}
-
-
-// MARK: Rotation
-
-// FIXME: Join rotate and border previews.
-
-#Preview("Rotation", traits: .fixedHeaderFooter) {
-    @Previewable @State var rotation: LayoutRotation = .downward
-
-    Picker("Layout Rotation", selection: $rotation, caseString: \.displayName.capitalized)
-    .pickerStyle(.segmented)
-
-    VisibleSpacer()
-
-    ZStack {
-        ForEach(FloatingAlignment.allCases) { alignment in
-            let stroke: AnyShapeStyle = .if(alignment == .center, then: .mint, else: .clear)
-            CaptionedRectangle(
-                "aligned\n\(alignment.abbreviatedName)\ncontent",
-                fill: .clear, stroke: stroke,
-                frame: .square(of: 200),
                 traits: .alignment(alignment),
                 .rotation(rotation),
-                .borderWidth(4),
+                .borderWidth(borderWidth),
                 .drawAlignmentGuides
             )
         }

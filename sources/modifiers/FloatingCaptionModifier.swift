@@ -616,53 +616,25 @@ private struct PreviewContent {
 }
 
 
-// MARK: Alignments
-#Preview("Alignments", traits: .fixedHeaderFooter, PreviewContent.layout) {
-    @Previewable @State var borderWidth: CGFloat = .one
-
-    VisibleSpacer()
-
-    Slider.captioned(
-        "Border Width", value: $borderWidth, in: 0...10,
-        currentValueFormat: .twoFractionals,
-        boundsValueFormat: .arithmeticRoundedInteger
-    )
-
-    DashedDivider()
-    .padding(.bottom, 50)
-
-    Rectangle()
-    .fill(.indigo.gradient.tertiary)
-    .frame(squareOf: 200)
-    .overlay {
-        ForEach(FloatingAlignment.allCases) { alignment in
-            let borderStyle: AnyShapeStyle = .if(alignment == .center, then: .indigo.secondary, else: .clear)
-            ClearRectangle()
-            .floatingCaption(
-                "aligned\n\(alignment.abbreviatedName)\ncontent",
-                alignment: alignment,
-                .borderStyle(borderStyle),
-                .borderWidth(borderWidth)
-            )
-        }
-    }
-
-    VisibleSpacer()
-}
+// MARK: Rotation&Border
 
 
-// MARK: Rotation
-
-// FIXME: Join rotate and border previews.
-#Preview("Rotation", traits: .fixedHeaderFooter) {
+#Preview("Rotation&Border", traits: .fixedHeaderFooter) {
     @Previewable @State var rotation: LayoutRotation = .downward
+    @Previewable @State var borderWidth: CGFloat = .one
 
     Picker("Layout Rotation", selection: $rotation, caseString: \.displayName.capitalized)
     .pickerStyle(.segmented)
 
+    Slider.captioned(
+        "Border Width", value: $borderWidth, in: 0...16,
+        currentValueFormat: .twoFractionals,
+        boundsValueFormat: .arithmeticRoundedInteger
+    )
+
     VisibleSpacer()
 
-    FilledRectangle(.indigo.gradient.tertiary, size: .square(of: 200))
+    FilledRectangle(.gray.gradient.tertiary, size: .square(of: 200))
     .overlay {
         ForEach(FloatingAlignment.allCases) { alignment in
             let borderStyle: AnyShapeStyle = .if(alignment == .center, then: .indigo, else: .clear)
@@ -670,8 +642,9 @@ private struct PreviewContent {
             .floatingCaption(
                 verbatim: alignment.multilineName,
                 alignment: alignment,
+                .rotation(rotation),
                 .borderStyle(borderStyle),
-                .rotation(rotation)
+                .borderWidth(borderWidth)
             )
         }
     }
