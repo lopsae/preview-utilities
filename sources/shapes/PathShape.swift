@@ -9,8 +9,8 @@ public import SwiftUI
 
 /// A shape that draws a path produced through a closure.
 ///
-/// The path the shape draws is produced through a closure that receives the bounds where the shape
-/// will be drawn.
+/// The view expands to the available space, and the closure receives the view bounds where the
+/// path will be drawn.
 nonisolated
 public struct PathShape: Shape {
 
@@ -25,7 +25,7 @@ public struct PathShape: Shape {
 
     /// Creates a shape that draws the path provided by the given closure.
     ///
-    /// - Parameter pathProvider: A closure that receives the shape rect, and returns the path to
+    /// - Parameter pathProvider: A closure that receives the shape bounds, and returns the path to
     ///   draw.
     public init(pathProvider: @escaping PathProvider) {
         self.pathProvider = pathProvider
@@ -34,7 +34,7 @@ public struct PathShape: Shape {
 
     /// Creates a shape that draws the path passed to the given closure.
     ///
-    /// - Parameter pathMutator: A closure that receives the shape rect and a mutable empty path
+    /// - Parameter pathMutator: A closure that receives the shape bounds and a mutable empty path
     ///   that will be drawn.
     public init(pathMutator: @escaping PathMutator) {
         self.pathProvider = { rect in
@@ -57,6 +57,17 @@ public struct PathShape: Shape {
 extension View {
 
     // FIXME: Document.
+
+    /// Layers in front of this view a path produced through a closure, draw with the given styles.
+    ///
+    /// The closure receives the bounds where the path will be drawn.
+    ///
+    /// - Parameters:
+    ///   - fill: The fill shape style for the path; defaults to `Color.clear`.
+    ///   - stroke: The stroke shape style for the path; defaults to `Color.clear`.
+    ///   - strokeStyle: The stroke style for the path; defaults to the default stroke path.
+    ///   - pathMutator: A closure that receives the view bounds and a mutable empty path that will
+    ///       be drawn.
     public func overlayPath<FillShapeStyle, StrokeShapeStyle>(
         fill: FillShapeStyle = .clear,
         stroke: StrokeShapeStyle = .clear,
@@ -107,4 +118,5 @@ extension View {
         Paths.arrow(tip: rect.centerPoint, towards: .leading, size: .square(of: 40))
         .add(to: &path)
     }
+    .floatingCaption("overlayPath", alignment: .outerBottomTrailing, .colorStyle(.yellow))
 }
