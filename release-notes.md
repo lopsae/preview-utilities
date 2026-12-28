@@ -11,11 +11,13 @@ In Development
 + Updated `CaptionedRectangle` api:
     + Renamed from `CaptionRectangle`.
     + Added initializers with verbatim string caption and `Framing` parameters.
+    + Added support for rotated caption with trait `CaptionedRectangleTrait.rotation(:_)`.
     + Deprecated previous initializers.
     + Renamed geometry traits to `displayWidth`, `displayHeight`, and `displaySize`.
-+ Updated `FloatingCaptionModifier` to support stroke styles:
++ Updated `FloatingCaptionModifier`:
     + Added `Trait.strokeStyle(_:)`.
-    + Addded `Trait.shortDashBorder`, `dashBorder`, and `dividerDashBorder(_:)`.
+    + Added support for stroke styles with `Trait.shortDashBorder`, `dashBorder`, and `dividerDashBorder(_:)`.
+    + Added support for rotated caption with `Trait.rotation(:_)`.
 + Renamed `View/scaledLayout(_:)` to `scaleLayout(_:)`.
 + Renamed `StrokeStyle/dashed(width:dash:space:cap:)` to `dashed(width:dashRatio:spaceRatio:cap:)`.
 + Deprecated `View/maxWidthFrame(alignment:)`, `View/maxHeightFrame(alignment:)`, `View/maxHeightFrame(width:alignment:)`, and `View/maxSizeFrame(alignment:)`.
