@@ -1098,7 +1098,7 @@ private struct PreviewContent {
 
     FloatingAlignmentPicker(alignment: $alignment)
 
-    // FIXME: Consider a custom control for picking rotations.
+    // TODO: Consider a custom control for picking rotations.
     Picker("Layout Rotation", selection: $rotation, caseString: \.displayName.capitalized)
     .pickerStyle(.segmented)
 

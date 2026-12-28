@@ -56,8 +56,6 @@ public struct PathShape: Shape {
 
 extension View {
 
-    // FIXME: Document.
-
     /// Layers in front of this view a path produced through a closure, draw with the given styles.
     ///
     /// The closure receives the bounds where the path will be drawn.
