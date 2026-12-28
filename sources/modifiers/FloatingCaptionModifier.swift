@@ -247,7 +247,6 @@ extension FloatingCaptionModifier {
         /// Aligns the caption to the given floating alignment.
         case alignment(FloatingAlignment)
 
-        // FIXME: Add rotation tests.
         /// Rotates the caption to the given rotation.
         case rotation(LayoutRotation)
 
@@ -322,9 +321,15 @@ extension FloatingCaptionModifier {
             .traits([.captionStyle(color), .borderStyle(color.secondary)])
         }
 
-        // FIXME: Document.
+        /// Sets a short dashed stroke style for the border.
         public static var shortDashBorder: Self { .strokeStyle(.dashed(dashRatio: 2, spaceRatio: 2)) }
+
+        /// Sets a dashed stroke style for the border.
         public static var dashBorder: Self { .strokeStyle(.dashed(dashRatio: 8, spaceRatio: 8)) }
+
+        /// Sets a dashed stroke style for the border similar to the `DashedDivider` stroke.
+        ///
+        /// - Parameter width: The width of the stroke.
         public static func dividerDashBorder(_ width: CGFloat) -> Self {
             .strokeStyle(.dividerDash(width: width))
         }
