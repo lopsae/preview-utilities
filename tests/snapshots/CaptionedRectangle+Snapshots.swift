@@ -15,9 +15,6 @@ import Testing
 @Suite(.snapshotTesting)
 struct CaptionedRectangleSnapshots {
 
-    // FIXME: Test border trait.
-    // FIXME: Test rotated captions.
-
     @Test func defaults() {
         let rectSize: CGSize = [150, 60]
 
@@ -166,6 +163,7 @@ struct CaptionedRectangleSnapshots {
         }
     }
 
+
     @Test func borderWidth() {
         let rectSize: CGSize = [160, 30]
         Snapshots.assertView("all", spacing: 5) {
@@ -177,5 +175,42 @@ struct CaptionedRectangleSnapshots {
         }
     }
 
+
+    @Test func rotation() {
+        LayoutRotation.allCases.forEach { rotation in
+            // "identityAll" & "downwardAll" & "inverseAll" & "upwardsAll"
+            Snapshots.assertView(rotation.displayName + "All", size: .square(of: 300)) {
+                ZStack {
+                    // TODO: ZStack could use an itemStack initializer.
+                    ForEach(FloatingAlignment.allCases) { alignment in
+                        let stroke: Color = alignment == .center ? .pink : .clear
+                        CaptionedRectangle(
+                            verbatim: alignment.multilineName,
+                            fill: .clear, stroke: stroke,
+                            frame: .square(of: 180),
+                            traits: .alignment(alignment), .rotation(rotation)
+                        )
+                    }
+                }
+            }
+
+            // "identityThick" & "downwardThick" & "inverseThick" & "upwardsThick"
+            Snapshots.assertView(rotation.displayName + "Thick", size: .square(of: 300)) {
+                ZStack {
+                    // TODO: ZStack could use an itemStack initializer.
+                    ForEach(FloatingAlignment.allCases) { alignment in
+                        let stroke: Color = alignment == .center ? .pink : .clear
+                        CaptionedRectangle(
+                            verbatim: alignment.multilineName,
+                            fill: .clear, stroke: stroke,
+                            frame: .square(of: 180),
+                            traits: .alignment(alignment), .rotation(rotation),
+                            .borderWidth(8)
+                        )
+                    }
+                }
+            }
+        }
+    }
 
 }
