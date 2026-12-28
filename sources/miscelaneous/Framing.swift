@@ -69,7 +69,6 @@ public struct Framing: Sendable {
         .init(height: .fixed(value))
     }
 
-    // FIXME: Could be replaced with a protocol which size implements. FramingProvider.
     public static func size(_ value: CGSize) -> Self {
         .init(width: .fixed(value.width), height: .fixed(value.height))
     }
@@ -84,6 +83,13 @@ public struct Framing: Sendable {
     static var expanding: Self { .init(width: .expanding, height: .expanding) }
 
 }
+
+
+// A `FramingProvider` protocol was attempted to allow direct use of `CGSize` as a framing
+// parameter. However, when a parameter is an `some FramingProvider`, this ExpressibleByArrayLiteral
+// cannot be used, since `some FramingProvider` cannot resolve to this specific initializer of
+// `Framing`. Given that, `FramingProvider` was eschewed, and a `CGSize` can be use through
+// `.size(_:)`.
 
 
 extension Framing: ExpressibleByArrayLiteral {
