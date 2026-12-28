@@ -10,7 +10,7 @@ public import SwiftUI
 extension ForEach {
 
     /// Creates an instance that uniquely identifies and creates map content across updates based on
-    /// the identity of each element in the collection.
+    /// the hash of each element in the collection.
     ///
     /// The collection elements must be `Hashable`, since the element itself is used as identifier
     /// of its mapped content.

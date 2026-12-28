@@ -14,6 +14,9 @@ public import SwiftUI
 
 // TODO: Can both stacks share a protocol (AxialStack)? to use the same initializer.
 
+// MARK: - HStack
+
+
 extension HStack {
 
     /// Creates a horizontal stack that generates its content with the elements of a given
@@ -59,6 +62,9 @@ extension HStack {
     }
 
 }
+
+
+// MARK: - VStack
 
 
 extension VStack {
@@ -108,7 +114,56 @@ extension VStack {
 }
 
 
-// MARK: - PreviewContent
+// MARK: - ZStack
+
+
+extension ZStack {
+
+    /// Creates a z-axis stack that generates its content with the elements of a given collection,
+    /// identified through a key path.
+    @_spi(ItemStacks)
+    public init<ValuesCollection, ElementContent, ElementID>(
+        forEach collection: ValuesCollection,
+        id idKeyPath: KeyPath<ValuesCollection.Element, ElementID>,
+        alignment: Alignment = .center,
+        @ViewBuilder elementContent: @escaping (ValuesCollection.Element) -> ElementContent
+    ) where
+        ValuesCollection: RandomAccessCollection,
+        ElementContent: View,
+        ElementID: Hashable,
+        Content == ForEach<ValuesCollection, ElementID, ElementContent>
+    {
+        self.init(alignment: alignment) {
+            ForEach(collection, id: idKeyPath) { element in
+                elementContent(element)
+            }
+        }
+    }
+
+
+    @_spi(ItemStacks)
+    public init<Items, ItemContent>(
+        hashing items: Items,
+        alignment: Alignment = .center,
+        spacing: CGFloat? = nil,
+        @ViewBuilder itemContent: @escaping (Items.Element) -> ItemContent
+    ) where
+        Items: RandomAccessCollection,
+        Items.Element: Hashable,
+        ItemContent: View,
+        Content == ForEach<Items, Items.Element, ItemContent>
+    {
+        self.init(alignment: alignment) {
+            ForEach(items, id: \.self) { item in
+                itemContent(item)
+            }
+        }
+    }
+
+}
+
+
+// MARK: - Previews
 
 
 @MainActor
@@ -119,9 +174,7 @@ private struct PreviewContent {
 }
 
 
-// MARK: - Previews
-
-
+// MARK: HStack
 #Preview("HStack", traits: .headerFooter, PreviewContent.layout) {
     VStack {
         HStack(0...2, id: \.self) { index in
@@ -144,6 +197,7 @@ private struct PreviewContent {
 }
 
 
+// MARK: VStack
 #Preview("VStack", traits: .headerFooter, PreviewContent.layout) {
     HStack {
         VStack(0...2, id: \.self) { index in
