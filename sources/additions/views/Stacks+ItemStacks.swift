@@ -218,3 +218,25 @@ private struct PreviewContent {
         }
     }
 }
+
+
+// MARK: ZStack
+#Preview("ZStack", traits: .headerFooter, PreviewContent.layout) {
+    ZStack(forEach: 0...2, id: \.self) { index in
+        let length: CGFloat = 60 + 30 * index.asDouble
+        CaptionedRectangle(
+            "Item \(index)", fill: .green.quaternary,
+            frame: .square(of: length)
+        )
+    }
+
+    DashedDivider()
+
+    ZStack(hashing: 0...3, alignment: .top) { index in
+        let length: CGFloat = 60 + 30 * index.asDouble
+        CaptionedRectangle(
+            "Item \(index)", fill: .green.quaternary,
+            frame: .square(of: length)
+        )
+    }
+}
