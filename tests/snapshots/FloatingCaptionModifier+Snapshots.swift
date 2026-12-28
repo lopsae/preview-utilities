@@ -49,59 +49,50 @@ struct FloatingCaptionModifierSnapshots {
     }
 
 
-    // FIXME: Use overlayFloatingAlignments
     @Test func alignments() {
         Snapshots.assertView("all") {
             TestViews.quinaryGraySquare()
-            .overlay {
-                ForEach(FloatingAlignment.allCases) { alignment in
-                    ClearRectangle()
-                    .floatingCaption(verbatim: alignment.abbreviatedName, alignment: alignment)
-                }
+            .overlayFloatingAlignments { alignment in
+                ClearRectangle()
+                .floatingCaption(verbatim: alignment.abbreviatedName, alignment: alignment)
             }
         }
 
         Snapshots.assertView("defaultBorder") {
             TestViews.quinaryGraySquare()
-            .overlay {
-                ForEach(FloatingAlignment.allCases) { alignment in
-                    ClearRectangle()
-                    .floatingCaption(
-                        verbatim: alignment.abbreviatedName,
-                        alignment: alignment,
-                        .borderStyle(.teal)
-                    )
-                }
+            .overlayFloatingAlignments { alignment in
+                ClearRectangle()
+                .floatingCaption(
+                    verbatim: alignment.abbreviatedName,
+                    alignment: alignment,
+                    .borderStyle(.teal)
+                )
             }
         }
 
         Snapshots.assertView("hairlineBorder") {
             TestViews.quinaryGraySquare()
-            .overlay {
-                ForEach(FloatingAlignment.allCases) { alignment in
-                    ClearRectangle()
-                    .floatingCaption(
-                        verbatim: alignment.abbreviatedName,
-                        alignment: alignment,
-                        .borderStyle(.teal),
-                        .borderWidth(1)
-                    )
-                }
+            .overlayFloatingAlignments { alignment in
+                ClearRectangle()
+                .floatingCaption(
+                    verbatim: alignment.abbreviatedName,
+                    alignment: alignment,
+                    .borderStyle(.teal),
+                    .borderWidth(1)
+                )
             }
         }
 
         Snapshots.assertView("thickBorder") {
             TestViews.quinaryGraySquare()
-            .overlay {
-                ForEach(FloatingAlignment.allCases) { alignment in
-                    ClearRectangle()
-                    .floatingCaption(
-                        verbatim: alignment.abbreviatedName,
-                        alignment: alignment,
-                        .borderStyle(.teal),
-                        .borderWidth(10)
-                    )
-                }
+            .overlayFloatingAlignments { alignment in
+                ClearRectangle()
+                .floatingCaption(
+                    verbatim: alignment.abbreviatedName,
+                    alignment: alignment,
+                    .borderStyle(.teal),
+                    .borderWidth(10)
+                )
             }
         }
     }
@@ -111,37 +102,31 @@ struct FloatingCaptionModifierSnapshots {
         LayoutRotation.allCases.forEach { rotation in
             // "identityAll" & "downwardAll" & "inverseAll" & "upwardsAll"
             Snapshots.assertView(rotation.displayName + "All", size: .square(of: 300)) {
-                ZStack {
-                    // FIXME: ZStack could use an itemStack initializer.
-                    ForEach(FloatingAlignment.allCases) { alignment in
-                        let fill: AnyShapeStyle = .if(alignment == .center, then: .gray.tertiary, else: .clear)
-                        let border: Color = alignment == .center ? .teal : .clear
-                        RoundedRectangle(cornerRadius: 30)
-                        .fill(fill)
-                        .frame(squareOf: 180)
-                        .floatingCaption(
-                            verbatim: alignment.multilineName, alignment: alignment,
-                            .rotation(rotation), .borderStyle(border)
-                        )
-                    }
+                ZStack(hashing: FloatingAlignment.allCases) { alignment in
+                    let fill: AnyShapeStyle = .if(alignment == .center, then: .gray.tertiary, else: .clear)
+                    let border: Color = alignment == .center ? .teal : .clear
+                    RoundedRectangle(cornerRadius: 30)
+                    .fill(fill)
+                    .frame(squareOf: 180)
+                    .floatingCaption(
+                        verbatim: alignment.multilineName, alignment: alignment,
+                        .rotation(rotation), .borderStyle(border)
+                    )
                 }
             }
 
             // "identityThick" & "downwardThick" & "inverseThick" & "upwardsThick"
             Snapshots.assertView(rotation.displayName + "Thick", size: .square(of: 300)) {
-                ZStack {
-                    // FIXME: ZStack could use an itemStack initializer.
-                    ForEach(FloatingAlignment.allCases) { alignment in
-                        let fill: AnyShapeStyle = .if(alignment == .center, then: .gray.tertiary, else: .clear)
-                        let border: Color = alignment == .center ? .teal : .clear
-                        RoundedRectangle(cornerRadius: 30)
-                        .fill(fill)
-                        .frame(squareOf: 180)
-                        .floatingCaption(
-                            verbatim: alignment.multilineName, alignment: alignment,
-                            .rotation(rotation), .borderStyle(border), .borderWidth(8)
-                        )
-                    }
+                ZStack(hashing: FloatingAlignment.allCases) { alignment in
+                    let fill: AnyShapeStyle = .if(alignment == .center, then: .gray.tertiary, else: .clear)
+                    let border: Color = alignment == .center ? .teal : .clear
+                    RoundedRectangle(cornerRadius: 30)
+                    .fill(fill)
+                    .frame(squareOf: 180)
+                    .floatingCaption(
+                        verbatim: alignment.multilineName, alignment: alignment,
+                        .rotation(rotation), .borderStyle(border), .borderWidth(8)
+                    )
                 }
             }
         }
