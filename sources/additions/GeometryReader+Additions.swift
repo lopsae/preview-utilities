@@ -95,26 +95,34 @@ private struct PreviewContent {
 
 #Preview("Default", traits: .spacing(100), PreviewContent.layout) {
     GeometryReader(alignment: .topLeading) { geometry in
-        CaptionedRectangle("Fixed Size", color: .brown, frame: .square(of: 120), traits: .alignment(.outerBottomTrailing))
-        CaptionedRectangle("Geometry Size", color: .indigo, frame: .size(geometry.size), traits: .displaySize, .alignment(.leading))
+        CaptionedRectangle("Fixed Size View", color: .brown, frame: .square(of: 140), traits: .alignment(.outerBottomTrailing))
+        CaptionedRectangle("Geometry Size", color: .orange, frame: .size(geometry.size), traits: .displaySize, .alignment(.leading))
     }
     .frame(squareOf: 100)
-    // FIXME: Use dashed style when available. Use vertical label when available.
-    .floatingCaption("View", alignment: .outerLeading, .colorStyle(.purple))
+    .floatingCaption(
+        "ToLe GeoRead\nView Frame", alignment: .outerLeadingBottom,
+        .colorStyle(.purple), .rotation(.upward), .dividerDashBorder(2)
+    )
 
     GeometryReader(alignment: .bottomTrailing) { geometry in
-        CaptionedRectangle("Fixed Size", color: .brown, frame: .square(of: 120), traits: .alignment(.outerBottomTrailing))
-        CaptionedRectangle("Geometry Size", color: .indigo, frame: .size(geometry.size), traits: .displaySize, .alignment(.leading))
+        CaptionedRectangle("Fixed Size View", color: .brown, frame: .square(of: 140), traits: .alignment(.outerBottomTrailing))
+        CaptionedRectangle("Geometry Size", color: .orange, frame: .size(geometry.size), traits: .displaySize, .alignment(.leading))
     }
     .frame(squareOf: 100)
-    .floatingCaption("View", alignment: .outerLeading, .colorStyle(.purple))
+    .floatingCaption(
+        "BoTr GeoRead\nView Frame", alignment: .outerLeadingBottom,
+        .colorStyle(.purple), .rotation(.upward), .dividerDashBorder(2)
+    )
 
     GeometryReader(alignment: .center) { geometry in
-        CaptionedRectangle("Fixed Size", color: .brown, frame: .square(of: 120), traits: .alignment(.outerBottomTrailing))
-        CaptionedRectangle("Geometry Size", color: .indigo, frame: .size(geometry.size), traits: .displaySize, .alignment(.leading))
+        CaptionedRectangle("Fixed Size View", color: .brown, frame: .square(of: 140), traits: .alignment(.outerBottomTrailing))
+        CaptionedRectangle("Geometry Size", color: .orange, frame: .size(geometry.size), traits: .displaySize, .alignment(.leading))
     }
     .frame(squareOf: 100)
-    .floatingCaption("View", alignment: .outerLeading, .colorStyle(.purple))
+    .floatingCaption(
+        "Center GeoRead\nView Frame", alignment: .outerLeadingBottom,
+        .colorStyle(.purple), .rotation(.upward), .dividerDashBorder(2)
+    )
 }
 
 
