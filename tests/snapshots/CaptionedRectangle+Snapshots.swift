@@ -180,34 +180,28 @@ struct CaptionedRectangleSnapshots {
         LayoutRotation.allCases.forEach { rotation in
             // "identityAll" & "downwardAll" & "inverseAll" & "upwardsAll"
             Snapshots.assertView(rotation.displayName + "All", size: .square(of: 300)) {
-                ZStack {
-                    // TODO: ZStack could use an itemStack initializer.
-                    ForEach(FloatingAlignment.allCases) { alignment in
-                        let stroke: Color = alignment == .center ? .pink : .clear
-                        CaptionedRectangle(
-                            verbatim: alignment.multilineName,
-                            fill: .clear, stroke: stroke,
-                            frame: .square(of: 180),
-                            traits: .alignment(alignment), .rotation(rotation)
-                        )
-                    }
+                ZStack(hashing: FloatingAlignment.allCases) { alignment in
+                    let stroke: Color = alignment == .center ? .pink : .clear
+                    CaptionedRectangle(
+                        verbatim: alignment.multilineName,
+                        fill: .clear, stroke: stroke,
+                        frame: .square(of: 180),
+                        traits: .alignment(alignment), .rotation(rotation)
+                    )
                 }
             }
 
             // "identityThick" & "downwardThick" & "inverseThick" & "upwardsThick"
             Snapshots.assertView(rotation.displayName + "Thick", size: .square(of: 300)) {
-                ZStack {
-                    // TODO: ZStack could use an itemStack initializer.
-                    ForEach(FloatingAlignment.allCases) { alignment in
-                        let stroke: Color = alignment == .center ? .pink : .clear
-                        CaptionedRectangle(
-                            verbatim: alignment.multilineName,
-                            fill: .clear, stroke: stroke,
-                            frame: .square(of: 180),
-                            traits: .alignment(alignment), .rotation(rotation),
-                            .borderWidth(8)
-                        )
-                    }
+                ZStack(hashing: FloatingAlignment.allCases) { alignment in
+                    let stroke: Color = alignment == .center ? .pink : .clear
+                    CaptionedRectangle(
+                        verbatim: alignment.multilineName,
+                        fill: .clear, stroke: stroke,
+                        frame: .square(of: 180),
+                        traits: .alignment(alignment), .rotation(rotation),
+                        .borderWidth(8)
+                    )
                 }
             }
         }
