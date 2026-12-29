@@ -291,13 +291,9 @@ public struct DebugGeometryModifier: ViewModifier {
                     }
 
                     // Width, Height, or Size.
-                    let sizeComponents = configuration.geometryProperties.sizeFormatComponents
-                    // FIXME: containsAny
-                    if !sizeComponents.isEmpty {
-                        let sizeFormat: some FormatStyle = .sizeDebugString(
-                            components: sizeComponents,
-                            isLabeled: true
-                        )
+                    if configuration.geometryProperties.contains(any: .size) {
+                        let sizeStyle = configuration.geometryProperties.sizeFormatStyle
+                        let sizeFormat: some FormatStyle = .sizeDebugString(sizeStyle)
                         Text(globalFrame.size, format: sizeFormat)
                     }
 

@@ -131,11 +131,12 @@ extension DebugGeometryModifier.Configuration {
         static let size: Self = [.width, .height]
         static let allGeometry: Self = [.width, .height, .origin, .safeAreaInsets, .concentricCornerRadii]
 
-        var sizeFormatComponents: GeometryProxyFormatStyles.SizeDebugString.Components {
-            var components = GeometryProxyFormatStyles.SizeDebugString.Components.empty
-            if contains(.width)  { components.insert(.width) }
-            if contains(.height) { components.insert(.height) }
-            return components
+        var sizeFormatStyle: GeometryProxyFormatStyles.SizeDebugString.Style {
+            return switch intersection(.size) {
+            case .width:  .width (labeled: true)
+            case .height: .height(labeled: true)
+            default:      .size  (labeled: true)
+            }
         }
     }
 

@@ -19,54 +19,31 @@ extension GeometryProxyFormatStyles {
 
     nonisolated
     struct SizeDebugString: FormatStyle, Sendable {
-        let components: Components
-        let isLabeled: Bool
+        let style: Style
 
         @_documentation(visibility: internal)
         func format(_ value: CGSize) -> String {
             let twoFractionals = FloatingPointFormatStyle<CGFloat>.twoFractionals
-            let componentsString: String
 
-            switch components {
-            case .size:
+            switch style {
+            case .size(let labeled):
                 let formattedWidth = value.width.formatted(twoFractionals)
                 let formattedHeight = value.height.formatted(twoFractionals)
-                componentsString = "\(formattedWidth), \(formattedHeight)"
-            case .width:
-                componentsString = value.width.formatted(twoFractionals)
-            case .height:
-                componentsString = value.height.formatted(twoFractionals)
-            default:
-                componentsString = .empty
-            }
-
-            guard isLabeled else {
-                return componentsString
-            }
-
-            return switch components {
-            case .size:   "size: \(componentsString)"
-            case .width:  "width: \(componentsString)"
-            case .height: "height: \(componentsString)"
-            default:      .empty
+                let componentsString = "\(formattedWidth), \(formattedHeight)"
+                return mutate(componentsString, if: labeled, then: { "size: \($0)" } )
+            case .width(let labeled):
+                let widthString = value.width.formatted(twoFractionals)
+                return mutate(widthString, if: labeled, then: { "width: \($0)" } )
+            case .height(let labeled):
+                let heightString = value.height.formatted(twoFractionals)
+                return mutate(heightString, if: labeled, then: { "height: \($0)" } )
             }
         }
 
-        // FIXME: Redo as enum: width/height/size. so that there is no empty option.
-        nonisolated
-        struct Components: OptionSet, IdentifiableShift, Codable, Hashable, Sendable {
-            public let rawValue: Int
-
-            enum Shift: Int, CaseIterable, SelfIdentifiable {
-                case width = 0,
-                     height
-            }
-
-            static let empty:                 Self = .init(rawValue: .zero)
-            static let width:                 Self = .init(shift: .width)
-            static let height:                Self = .init(shift: .height)
-
-            static let size: Self = [.width, .height]
+        enum Style: Codable, Hashable {
+            case size(labeled: Bool)
+            case width(labeled: Bool)
+            case height(labeled: Bool)
         }
 
     }
@@ -77,8 +54,8 @@ extension GeometryProxyFormatStyles {
 extension FormatStyle where Self == GeometryProxyFormatStyles.SizeDebugString {
 
     nonisolated
-    static func sizeDebugString(components: Self.Components, isLabeled: Bool) -> Self {
-        .init(components: components, isLabeled: isLabeled)
+    static func sizeDebugString(_ style: Self.Style) -> Self {
+        .init(style: style)
     }
 
 }
