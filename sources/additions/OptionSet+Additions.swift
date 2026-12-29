@@ -40,6 +40,15 @@ extension OptionSet where RawValue: FixedWidthInteger {
 }
 
 
+extension OptionSet {
+
+    @inlinable func contains(any other: Self) -> Bool {
+        !isDisjoint(with: other)
+    }
+
+}
+
+
 extension Sequence where Element: OptionSet {
 
     /// Returns a new option set with the union of all elements contained in this set.
