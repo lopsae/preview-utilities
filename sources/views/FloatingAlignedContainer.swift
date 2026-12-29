@@ -313,29 +313,30 @@ private struct PreviewContent {
 // MARK: - Experimental
 
 
+nonisolated
 func mutate<Value, Result>(
     _ value: Value,
     if condition: Bool,
-    then: KeyPath<Value, Result>,
-    else: KeyPath<Value, Result>
+    then: (Value) -> Result,
+    else: (Value) -> Result
 ) -> Result {
     if condition {
-        value[keyPath: then]
+        then(value)
     } else {
-        value[keyPath: `else`]
+        `else`(value)
     }
 }
 
-
+nonisolated
 func mutate<Value>(
     _ value: Value,
     if condition: Bool,
-    then: KeyPath<Value, Value> = \.self,
-    else: KeyPath<Value, Value> = \.self
+    then: (Value) -> Value = \.self,
+    else: (Value) -> Value = \.self
 ) -> Value {
     if condition {
-        value[keyPath: then]
+        then(value)
     } else {
-        value[keyPath: `else`]
+        `else`(value)
     }
 }
