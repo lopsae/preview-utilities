@@ -291,16 +291,14 @@ public struct DebugGeometryModifier: ViewModifier {
                     }
 
                     // Width, Height, or Size.
-                    if configuration.geometryProperties.contains(.size) {
-                        let formattedWidth = globalFrame.width.formatted(twoFractionals)
-                        let formattedHeight = globalFrame.height.formatted(twoFractionals)
-                        Text("size: \(formattedWidth), \(formattedHeight)")
-                    } else if configuration.geometryProperties.contains(.width) {
-                        let formattedWidth = globalFrame.width.formatted(twoFractionals)
-                        Text("width: \(formattedWidth)")
-                    } else if configuration.geometryProperties.contains(.height) {
-                        let formattedHeight = globalFrame.height.formatted(twoFractionals)
-                        Text("height: \(formattedHeight)")
+                    let sizeComponents = configuration.geometryProperties.sizeFormatComponents
+                    // FIXME: containsAny
+                    if !sizeComponents.isEmpty {
+                        let sizeFormat: some FormatStyle = .sizeDebugString(
+                            components: sizeComponents,
+                            isLabeled: true
+                        )
+                        Text(globalFrame.size, format: sizeFormat)
                     }
 
                     // Origin.
