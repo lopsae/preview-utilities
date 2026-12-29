@@ -116,6 +116,8 @@ public struct FloatingCaptionModifier: ViewModifier {
     }
 
 
+    // MARK: Body
+
     @_documentation(visibility: internal)
     public func body(content: Content) -> some View {
         content.overlay {
@@ -140,17 +142,12 @@ public struct FloatingCaptionModifier: ViewModifier {
                         // Width, Height, or Size.
                         Group {
                             // FUTURE: if traits is a Set, this could use set operations.
-                            let fractionLength: FloatingPointFormatStyle<Double> = .fractionLength(2)
                             if flatTraits.containsCase(.width) && flatTraits.containsCase(.height) {
-                                let formattedWidth = geometry.size.width.formatted(fractionLength)
-                                let formattedHeight = geometry.size.height.formatted(fractionLength)
-                                Text("size: \(formattedWidth), \(formattedHeight)")
+                                Text(geometry.size, format: .sizeDebugString(.size(labeled: true)))
                             } else if flatTraits.containsCase(.width) {
-                                let formattedWidth = geometry.size.width.formatted(fractionLength)
-                                Text("width: \(formattedWidth)")
+                                Text(geometry.size, format: .sizeDebugString(.width(labeled: true)))
                             } else if flatTraits.containsCase(.height) {
-                                let formattedHeight = geometry.size.height.formatted(fractionLength)
-                                Text("height: \(formattedHeight)")
+                                Text(geometry.size, format: .sizeDebugString(.height(labeled: true)))
                             }
                         } // Group
                         .font(.caption.monospaced())

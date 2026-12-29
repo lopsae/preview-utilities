@@ -277,22 +277,14 @@ where
                         .foregroundStyle(.secondary)
                     }
 
-                    // FIXME: Code shared with FloatingCaption and DebugGeometry. Think to DRY.
-                    // Maybe a style for geometryProxy?
-
                     // Width, Height, or Size.
                     Group {
-                        let fractionLength: FloatingPointFormatStyle<Double> = .fractionLength(2)
                         if flatTraits.containsCase(.displayWidth) && flatTraits.containsCase(.displayHeight) {
-                            let formattedWidth = geometry.size.width.formatted(fractionLength)
-                            let formattedHeight = geometry.size.height.formatted(fractionLength)
-                            Text("size: \(formattedWidth), \(formattedHeight)")
+                            Text(geometry.size, format: .sizeDebugString(.size(labeled: true)))
                         } else if flatTraits.containsCase(.displayWidth) {
-                            let formattedWidth = geometry.size.width.formatted(fractionLength)
-                            Text("width: \(formattedWidth)")
+                            Text(geometry.size, format: .sizeDebugString(.width(labeled: true)))
                         } else if flatTraits.containsCase(.displayHeight) {
-                            let formattedHeight = geometry.size.height.formatted(fractionLength)
-                            Text("height: \(formattedHeight)")
+                            Text(geometry.size, format: .sizeDebugString(.height(labeled: true)))
                         }
                     } // Group
                     .font(.caption.monospaced())
