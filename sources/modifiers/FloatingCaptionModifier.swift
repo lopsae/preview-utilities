@@ -140,18 +140,21 @@ public struct FloatingCaptionModifier: ViewModifier {
                         }
 
                         // Width, Height, or Size.
-                        Group {
-                            // FUTURE: if traits is a Set, this could use set operations.
-                            if flatTraits.containsCase(.width) && flatTraits.containsCase(.height) {
-                                Text(geometry.size, format: .sizeDebugString(.size(labeled: true)))
-                            } else if flatTraits.containsCase(.width) {
-                                Text(geometry.size, format: .sizeDebugString(.width(labeled: true)))
-                            } else if flatTraits.containsCase(.height) {
-                                Text(geometry.size, format: .sizeDebugString(.height(labeled: true)))
-                            }
-                        } // Group
-                        .font(.caption.monospaced())
-                        .foregroundStyle(AnyShapeStyle(textStyle))
+                        let sizeStyle: GeometryProxyFormatStyles.SizeDebugString.Style?
+                        = if flatTraits.containsCases(all: .width, .height) {
+                            .size(labeled: true)
+                        } else if flatTraits.containsCase(.width) {
+                            .width(labeled: true)
+                        } else if flatTraits.containsCase(.height) {
+                            .height(labeled: true)
+                        } else {
+                            nil
+                        }
+                        if let sizeStyle {
+                            Text(geometry.size, format: .sizeDebugString(sizeStyle))
+                            .font(.caption.monospaced())
+                            .foregroundStyle(AnyShapeStyle(textStyle))
+                        }
 
                     } // VStack
                     .padding(.all, padding)

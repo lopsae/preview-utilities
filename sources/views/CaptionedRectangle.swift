@@ -278,17 +278,21 @@ where
                     }
 
                     // Width, Height, or Size.
-                    Group {
-                        if flatTraits.containsCase(.displayWidth) && flatTraits.containsCase(.displayHeight) {
-                            Text(geometry.size, format: .sizeDebugString(.size(labeled: true)))
-                        } else if flatTraits.containsCase(.displayWidth) {
-                            Text(geometry.size, format: .sizeDebugString(.width(labeled: true)))
-                        } else if flatTraits.containsCase(.displayHeight) {
-                            Text(geometry.size, format: .sizeDebugString(.height(labeled: true)))
-                        }
-                    } // Group
-                    .font(.caption.monospaced())
-                    .foregroundStyle(.secondary)
+                    let sizeStyle: GeometryProxyFormatStyles.SizeDebugString.Style?
+                    = if flatTraits.containsCases(all: .displayWidth, .displayHeight) {
+                        .size(labeled: true)
+                    } else if flatTraits.containsCase(.displayWidth) {
+                        .width(labeled: true)
+                    } else if flatTraits.containsCase(.displayHeight) {
+                        .height(labeled: true)
+                    } else {
+                        nil
+                    }
+                    if let sizeStyle {
+                        Text(geometry.size, format: .sizeDebugString(sizeStyle))
+                        .font(.caption.monospaced())
+                        .foregroundStyle(.secondary)
+                    }
 
                 } // VStack
                 .fixedSize()
