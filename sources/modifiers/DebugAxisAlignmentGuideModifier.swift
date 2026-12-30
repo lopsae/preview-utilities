@@ -58,7 +58,7 @@ where
     AxisAlignment.OrthogonalAlignment: AlignmentWithCenter
 {
 
-    /// The concrete type implementing `DebugAxisAlignmentGuideConfigurationProtocol`.
+    /// The concrete type conforming to `DebugAxisAlignmentGuideConfigurationProtocol`.
     public typealias ConcreteConfiguration = DebugAxisAlignmentGuideConfiguration<AxisAlignment>
 
     /// The trait type using `ConcreteConfiguration`.
@@ -120,7 +120,7 @@ public typealias DebugVerticalAlignmentGuideModifier   = DebugAxisAlignmentGuide
 /// this protocol, so that the same implementation is available for both horizontal and vertical
 /// alignments.
 ///
-/// The modifier uses the implementing type ``DebugAxisAlignmentGuideConfiguration``.
+/// The modifier uses the conforming type ``DebugAxisAlignmentGuideConfiguration``.
 nonisolated
 public protocol DebugAxisAlignmentGuideConfigurationProtocol: Sendable {
 

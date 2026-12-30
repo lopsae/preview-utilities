@@ -106,8 +106,8 @@ public protocol ConfigurationModifier<Configuration>: Sendable {
 
 /// A configuration that can modified by applying `ConfigurationTrait` instances.
 ///
-/// This protocol extends implementing types with a function that applies a collection of ``ConfigurationTrait``
-/// to `self`.
+/// Conforming to this protocol extends the type with a default implementation of ``apply(traits:)``
+/// to apply a collection of ``ConfigurationTrait`` to itself.
 public protocol TraitConfigurable {}
 extension TraitConfigurable {
 
@@ -128,8 +128,9 @@ extension TraitConfigurable {
 /// A configuration that can be built by applying `ConfigurationTrait` instances to a
 /// default instance.
 ///
-/// This protocol extends implementing types with an initializer that builds an instance starting
-/// from a default configuration and applying a collection of ``ConfigurationTrait``.
+/// Conforming to this protocol requires a initializer without parameters, which is considered the
+/// default configuration. The type is extended with ``init(traits:)`` to initialize an instance
+/// from the default configuration applying the given traits.
 public protocol TraitInitializable: TraitConfigurable {
 
     /// Creates a default configuration instance.

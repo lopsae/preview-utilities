@@ -9,8 +9,7 @@ public import SwiftUI
 
 /// A type that produces a `Path`.
 ///
-/// A type implementing this protocol can produce a path to be consumed, or can directly modify
-/// a given path.
+/// A conforming type can produce a path to be consumed, or can directly modify a given path.
 ///
 /// Conforming types must implement the ``path`` property. The default implementation for ``add(to:)-69z8``
 /// appends ``path`` to the given path instance. Provide a custom implementation if the instance is
