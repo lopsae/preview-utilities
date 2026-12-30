@@ -6,30 +6,33 @@
 
 public import SwiftUI
 
-// FIXME: Document.
-// FIXME: Publicize inits and accessors.
 
-
-/// Experimental structure to represent the possible frame constraints.
+/// Representation of frame constraints.
 ///
-/// See also `FrameSize` in `FilledRectangle`, and `Framing` in Unit Tests parallel implementations.
-///
-/// One difference is that at `FrameSize` expanding is called `unconstrained` since there it is
-/// intended to signify the frame is unconstrained, irrelevant of the content.
-///
-/// Here it is labeled `expanding` since it is assumed the content will be an expanding rect.
+/// Encapsulates constrains to apply to a view. Apply with ``SwiftUICore/View/frame(framing:alignment:)``
+/// to position a view within an invisible frame withe specified constraints.
 nonisolated
 public struct Framing: Sendable {
 
+    // Constraints to the width and height lengths of a frame.
     public enum Length: Sendable {
+        /// Constrains the length to the associated value.
         case fixed(CGFloat)
+        /// Expands the length to use all available space.
         case expanding
+        /// Lets the wrapped view to determine the frame length.
         case unconstrained
 
-        init(_ value: CGFloat?) {
+        /// Creates a `fixed` length with the given value, or `unconstrained`.
+        ///
+        /// - Parameter value: the `fixed` value of the length; when `nil`, the instance initializes
+        ///     to `unconstrained`.
+        public init(_ value: CGFloat?) {
             self = value.map { .fixed($0) } ?? .unconstrained
         }
 
+        // A tuple containing the maximum, idea, and minimum frame lengths to apply to the frame
+        // modifier.
         var configuration: (max: CGFloat?, ideal: CGFloat?, min: CGFloat?) {
             switch self {
             case .fixed(let value): (max: value,     ideal: value, min: value)
@@ -39,9 +42,16 @@ public struct Framing: Sendable {
         }
     }
 
+    /// The width of the frame.
     public var width: Length
+    /// The height of the frame.
     public var height: Length
 
+    /// Creates a framing instance with the given width and height lengths.
+    ///
+    /// - Parameters:
+    ///   - width: The width length.
+    ///   - height: The height length.
     public init(
         width: Length = .unconstrained,
         height: Length = .unconstrained
@@ -50,6 +60,12 @@ public struct Framing: Sendable {
         self.height = height
     }
 
+
+    /// Creates a framing instance with the given optional fixed values.
+    ///
+    /// - Parameters:
+    ///   - width: The `fixed` width value; or `nil` for `unconstrained.`
+    ///   - height: The `fixed` height value; or `nil` for `unconstrained.`
     public init(
         width: CGFloat?,
         height: CGFloat?
@@ -61,25 +77,44 @@ public struct Framing: Sendable {
 
     // MARK: Static Accessors
 
+    /// A framing with `fixed` width and `unconstrained` height.
+    ///
+    /// - Parameter value: The `fixed` width value.
     public static func width(_ value: CGFloat) -> Self {
         .init(width: .fixed(value))
     }
 
+    /// A framing with `fixed` height and `unconstrained` width.
+    ///
+    /// - Parameter value: The `fixed` width value.
     public static func height(_ value: CGFloat) -> Self {
         .init(height: .fixed(value))
     }
 
+    /// A framing with the given size set as `fixed` lengths.
+    ///
+    /// - Parameter value: The size for the `fixed` lengths values.
     public static func size(_ value: CGSize) -> Self {
         .init(width: .fixed(value.width), height: .fixed(value.height))
     }
 
+    /// A framing with the given value set to both `fixed` width and height.
+    ///
+    /// - Parameter value: The `fixed` width and height value.
     public static func square(of value: CGFloat) -> Self {
         .size(.square(of: value))
     }
 
+    /// A framing with `unconstrained` width and height.
     public static var unconstrained: Self { .init(width: .unconstrained, height: .unconstrained) }
+
+    /// A framing with `expanding` width, and `unconstrained` height.
     static var expandingWidth:  Self { .init(width: .expanding, height: .unconstrained) }
+
+    /// A framing with `expanding` height, and `unconstrained` width.
     static var expandingHeight: Self { .init(width: .unconstrained, height: .expanding) }
+
+    /// A framing with `expanding` width and height.
     static var expanding: Self { .init(width: .expanding, height: .expanding) }
 
 }
@@ -116,6 +151,12 @@ extension Framing: ExpressibleByArrayLiteral {
 
 extension View {
 
+    /// Positions this view within an invisible frame with the specified framing.
+    ///
+    /// - Parameters:
+    ///   - framing: The framing representing the frame constrains.
+    ///   - alignment: The alignment of this view inside the resulting frame.
+    /// - Returns: A view with the specified frame constrains.
     public func frame(framing: Framing, alignment: Alignment = .center) -> some View {
         let widthConfig  = framing.width.configuration
         let heightConfig = framing.height.configuration
