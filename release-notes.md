@@ -22,6 +22,7 @@ In Development
 + Renamed `View/scaledLayout(_:)` to `scaleLayout(_:)`.
 + Renamed `StrokeStyle/dashed(width:dash:space:cap:)` to `dashed(width:dashRatio:spaceRatio:cap:)`.
 + Deprecated `View/maxWidthFrame(alignment:)`, `View/maxHeightFrame(alignment:)`, `View/maxHeightFrame(width:alignment:)`, and `View/maxSizeFrame(alignment:)`.
++ Deprecated `View/floatingCaption` functions with an unlabeled `trait` parameter, and added labeled `trait` overloads.
 
 
 

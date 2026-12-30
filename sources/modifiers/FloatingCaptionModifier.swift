@@ -285,10 +285,13 @@ extension FloatingCaptionModifier {
 
         /// Builds the default set of traits with the optional parameters of the `View` extension
         /// functions.
-        static func `default`(alignment: FloatingAlignment?) -> [Self] {
+        static func buildDefault(alignment: FloatingAlignment?, color: Color?) -> [Self] {
             var result: [Self] = []
             if let alignment {
                 result.append(.alignment(alignment))
+            }
+            if let color {
+                result.append(.colorStyle(color))
             }
             return result
         }
@@ -435,21 +438,39 @@ extension View {
     /// .floatingCaption("A Square Rectangle", alignment: .outerLeading, .height)
     /// ```
     /// ![Floating caption with traits applied to a rectangle.](floating-caption-simple-traits)
-    /// 
+    ///  
     /// The traits are applied in the order they are passed. Later traits may override earlier ones
     /// depending on the configuration each trait modifies.
-    /// 
+    ///  
     /// - Returns: A view with a floating caption as foreground.
     /// - Parameters:
     ///   - key: Localized string key to display.
-    ///   - alignment: The alignment of the caption.
+    ///   - alignment: The alignment of the caption; when `nil`, defaults to center alignment.
+    ///   - color: The color to apply to caption and border: when `nil`, defaults to the `secondary`
+    ///       style for caption, and no border style.
     ///   - traits: The traits to customize the floating caption.
+    public func floatingCaption(
+        _ key: LocalizedStringKey,
+        alignment: FloatingAlignment? = nil,
+        color: Color? = nil,
+        traits: FloatingCaptionModifier.Trait...
+    ) -> some View {
+        let defaultTraits = FloatingCaptionModifier.Trait.buildDefault(
+            alignment: alignment, color: color)
+        return modifier(FloatingCaptionModifier(
+            localizedKey: key, traits: defaultTraits + traits))
+    }
+
+
+    @_disfavoredOverload
+    @available(*, deprecated, renamed: "floatingCaption(_:alignment:traits:)")
     public func floatingCaption(
         _ key: LocalizedStringKey,
         alignment: FloatingAlignment? = nil,
         _ traits: FloatingCaptionModifier.Trait...
     ) -> some View {
-        let defaultTraits = FloatingCaptionModifier.Trait.default(alignment: alignment)
+        let defaultTraits = FloatingCaptionModifier.Trait.buildDefault(
+            alignment: alignment, color: nil)
         return modifier(FloatingCaptionModifier(localizedKey: key, traits: defaultTraits + traits))
     }
 
@@ -466,6 +487,8 @@ extension View {
     /// - Parameters:
     ///   - key: Localized string key to display.
     ///   - traits: The traits to customize the floating caption.
+    @_disfavoredOverload
+    @available(*, deprecated, renamed: "floatingCaption(_:alignment:traits:)")
     public func floatingCaption(
         _ key: LocalizedStringKey,
         traits: some BidirectionalCollection<FloatingCaptionModifier.Trait>
@@ -486,14 +509,30 @@ extension View {
     /// - Returns: A view with a floating caption as foreground.
     /// - Parameters:
     ///   - string: The string to display verbatim.
-    ///   - alignment: The alignment of the caption.
+    ///   - alignment: The alignment of the caption; when `nil`, defaults to center alignment.
+    ///   - color: The color to apply to caption and border: when `nil`, defaults to the `secondary`
+    ///       style for caption, and no border style.
     ///   - traits: The traits to customize the floating caption.
+    public func floatingCaption(
+        verbatim string: String,
+        alignment: FloatingAlignment? = nil,
+        color: Color? = nil,
+        traits: FloatingCaptionModifier.Trait...
+    ) -> some View {
+        let defaultTraits = FloatingCaptionModifier.Trait.buildDefault(
+            alignment: alignment, color: color)
+        return modifier(FloatingCaptionModifier(verbatim: string, traits: defaultTraits + traits))
+    }
+
+    @_disfavoredOverload
+    @available(*, deprecated, renamed: "floatingCaption(verbatim:alignment:traits:)")
     public func floatingCaption(
         verbatim string: String,
         alignment: FloatingAlignment? = nil,
         _ traits: FloatingCaptionModifier.Trait...
     ) -> some View {
-        let defaultTraits = FloatingCaptionModifier.Trait.default(alignment: alignment)
+        let defaultTraits = FloatingCaptionModifier.Trait.buildDefault(
+            alignment: alignment, color: nil)
         return modifier(FloatingCaptionModifier(verbatim: string, traits: defaultTraits + traits))
     }
 
@@ -511,13 +550,29 @@ extension View {
     ///
     /// - Returns: A view with a floating caption as foreground.
     /// - Parameters:
-    ///   - alignment: The alignment of the caption.
+    ///   - alignment: The alignment of the caption; when `nil`, defaults to center alignment.
+    ///   - color: The color to apply to caption and border: when `nil`, defaults to the `secondary`
+    ///       style for caption, and no border style.
     ///   - traits: The traits to customize the floating caption.
+    public func floatingCaption(
+        alignment: FloatingAlignment? = nil,
+        color: Color? = nil,
+        traits: FloatingCaptionModifier.Trait...
+    ) -> some View {
+        let defaultTraits = FloatingCaptionModifier.Trait.buildDefault(
+            alignment: alignment, color: color)
+        return modifier(FloatingCaptionModifier(traits: defaultTraits + traits))
+    }
+
+
+    @_disfavoredOverload
+    @available(*, deprecated, renamed: "floatingCaption(alignment:traits:)")
     public func floatingCaption(
         alignment: FloatingAlignment? = nil,
         _ traits: FloatingCaptionModifier.Trait...
     ) -> some View {
-        let defaultTraits = FloatingCaptionModifier.Trait.default(alignment: alignment)
+        let defaultTraits = FloatingCaptionModifier.Trait.buildDefault(
+            alignment: alignment, color: nil)
         return modifier(FloatingCaptionModifier(traits: defaultTraits + traits))
     }
 
