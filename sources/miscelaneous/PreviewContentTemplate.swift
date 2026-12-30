@@ -10,7 +10,7 @@ import SwiftUI
 // Template for Previews and PreviewContent to copy into new files.
 
 
-// MARK: - PreviewContent
+// MARK: - Previews
 
 
 @MainActor
@@ -32,9 +32,7 @@ private struct PreviewContent {
 }
 
 
-// MARK: - Previews
-
-
+// MARK: Default
 #Preview("Default", traits: .headerFooter, PreviewContent.layout) {
     PreviewContent.Silver()
     .debugGeometry(.size, .hideBorders)
