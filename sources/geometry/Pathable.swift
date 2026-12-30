@@ -10,11 +10,11 @@ public import SwiftUI
 /// A type that produces a `Path`.
 ///
 /// A type implementing this protocol can produce a path to be consumed, or can directly modify
-/// a given path through regular path operations.
+/// a given path.
 ///
-/// Implementers must implement the ``path`` property. The default implementation for ``add(to:)``
-/// appends ``path`` to the given path. Provide a custom implementation of ``add(to:)`` if the
-/// instance is intended to modify a path directly.
+/// Conforming types must implement the ``path`` property. The default implementation for ``add(to:)-69z8``
+/// appends ``path`` to the given path instance. Provide a custom implementation if the instance is
+/// intended to modify a path directly.
 nonisolated
 public protocol Pathable: Sendable {
 
@@ -36,12 +36,10 @@ public protocol Pathable: Sendable {
 nonisolated
 extension Pathable {
 
-    // FIXME: Check where this comment appears in documentation, since the function exists in the protocol.
-    /// Default implementation to modify the given path with the operations of this instance.
+    /// Appends `path` to the given path instance.
     ///
-    /// This function appends the produced path to the given path instance.
-    ///
-    /// Provide a custom implementation if the instance is intended to modify a path directly.
+    /// This default implementation appends ``path`` to the given path instance. Provide a custom
+    /// implementation if the instance is intended to modify a path directly.
     ///
     /// - Parameter container: The path to modify.
     /// - Returns: `self`, to allow for method chaining.

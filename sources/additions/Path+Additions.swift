@@ -43,7 +43,7 @@ extension Path {
 nonisolated
 extension Path: Pathable {
 
-    // FIXME: Recheck if this need documentation.
+    /// The path itself.
     public var path: Path { self }
 
 }

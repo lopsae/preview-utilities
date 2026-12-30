@@ -35,7 +35,7 @@ public struct Segment {
 nonisolated
 extension Segment: Pathable {
 
-    // FIXME: Recheck if this need documentation.
+    /// An open path of a line between the segment points.
     public var path: Path {
         .init { path in
             path.move(to: start)

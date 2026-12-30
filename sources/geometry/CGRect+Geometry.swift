@@ -12,7 +12,7 @@ public import SwiftUI
 nonisolated
 extension CGRect: Pathable {
 
-    // FIXME: Recheck if this need documentation.
+    /// A path containing the rectangle.
     public var path: Path { Path(self) }
 
 }

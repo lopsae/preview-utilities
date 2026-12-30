@@ -37,15 +37,15 @@ extension CGPoint {
 nonisolated
 extension Array: Pathable where Element == CGPoint {
 
-    // FIXME: Recheck if this need documentation.
+    /// An open path of lines following the contained points.
     public var path: Path {
         .init { path in add(to: &path) }
     }
 
-    /// Adds the points to a given path.
+    /// Adds the points as open path of lines to the given path instance.
     ///
     /// The first point is used to begin a new subpath, and the rest to add lines. The new subpath
-    /// is not closed nor ended.
+    /// is not closed.
     @discardableResult
     public func add(to container: inout Path) -> Array<CGPoint> {
         guard let firstPoint = first else { return self }
@@ -61,12 +61,13 @@ extension Array: Pathable where Element == CGPoint {
 
 extension Path {
 
-    /// Adds the path made by the given points.
+    /// Adds the open path made by the given points.
     ///
-    /// The first point is used to begin a new subpath, and the rest to add lines.
+    /// The first point is used to begin a new subpath, and the rest to add lines. After the last
+    /// point, the path is not closed.
     nonisolated
     mutating func addPath(points: CGPoint...) {
-        addPathable(points)
+        points.add(to: &self)
     }
 
 }
