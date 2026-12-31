@@ -7,7 +7,7 @@
 import SwiftUI
 
 
-// MARK: - PreviewContent
+// MARK: - Previews
 
 
 @MainActor
@@ -18,9 +18,7 @@ private struct PreviewContent {
 }
 
 
-// MARK: - Previews
-
-
+// MARK: overlay&alignment
 #Preview("overlay&alignment", traits: .fixedHeaderFooter, PreviewContent.layout) {
     PreviewCaption("""
         Aligning views in an `overlay` will use the alignment guides of the parent view. Views
@@ -47,10 +45,10 @@ private struct PreviewContent {
     }
     .overlay(alignment: .centerLastTextBaseline) {
         Rectangle()
-            .fill(.red.secondary)
-            .frame(width: 200, height: 2)
+        .fill(.red.secondary)
+        .frame(width: 200, height: 2)
     }
-    .floatingCaption("Text & overlays", .colorStyle(.blue), .alignment(.outerTrailingAbove))
+    .floatingCaption("Text & overlays", alignment: .outerTrailingAbove, color: .blue)
 
     Spacer()
 
@@ -67,8 +65,8 @@ private struct PreviewContent {
 
     ZStack(alignment: .centerLastTextBaseline) {
         Text("Large")
-            .font(.largeTitle)
-            .foregroundStyle(.tertiary)
+        .font(.largeTitle)
+        .foregroundStyle(.tertiary)
 
         CaptionedRectangle(
             "Aligned to\nlast baseline", color: .teal, frame: [100, 50],
@@ -76,20 +74,21 @@ private struct PreviewContent {
         ).alignmentGuide(.lastTextBaseline, moveTo: .top)
 
         Text("floating at\nlast baseline")
-            .font(.caption)
-            .fixedSize()
-            .alignmentGuide(.center, moveTo: .trailing, offsetBy: 50)
+        .font(.caption)
+        .fixedSize()
+        .alignmentGuide(.center, moveTo: .trailing, offsetBy: 50)
 
         Rectangle()
-            .fill(.red.secondary)
-            .frame(width: 200, height: 2)
+        .fill(.red.secondary)
+        .frame(width: 200, height: 2)
     }
-    .floatingCaption("ZStack", .colorStyle(.blue), .alignment(.outerTrailingAbove))
+    .floatingCaption("ZStack", alignment: .outerTrailingAbove, color: .blue)
 
     Spacer()
 }
 
 
+// MARK: frame&alignment
 #Preview("frame&alignment", traits: .fixedHeaderFooter, PreviewContent.layout) {
     PreviewCaption("""
         Similar behavior can be achieved by using a frame over aligned views. Likely this is the
@@ -103,18 +102,17 @@ private struct PreviewContent {
     Spacer()
 
     Text("Realigned to\nTrailing")
-        .multilineTextAlignment(.trailing)
-        .fixedSize()
-        .alignmentGuide(.leading, moveTo: .trailing, offsetBy: 5)
-        .frame(squareOf: 100, alignment: .leading)
-        .floatingCaption("frame\nleading aligned", .colorStyle(.blue))
+    .multilineTextAlignment(.trailing)
+    .fixedSize()
+    .alignmentGuide(.leading, moveTo: .trailing, offsetBy: 5)
+    .frame(squareOf: 100, alignment: .leading)
+    .floatingCaption("frame\nleading aligned", color: .blue)
 
     Text("Realigned to\nLast Baseline")
-        .fixedSize()
-        .alignmentGuide(.trailing, moveTo: .leading, offsetBy: -5)
-        .frame(squareOf: 100, alignment: .trailingLastTextBaseline)
-        .floatingCaption("frame\ntrailing-baseline\naligned", .colorStyle(.blue))
-
+    .fixedSize()
+    .alignmentGuide(.trailing, moveTo: .leading, offsetBy: -5)
+    .frame(squareOf: 100, alignment: .trailingLastTextBaseline)
+    .floatingCaption("frame\ntrailing-baseline\naligned", color: .blue)
 
     Spacer()
 }

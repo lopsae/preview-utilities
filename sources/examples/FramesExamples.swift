@@ -7,7 +7,7 @@
 import SwiftUI
 
 
-// MARK: - PreviewContent
+// MARK: - Previews
 
 
 @MainActor
@@ -18,9 +18,7 @@ private struct PreviewContent {
 }
 
 
-// MARK: - Previews
-
-
+// MARK: Eg: MinFrame
 #Preview("Eg: MinFrame", traits: .fixedHeader, PreviewContent.layout) {
     @Previewable @State var contentLength: Double = 150
     @Previewable @State var minFrameLength: Double = 100
@@ -58,12 +56,13 @@ private struct PreviewContent {
 
     CaptionedRectangle("Fixed Size Content", color: .pink, frame: .square(of: contentLength), traits: .displaySize)
     .frame(minWidth: minFrameLength, minHeight: minFrameLength, alignment: .center)
-    .floatingCaption("Min Frame", .size, .colorStyle(.blue), .alignment(.bottomLeading))
+    .floatingCaption("Min Frame", alignment: .bottomLeading, color: .blue, traits: .size)
     .frame(width: fixedFrameLength, height: fixedFrameLength, alignment: .center)
-    .floatingCaption("Fixed Frame", .size, .colorStyle(.mint), .alignment(.outerBottomTrailing))
+    .floatingCaption("Fixed Frame", alignment: .outerBottomTrailing, color: .mint, traits: .size)
 }
 
 
+// MARK: Eg: MinMaxFrame
 #Preview("Eg: MinMaxFrame", traits: .fixedHeader, PreviewContent.layout) {
     @Previewable @State var contentLength: Double = 150
     @Previewable @State var minFrameLength: Double = 100
@@ -109,11 +108,11 @@ private struct PreviewContent {
 
     CaptionedRectangle("Fixed Size Content", color: .pink, frame: .square(of: contentLength), traits: .displaySize)
     .frame(minWidth: minFrameLength, maxWidth: maxFrameLength, minHeight: minFrameLength, maxHeight: maxFrameLength, alignment: .center)
-    .floatingCaption("MinMax Frame", .size, .colorStyle(.blue), .alignment(.bottomLeading))
+    .floatingCaption("MinMax Frame", alignment: .bottomLeading, color: .blue, traits: .size)
     .overlay {
         ClearRectangle(size: .square(of: minFrameLength))
-        .floatingCaption("Min Size", .size, .colorStyle(.purple), .alignment(.topLeading))
+        .floatingCaption("Min Size", alignment: .topLeading, color: .purple, traits: .size)
     }
     .frame(width: fixedFrameLength, height: fixedFrameLength, alignment: .center)
-    .floatingCaption("Fixed Frame", .size, .colorStyle(.mint), .alignment(.outerBottomTrailing))
+    .floatingCaption("Fixed Frame", alignment: .outerBottomTrailing, color: .mint, traits: .size)
 }

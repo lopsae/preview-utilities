@@ -54,12 +54,12 @@ public struct FilledRectangle<Style: ShapeStyle> : View {
 #Preview(traits: .spacing(30), .fixedHeader) {
     FilledRectangle(.cyan.gradient, width: 20)
     .frame(height: 100)
-    .floatingCaption(alignment: .outerBottom, .size)
+    .floatingCaption(alignment: .outerBottom, traits: .size)
 
     FilledRectangle(.cyan.gradient, height: 20)
     .frame(width: 100)
-    .floatingCaption(alignment: .outerBottom, .size)
+    .floatingCaption(alignment: .outerBottom, traits: .size)
 
     FilledRectangle(.cyan.gradient, size: .square(of: 50))
-    .floatingCaption(alignment: .outerBottom, .size)
+    .floatingCaption(alignment: .outerBottom, traits: .size)
 }

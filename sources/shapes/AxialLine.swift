@@ -126,7 +126,7 @@ private extension CGLineCap {
 }
 
 
-// MARK: - PreviewContent
+// MARK: - Previews
 
 
 @MainActor
@@ -137,9 +137,7 @@ private struct PreviewContent {
 }
 
 
-// MARK: - Previews
-
-
+// MARK: Default
 #Preview("Default", traits: .paddingSpacing, .fixedHeaderFooter, PreviewContent.layout) {
     VStack(items: [CGFloat(2), 4, 8], spacing: SpacingDefaults.padding) { lineWidth in
         AxialLine(.horizontal, style: .red.secondary, lineWidth: lineWidth)
@@ -158,7 +156,6 @@ private struct PreviewContent {
 
 
 // MARK: LineCaps
-
 #Preview("LineCaps", traits: .spacing(30), .fixedHeaderFooter, PreviewContent.layout) {
     let lineWidth: CGFloat = 40
     VStack(items: CGLineCap.allCases, spacing: 30) { lineCap in
@@ -166,7 +163,7 @@ private struct PreviewContent {
         .floatingCaption(
             verbatim: lineCap.displayName.capitalized,
             alignment: .outerBottomTrailing,
-            .captionStyle(.green), .borderStyle(.green.tertiary),
+            traits: .captionStyle(.green), .borderStyle(.green.tertiary),
             .borderWidth(4)
         )
     }
@@ -176,7 +173,7 @@ private struct PreviewContent {
         .floatingCaption(
             verbatim: lineCap.displayName.capitalized,
             alignment: .outerBottomTrailing,
-            .captionStyle(.green), .borderStyle(.green.tertiary),
+            traits: .captionStyle(.green), .borderStyle(.green.tertiary),
             .borderWidth(4)
         )
     }
@@ -186,7 +183,6 @@ private struct PreviewContent {
 
 
 // MARK: SmallSize
-
 #Preview("SmallSize", traits: .spacing(40), .fixedHeaderFooter, PreviewContent.layout) {
     @Previewable @State var fixedLength: CGFloat = 30
 
@@ -203,8 +199,8 @@ private struct PreviewContent {
         .frame(length: fixedLength, along: axis)
         .floatingCaption(
             verbatim: axis.displayName.capitalized,
-            alignment: .outerBottom, .colorStyle(.green),
-            .borderWidth(2), .size
+            alignment: .outerBottom, color: .green,
+            traits: .borderWidth(2), .size
         )
     }
 

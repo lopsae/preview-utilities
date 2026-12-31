@@ -107,10 +107,9 @@ private struct FirstSubviewFillSquareLayout: Layout {
 #Preview("Default", traits: .paddingSpacing) {
     // TODO: Collection Extension method .appending(contentsOf:) that returns a view of the collection.
     let imageNames = Image.awkwardSizeSystemImageNames + ["ladybug", "circle"]
-    // TODO: This could use ForEach(items:) if public.
-    ForEach(imageNames, id: \.self) { imageName in
+    ForEach(hashing: imageNames) { imageName in
         UniformSizeSymbol(systemName: imageName)
-        .floatingCaption(alignment: .outerTrailingTop, .colorStyle(.cyan), .size)
+        .floatingCaption(alignment: .outerTrailingTop, color: .cyan, traits: .size)
     }
 
     DashedDivider()
@@ -142,12 +141,12 @@ private struct FirstSubviewFillSquareLayout: Layout {
 #Preview("SquareLayout", traits: .spacing(30)) {
     let template = ViewTemplate(taking: String.self) { imageName in
         Image(systemName: imageName)
-        .floatingCaption(verbatim: imageName, alignment: .outerTrailing, .colorStyle(.teal), .size)
+        .floatingCaption(verbatim: imageName, alignment: .outerTrailing, color: .teal, traits: .size)
 
         FirstSubviewFillSquareLayout {
             Image(systemName: imageName)
         }
-        .floatingCaption("in Square Layout", alignment: .outerTrailing, .colorStyle(.teal), .size)
+        .floatingCaption("in Square Layout", alignment: .outerTrailing, color: .teal, traits: .size)
     }
 
     template("circle")
@@ -162,14 +161,14 @@ private struct FirstSubviewFillSquareLayout: Layout {
         Image(systemName: "guidepoint.horizontal")
         Image(systemName: "guidepoint.vertical")
     }
-    .floatingCaption("Circle First", alignment: .outerTrailing, .colorStyle(.teal), .size)
+    .floatingCaption("Circle First", alignment: .outerTrailing, color: .teal, traits: .size)
 
     FirstSubviewFillSquareLayout {
         Image(systemName: "guidepoint.horizontal")
         Image(systemName: "guidepoint.vertical")
         Image(systemName: "circle")
     }
-    .floatingCaption("Guidepoint First", alignment: .outerTrailing, .colorStyle(.teal), .size)
+    .floatingCaption("Guidepoint First", alignment: .outerTrailing, color: .teal, traits: .size)
 }
 
 
