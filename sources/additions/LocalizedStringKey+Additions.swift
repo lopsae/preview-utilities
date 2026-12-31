@@ -217,35 +217,35 @@ private struct PreviewContent {
 
     Text("Test before \(systemImage: "ladybug", label: "Ladybug image with nbsp") after interpolation")
     .frame(width: fixedWidth)
-    .floatingCaption("Image+Label+YesNbsp", .colorStyle(.yellow), .alignment(.outerBottomTrailing))
+    .floatingCaption("Image+Label+YesNbsp", alignment: .outerBottomTrailing, color: .yellow)
     .padding(.bottom)
 
     DashedDivider()
 
     Text("Test before \(systemImage: "ladybug", label: "Ladybug image breaking", breaking: true) after interpolation")
     .frame(width: fixedWidth)
-    .floatingCaption("Image+Label+NoNbsp", .colorStyle(.yellow), .alignment(.outerBottomTrailing))
+    .floatingCaption("Image+Label+NoNbsp", alignment: .outerBottomTrailing, color: .yellow)
     .padding(.bottom)
 
     DashedDivider()
 
     Text("Test before \(image: .moduleCatalog(.envelopeOffcenterBadgeTopTrailing), label: "Envelope Image") after interpolation")
     .frame(width: fixedWidth)
-    .floatingCaption("ImageResource+Label+YesNbsp", .colorStyle(.yellow), .alignment(.outerBottomTrailing))
+    .floatingCaption("ImageResource+Label+YesNbsp", alignment: .outerBottomTrailing, color: .yellow)
     .padding(.bottom)
 
     DashedDivider()
 
     Text("Test before \(nonBreaking: "Non breaking text") after interpolation")
     .frame(width: fixedWidth)
-    .floatingCaption("String+NonBreaking", .colorStyle(.yellow), .alignment(.outerBottomTrailing))
+    .floatingCaption("String+NonBreaking", alignment: .outerBottomTrailing, color: .yellow)
     .padding(.bottom)
 
     DashedDivider()
 
     Text("Tap \(button: "plus.circle", label: "Add Item", color: .orange) to insert a new row")
     .frame(width: fixedWidth)
-    .floatingCaption("Button+DashedCapsule", .colorStyle(.yellow), .alignment(.outerBottomTrailing))
+    .floatingCaption("Button+DashedCapsule", alignment: .outerBottomTrailing, color: .yellow)
     .padding(.bottom)
 
     DashedDivider()
@@ -255,7 +255,7 @@ private struct PreviewContent {
     Text("Layout \(capsuleText) Text")
     .textRenderer(HighlightTextRenderer.dashedCapsule(style: .teal))
     .frame(width: fixedWidth)
-    .floatingCaption("CapsuleRenderer", .colorStyle(.yellow), .alignment(.outerBottomTrailing))
+    .floatingCaption("CapsuleRenderer", alignment: .outerBottomTrailing, color: .yellow)
     .padding(.bottom)
 
     Spacer()

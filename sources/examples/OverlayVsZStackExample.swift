@@ -8,7 +8,7 @@ import GeometryAdditions
 import SwiftUI
 
 
-// MARK: - PreviewContent
+// MARK: - Previews
 
 
 @MainActor
@@ -19,9 +19,7 @@ private struct PreviewContent {
 }
 
 
-// MARK: - Previews
-
-
+// MARK: Eg: Overlay
 #Preview("Eg: Overlay", traits: .headerFooter, PreviewContent.layout) {
     PreviewCaption("""
         `overlay` allows its content to overflow around the owner view, without modifying the owner
@@ -33,13 +31,16 @@ private struct PreviewContent {
         Text("Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit.")
         .font(.title3)
         .fixedSize()
-        .floatingCaption("`overlay` content",
-            .style(.brown), .alignment(.outerTopTrailing))
+        .floatingCaption(
+            "`overlay` content", alignment: .outerTopTrailing,
+            traits: .style(.brown)
+        )
     }
     .debugGeometry(.caption("overlay"), .size, .alignment(.outerBottomTrailing))
 }
 
 
+// MARK: Eg: ZStack
 #Preview("Eg: ZStack", traits: .headerFooter, PreviewContent.layout) {
     PreviewCaption("""
         `ZStack` of the same elements, which grows to accomodate the size of all contained elements.
@@ -50,13 +51,16 @@ private struct PreviewContent {
         Text("Lorem ipsum dolor sit amet,\nconsectetur adipiscing elit.")
         .font(.title3)
         .fixedSize()
-        .floatingCaption("`overlay` content",
-            .style(.brown), .alignment(.outerTopTrailing))
+        .floatingCaption(
+            "`overlay` content", alignment: .outerTopTrailing,
+            traits: .style(.brown)
+        )
     }
     .debugGeometry(.caption("ZStack"), .size, .alignment(.outerBottomTrailing))
 }
 
 
+// MARK: Overlay+GeometryReader alignment
 #Preview("Overlay+GeometryReader alignment", traits: .fixedHeaderFooter) {
     PreviewCaption("""
         `GeometryReader` takes the size of its container, even if the content is bigger. Bigger
@@ -72,11 +76,15 @@ private struct PreviewContent {
         // And the content inside will always be topLeading aligned, with no way to configure.
         GeometryReader { geometry in
             ClearRectangle(size: geometry.size.multiplying(by: 1.5), fill: .orange.quinary)
-            .floatingCaption("Large content\nin `GeometryReader`",
-                .style(.orange), .alignment(.outerBottomTrailing), .size)
+            .floatingCaption(
+                "Large content\nin `GeometryReader`", alignment: .outerBottomTrailing,
+                traits: .style(.orange), .size
+            )
         } // GeometryReader
-        .floatingCaption("`GeometryReader`",
-            .style(.brown), .alignment(.outerTopTrailing), .size)
+        .floatingCaption(
+            "`GeometryReader`", alignment: .outerTopTrailing,
+            traits: .style(.brown), .size
+        )
     }
     .debugGeometry(.caption("overlay"), .size, .alignment(.outerBottomTrailing))
 
@@ -84,6 +92,7 @@ private struct PreviewContent {
 }
 
 
+// MARK: GeometryReader+Frame alignment
 #Preview("GeometryReader+Frame alignment", traits: .fixedHeaderFooter) {
     PreviewCaption("""
         `GeometryReader` takes the size of its container, even if the content is bigger. Using a
@@ -97,14 +106,17 @@ private struct PreviewContent {
     .overlay(alignment: .bottom) {
         GeometryReader { geometry in
             ClearRectangle(size: geometry.size.multiplying(by: 1.5), fill: .orange.quinary)
-            .floatingCaption("Large content\nin `GeometryReader`",
-                .style(.orange), .alignment(.outerBottomTrailing), .size
+            .floatingCaption(
+                "Large content\nin `GeometryReader`", alignment: .outerBottomTrailing,
+                traits: .style(.orange), .size
             )
             .frame(size: geometry.size, alignment: .top)
 
         } // GeometryReader
-        .floatingCaption("`GeometryReader`",
-            .style(.brown), .alignment(.outerTopTrailing), .size)
+        .floatingCaption(
+            "`GeometryReader`", alignment: .outerTopTrailing,
+            traits: .style(.brown), .size
+        )
     }
     .debugGeometry(.caption("overlay"), .size, .alignment(.outerBottomTrailing))
 

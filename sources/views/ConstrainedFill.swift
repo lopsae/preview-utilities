@@ -92,17 +92,22 @@ private struct PreviewContent {
             .opacity(0.7)
         }
         .floatingCaption(
-            "ConstrainedFill", .size, .alignment(.bottomTrailing),
-            .style(.blue), .borderWidth(3), .padding(5))
+            "ConstrainedFill", alignment: .bottomTrailing,
+            traits: .size, .style(.blue), .borderWidth(3), .padding(5)
+        )
         Text.caption("Bottom")
     }
     .frame(height: fixedHeight)
-    .floatingCaption("VStack with Fixed Height", .size, .alignment(.outerBottomTrailing), .style(.red))
+    .floatingCaption(
+        "VStack with Fixed Height", alignment: .outerBottomTrailing,
+        traits: .size, .style(.red)
+    )
 
     VisibleSpacer()
 }
 
 
+// MARK: Alignments
 #Preview("Alignments", traits: .fixedHeaderFooter, PreviewContent.layout) {
     @Previewable @State var horizontalAlignment: HorizontalAlignmentEnum = .center
     @Previewable @State var verticalAlignment: VerticalAlignmentEnum = .bottom
@@ -134,7 +139,7 @@ private struct PreviewContent {
             CaptionedRectangle("Flexible\nRectangle", color: .green)
             Text(Strings.sphinxOfBlackQuartz)
         }
-        .floatingCaption("ConstrainedFill", .colorStyle(.blue), .alignment(.outerBottomTrailing))
+        .floatingCaption("ConstrainedFill", alignment: .outerBottomTrailing, color: .blue)
 
         VisibleSpacer(axis: .horizontal)
     }
@@ -142,6 +147,7 @@ private struct PreviewContent {
 }
 
 
+// MARK: Eg: ScaledToFit/Fill
 #Preview("Eg: ScaledToFit/Fill", traits: .fixedHeaderFooter, PreviewContent.layout) {
     @Previewable @State var fixedHeight: Double = 150
     @Previewable @State var fitOrFill: String = "fit"
@@ -182,12 +188,16 @@ private struct PreviewContent {
         Text.caption("Bottom")
     }
     .frame(height: fixedHeight)
-    .floatingCaption("VStack with Fixed Height", .size, .alignment(.outerBottomTrailing), .style(.red))
+    .floatingCaption(
+        "VStack with Fixed Height", alignment: .outerBottomTrailing,
+        traits: .size, .style(.red)
+    )
 
     VisibleSpacer()
 }
 
 
+// MARK: Eg: minSizeFrame
 #Preview("Eg: minSizeFrame", traits: .fixedHeaderFooter, PreviewContent.layout) {
     @Previewable @State var fixedHeight: Double = 150
     @Previewable let image = SyncImageGenerator.generateImage(
@@ -214,7 +224,10 @@ private struct PreviewContent {
         Text.caption("Bottom")
     }
     .frame(height: fixedHeight)
-    .floatingCaption("VStack with Fixed Height", .size, .alignment(.outerBottomTrailing), .style(.red))
+    .floatingCaption(
+        "VStack with Fixed Height", alignment: .outerBottomTrailing,
+        traits: .size, .style(.red)
+    )
 
     VisibleSpacer()
 }

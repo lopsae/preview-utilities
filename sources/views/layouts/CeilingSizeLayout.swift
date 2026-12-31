@@ -82,19 +82,19 @@ extension View {
     let text = Text("Integral Size")
 
     text
-    .floatingCaption("Raw", alignment: .outerTrailing, .colorStyle(.mint), .size)
+    .floatingCaption("Raw", alignment: .outerTrailing, color: .mint, traits: .size)
 
     text
     .ceilingSizeLayout(.horizontal)
-    .floatingCaption("Horizontal", alignment: .outerTrailing, .colorStyle(.mint), .size)
+    .floatingCaption("Horizontal", alignment: .outerTrailing, color: .mint, traits: .size)
 
     text
     .ceilingSizeLayout(.vertical)
-    .floatingCaption("Vertical", alignment: .outerTrailing, .colorStyle(.mint), .size)
+    .floatingCaption("Vertical", alignment: .outerTrailing, color: .mint, traits: .size)
 
     text
     .ceilingSizeLayout(.all)
-    .floatingCaption("Both", alignment: .outerTrailing, .colorStyle(.mint), .size)
+    .floatingCaption("Both", alignment: .outerTrailing, color: .mint, traits: .size)
 
     VisibleSpacer()
 }
@@ -107,7 +107,7 @@ extension View {
 #Preview("OddRadii") {
     Text("Text")
     .ceilingSizeLayout(.vertical)
-    .floatingCaption(alignment: .outerTrailing, .height)
+    .floatingCaption(alignment: .outerTrailing, traits: .height)
 
     FilledRectangle(.orange)
     .debugGeometry(.cornerRadii, .origin)
