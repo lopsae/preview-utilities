@@ -107,14 +107,14 @@ private struct PreviewContent {
     HStack(spacing: .zero) {
         ExtendedSizeLayout(addWidth: 100) {
             Text("Extended\nWidth")
-            .floatingCaption("Text", .colorStyle(.green), .alignment(.outerTop))
+            .floatingCaption("Text", alignment: .outerTop, color: .green)
         }
-        .floatingCaption("Layout", .colorStyle(.blue), .alignment(.outerBottom))
+        .floatingCaption("Layout", alignment: .outerBottom, color: .blue)
         .padding()
 
         Text("Text")
     }
-    .floatingCaption("HStack", .colorStyle(.purple), .alignment(.outerBottomTrailing))
+    .floatingCaption("HStack", alignment: .outerBottomTrailing, color: .purple)
 
     DashedDivider()
     .padding(.vertical)
@@ -122,14 +122,14 @@ private struct PreviewContent {
     VStack(spacing: .zero) {
         ExtendedSizeLayout(addHeight: 60) {
             Text("Extended\nHeigth")
-            .floatingCaption("Text", .colorStyle(.green), .alignment(.outerLeading))
+            .floatingCaption("Text", alignment: .outerLeading, color: .green)
         }
-        .floatingCaption("Layout", .colorStyle(.blue), .alignment(.outerTrailing))
+        .floatingCaption("Layout", alignment: .outerTrailing, color: .blue)
         .padding()
 
         Text("Text")
     }
-    .floatingCaption("VStack", .colorStyle(.purple), .alignment(.outerBottomTrailing))
+    .floatingCaption("VStack", alignment: .outerBottomTrailing, color: .purple)
 
     DashedDivider()
     .padding(.vertical)
@@ -137,14 +137,14 @@ private struct PreviewContent {
     HStack(spacing: .zero) {
         ExtendedSizeLayout(addWidth: 100, addHeight: 60) {
             Text("Extended\nSize")
-            .floatingCaption("Text", .colorStyle(.green), .alignment(.outerTop))
+            .floatingCaption("Text", alignment: .outerTop, color: .green)
         }
-        .floatingCaption("Layout", .colorStyle(.blue), .alignment(.outerBottom))
+        .floatingCaption("Layout", alignment: .outerBottom, color: .blue)
         .padding()
 
         Text("Text")
     }
-    .floatingCaption("HStack", .colorStyle(.purple), .alignment(.outerBottomTrailing))
+    .floatingCaption("HStack", alignment: .outerBottomTrailing, color: .purple)
 
     VisibleSpacer()
 
@@ -159,7 +159,7 @@ private struct PreviewContent {
             .frame(height: 20)
         }
         .alignmentGuide(.leading, offsetBy: 20)
-        .floatingCaption("Extended", .width, .captionStyle(.indigo), .alignment(.outerTopTrailing))
+        .floatingCaption("Extended", alignment: .outerTopTrailing, traits: .width, .captionStyle(.indigo))
 
         ExtendedSizeLayout(addWidth: 50) {
             Rectangle()
@@ -191,7 +191,7 @@ private struct PreviewContent {
         }
         .alignmentGuide(.leading, offsetBy: -20)
     }
-    .floatingCaption("VStack", .colorStyle(.purple), .alignment(.outerBottomTrailing))
+    .floatingCaption("VStack", alignment: .outerBottomTrailing, color: .purple)
     .frame(squareOf: 200, alignment: .leading)
     .debugGeometry(.hairline, .width, .alignment(.bottomTrailing))
 }
@@ -205,7 +205,7 @@ private struct PreviewContent {
             .frame(width: 20)
         }
         .alignmentGuide(.top, offsetBy: 20)
-        .floatingCaption("Extended", .height, .captionStyle(.indigo), .alignment(.outerLeadingBottom))
+        .floatingCaption("Extended", alignment: .outerLeadingBottom, traits: .height, .captionStyle(.indigo))
 
         ExtendedSizeLayout(addHeight: 50) {
             Rectangle()
@@ -236,7 +236,7 @@ private struct PreviewContent {
         }
         .alignmentGuide(.top, offsetBy: -20)
     }
-    .floatingCaption("HStack", .colorStyle(.purple), .alignment(.outerTrailingBottom))
+    .floatingCaption("HStack", alignment: .outerTrailingBottom, color: .purple)
     .frame(squareOf: 200, alignment: .top)
     .debugGeometry(.hairline, .height, .alignment(.outerBottomTrailing))
 }
@@ -247,13 +247,13 @@ private struct PreviewContent {
         Rectangle()
         .fill(.indigo.secondary)
         .frame(height: 20)
-        .floatingCaption("Fixed Height", .width, .captionStyle(.purple), .alignment(.outerBottomTrailing))
+        .floatingCaption("Fixed Height", alignment: .outerBottomTrailing, traits: .width, .captionStyle(.purple))
 
         Rectangle()
         .fill(.indigo.secondary)
         .frame(width: 20)
         // TODO: Could use rotated floating caption.
-        .floatingCaption("Fixed Width", .height, .captionStyle(.purple), .alignment(.outerTrailingTop))
+        .floatingCaption("Fixed Width", alignment: .outerTrailingTop, traits: .height, .captionStyle(.purple))
     }
     .frame(squareOf: 200)
     .debugGeometry(.hairline, .size, .alignment(.outerBottomTrailing))

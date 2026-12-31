@@ -347,8 +347,8 @@ private struct PreviewContent {
     Text("Ag")
     .font(.title.pointSize(100))
     .border(.green.tertiary, width: 10)
-    .floatingCaption("2", .alignment(.top))
-    .floatingCaption("3", .alignment(.outerTrailing))
+    .floatingCaption("2", alignment: .top)
+    .floatingCaption("3", alignment: .outerTrailing)
     .overlay {
         EdgeGraticule(insetSpacing: 10, through: 2, outsetSpacing: 20, through: 3)
         .stroke(.tertiary)
@@ -366,8 +366,8 @@ private struct PreviewContent {
     Text("Ag")
     .font(.title.pointSize(100))
     .border(.green.tertiary, width: 10)
-    .floatingCaption("2...3", .alignment(.outerTop))
-    .floatingCaption("0...2", .alignment(.outerTrailing))
+    .floatingCaption("2...3", alignment: .outerTop)
+    .floatingCaption("0...2", alignment: .outerTrailing)
     .overlay {
         EdgeGraticule(
             insetLineSets: .init(
@@ -388,7 +388,7 @@ private struct PreviewContent {
     Text("Ag")
     .font(.title.pointSize(100))
     .border(.green.tertiary, width: 10)
-    .floatingCaption("Empty", .alignment(.outerTop))
+    .floatingCaption("Empty", alignment: .outerTop)
     .overlay {
         EdgeGraticule(insetLineSets: .empty, outsetLineSets: .empty)
         .stroke(.tertiary, lineWidth: 2)
@@ -397,7 +397,7 @@ private struct PreviewContent {
     Text("Ag")
     .font(.title.pointSize(100))
     .border(.green.tertiary, width: 10)
-    .floatingCaption("Inset Zero", .alignment(.outerTop))
+    .floatingCaption("Inset Zero", alignment: .outerTop)
     .overlay {
         EdgeGraticule(insetLineSets: .zero, outsetLineSets: .empty)
         .stroke(.tertiary, lineWidth: 2)
@@ -406,7 +406,7 @@ private struct PreviewContent {
     Text("Ag")
     .font(.title.pointSize(100))
     .border(.green.tertiary, width: 10)
-    .floatingCaption("Outset Zero", .alignment(.outerTop))
+    .floatingCaption("Outset Zero", alignment: .outerTop)
     .overlay {
         EdgeGraticule(insetLineSets: .empty, outsetLineSets: .zero)
         .stroke(.tertiary, lineWidth: 2)
@@ -419,8 +419,8 @@ private struct PreviewContent {
     .fill(.green.quinary)
     .border(.green.tertiary, width: 10)
     .frame(squareOf: 150)
-    .floatingCaption("3", .alignment(.outerTrailing))
-    .floatingCaption("3", .alignment(.outerBottom))
+    .floatingCaption("3", alignment: .outerTrailing)
+    .floatingCaption("3", alignment: .outerBottom)
     .overlay {
         EdgeGraticule.InsetShape(spacing: 10, through: 3)
         .stroke(.tertiary)
@@ -432,10 +432,10 @@ private struct PreviewContent {
     .fill(.green.quinary)
     .border(.green.tertiary, width: 10)
     .frame(squareOf: 150)
-    .floatingCaption("5", .alignment(.outerTop))
-    .floatingCaption("4", .alignment(.outerLeading))
-    .floatingCaption("3", .alignment(.outerBottom))
-    .floatingCaption("2", .alignment(.outerTrailing))
+    .floatingCaption("5", alignment: .outerTop)
+    .floatingCaption("4", alignment: .outerLeading)
+    .floatingCaption("3", alignment: .outerBottom)
+    .floatingCaption("2", alignment: .outerTrailing)
     .overlay {
         EdgeGraticule.InsetShape(
             lineSets: .init(
@@ -455,8 +455,8 @@ private struct PreviewContent {
     .fill(.green.quinary)
     .border(.green.tertiary, width: 10)
     .frame(squareOf: 150)
-    .floatingCaption("2...5", .alignment(.outerTrailing))
-    .floatingCaption("1...2", .alignment(.outerBottom))
+    .floatingCaption("2...5", alignment: .outerTrailing)
+    .floatingCaption("1...2", alignment: .outerBottom)
     .overlay {
         EdgeGraticule.InsetShape(
             horizontal: .init(spacing: 10, range: 2...5),
@@ -471,8 +471,8 @@ private struct PreviewContent {
     .fill(.green.quinary)
     .border(.green.tertiary, width: 10)
     .frame(squareOf: 150)
-    .floatingCaption("None", .alignment(.outerTrailing))
-    .floatingCaption("1...3", .alignment(.outerBottom))
+    .floatingCaption("None", alignment: .outerTrailing)
+    .floatingCaption("1...3", alignment: .outerBottom)
     .overlay {
         EdgeGraticule.InsetShape(
             horizontal: .init(spacing: 10, indices: .init()),
@@ -488,8 +488,8 @@ private struct PreviewContent {
     .fill(.green.quinary)
     .border(.green.tertiary, width: 10)
     .frame(squareOf: 100)
-    .floatingCaption("3", .alignment(.trailing))
-    .floatingCaption("3", .alignment(.bottom))
+    .floatingCaption("3", alignment: .trailing)
+    .floatingCaption("3", alignment: .bottom)
     .overlay {
         EdgeGraticule.OutsetShape(spacing: 20, through: 3)
         .stroke(.tertiary)
@@ -499,10 +499,10 @@ private struct PreviewContent {
     .fill(.green.quinary)
     .border(.green.tertiary, width: 10)
     .frame(squareOf: 100)
-    .floatingCaption("5", .alignment(.top))
-    .floatingCaption("4", .alignment(.leading))
-    .floatingCaption("3", .alignment(.bottom))
-    .floatingCaption("2", .alignment(.trailing))
+    .floatingCaption("5", alignment: .top)
+    .floatingCaption("4", alignment: .leading)
+    .floatingCaption("3", alignment: .bottom)
+    .floatingCaption("2", alignment: .trailing)
     .overlay {
         EdgeGraticule.OutsetShape(
             lineSets: .init(
@@ -522,8 +522,8 @@ private struct PreviewContent {
     .fill(.green.quinary)
     .border(.green.tertiary, width: 10)
     .frame(squareOf: 100)
-    .floatingCaption("2...5", .alignment(.outerTrailing))
-    .floatingCaption("1...2", .alignment(.outerBottom))
+    .floatingCaption("2...5", alignment: .outerTrailing)
+    .floatingCaption("1...2", alignment: .outerBottom)
     .overlay {
         EdgeGraticule.OutsetShape(
             horizontal: .init(spacing: 20, range: 2...5),
@@ -538,8 +538,8 @@ private struct PreviewContent {
     .fill(.green.quinary)
     .border(.green.tertiary, width: 10)
     .frame(squareOf: 100)
-    .floatingCaption("None", .alignment(.outerTrailing))
-    .floatingCaption("1...3", .alignment(.outerBottom))
+    .floatingCaption("None", alignment: .outerTrailing)
+    .floatingCaption("1...3", alignment: .outerBottom)
     .overlay {
         EdgeGraticule.OutsetShape(
             horizontal: .init(spacing: 20, indices: .init()),

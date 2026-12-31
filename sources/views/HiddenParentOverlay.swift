@@ -98,7 +98,7 @@ private struct PreviewContent {
         .font(.title)
         .fixedSize()
     }
-    .floatingCaption("Hidden Parent", .colorStyle(.purple), .alignment(.outerTop))
+    .floatingCaption("Hidden Parent", alignment: .outerTop, color: .purple)
 
     DashedDivider()
 
@@ -111,7 +111,7 @@ private struct PreviewContent {
         .opacity(0.1)
     }
     .visibleParent()
-    .floatingCaption("Visible Parent", .colorStyle(.purple), .alignment(.outerBottom))
+    .floatingCaption("Visible Parent", alignment: .outerBottom, color: .purple)
 
     DashedDivider().padding(.top)
 
@@ -168,9 +168,9 @@ private struct PreviewContent {
         Text("Large Overlaid Text")
         .font(.title)
         .fixedSize()
-        .floatingCaption(.colorStyle(.indigo.opacity(0.3)))
+        .floatingCaption(color: .indigo.opacity(0.3))
     }
-    .floatingCaption("Parent", .colorStyle(.purple), .alignment(.outerTrailingUnder))
+    .floatingCaption("Parent", alignment: .outerTrailingUnder, color: .purple)
     .frame(height: viewHeight)
 
     DashedDivider()
@@ -182,10 +182,10 @@ private struct PreviewContent {
         .font(.title)
         .fixedSize()
         .opacity(0.1)
-        .floatingCaption(.colorStyle(.indigo.opacity(0.3)))
+        .floatingCaption(color: .indigo.opacity(0.3))
     }
     .visibleParent()
-    .floatingCaption("Visible Parent", .colorStyle(.purple), .alignment(.outerTrailingUnder))
+    .floatingCaption("Visible Parent", alignment: .outerTrailingUnder, color: .purple)
     .frame(height: viewHeight)
 
     PreviewCaption("With images, since images contain text alignment guides.")
@@ -199,10 +199,10 @@ private struct PreviewContent {
             Image(systemName: "person.crop.square.on.square.angled")
             .font(.largeTitle)
             .opacity(0.2)
-            .floatingCaption(.colorStyle(.indigo.opacity(0.3)))
+            .floatingCaption(color: .indigo.opacity(0.3))
         }
         .visibleParent()
-        .floatingCaption("Parent", .colorStyle(.purple), .alignment(.outerTrailingUnder))
+        .floatingCaption("Parent", alignment: .outerTrailingUnder, color: .purple)
         .expandingFrame()
 
         DashedDivider(axis: .vertical)
@@ -214,10 +214,10 @@ private struct PreviewContent {
             Image(systemName: "heart.badge.bolt")
             .font(.largeTitle)
             .opacity(0.2)
-            .floatingCaption(.colorStyle(.indigo.opacity(0.3)))
+            .floatingCaption(color: .indigo.opacity(0.3))
         }
         .visibleParent()
-        .floatingCaption("Parent", .colorStyle(.purple), .alignment(.outerTrailingUnder))
+        .floatingCaption("Parent", alignment: .outerTrailingUnder, color: .purple)
         .expandingFrame()
 
         DashedDivider(axis: .vertical)
@@ -229,10 +229,10 @@ private struct PreviewContent {
             Image(systemName: "clock.badge.airplane")
             .font(.largeTitle)
             .opacity(0.2)
-            .floatingCaption(.colorStyle(.indigo.opacity(0.3)))
+            .floatingCaption(color: .indigo.opacity(0.3))
         }
         .visibleParent()
-        .floatingCaption("Parent", .colorStyle(.purple), .alignment(.outerTrailingUnder))
+        .floatingCaption("Parent", alignment: .outerTrailingUnder, color: .purple)
         .expandingFrame()
     }
     .frame(height: 70)
