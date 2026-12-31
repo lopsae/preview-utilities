@@ -9,6 +9,8 @@ public import SwiftUI
 
 // MARK: ScrollView Extensions
 
+// TODO: Reevaluate if closures work better for these functions, since KeyPaths can be used as
+// closures, but not the other way around.
 
 extension View {
 
