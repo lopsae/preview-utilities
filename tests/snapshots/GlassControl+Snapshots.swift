@@ -36,12 +36,12 @@ struct GlassControlSnapshots {
         Button("Bordered Button", systemImage: "circle", action: {})
         .buttonStyle(.bordered)
         .padding(8)
-        .floatingCaption("Bordered", .colorStyle(.green), .alignment(.outerTrailing))
+        .floatingCaption("Bordered", alignment: .outerTrailing, color: .green)
 
         Button("Test Button", systemImage: "circle", action: {})
         .buttonStyle(testButtonStyle)
         .padding(8)
-        .floatingCaption(caption, .colorStyle(.green), .alignment(.outerTrailing))
+        .floatingCaption(caption, alignment: .outerTrailing, color: .green)
     }
 
 }

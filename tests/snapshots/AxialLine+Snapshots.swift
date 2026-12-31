@@ -64,7 +64,7 @@ struct AxialLineSnapshots {
                         .floatingCaption(
                             verbatim: length == 40 ? lineCap.displayName : "",
                             alignment: .outerBottomTrailing,
-                            .padding(.zero)
+                            traits: .padding(.zero)
                         )
                     }
                     .frame(length: length, along: axis)
