@@ -595,21 +595,21 @@ private struct PreviewContent {
     Rectangle()
     .fill(.gray.gradient.quaternary)
     .frame(size: [40, 100])
-    .floatingCaption("Tall Rectangle", .height)
+    .floatingCaption("Tall Rectangle", traits: .height)
 
     Rectangle()
     .fill(.gray.gradient.quaternary)
     .frame(size: [150, 30])
-    .floatingCaption(.width, .colorStyle(.indigo), .strokeStyle(.dividerDash()))
+    .floatingCaption(color: .indigo, traits: .width, .strokeStyle(.dividerDash()))
     .floatingCaption("No Caption", alignment: .outerTrailing)
 
     Rectangle()
     .fill(.gray.gradient.quaternary)
     .frame(size: [200, 100])
     .floatingCaption("Default Padding\n(no trait)", alignment: .innerLeading)
-    .floatingCaption("Zero Padding",   alignment: .trailing,       .zeroPadding)
-    .floatingCaption("10 Padding",     alignment: .bottomLeading,  .padding(10))
-    .floatingCaption("System Padding", alignment: .bottomTrailing, .systemPadding)
+    .floatingCaption("Zero Padding",   alignment: .trailing,       traits: .zeroPadding)
+    .floatingCaption("10 Padding",     alignment: .bottomLeading,  traits: .padding(10))
+    .floatingCaption("System Padding", alignment: .bottomTrailing, traits: .systemPadding)
 
     RoundedRectangle(cornerRadius: 20)
     .fill(.gray.gradient.tertiary)
@@ -617,7 +617,7 @@ private struct PreviewContent {
     .floatingCaption(verbatim:"_verbatim_", alignment: .center)
     .floatingCaption(
         "Outer", alignment: .outerBottom,
-        .size, .borderWidth(3),
+        traits: .size, .borderWidth(3),
         .captionStyle(.indigo), .borderStyle(.indigo.tertiary)
     )
 }
@@ -631,41 +631,41 @@ private struct PreviewContent {
 
     rectangle.floatingCaption(
         "Default", alignment: .outerTrailing,
-        .colorStyle(.indigo)
+        color: .indigo
     )
 
     DashedDivider()
 
     rectangle.floatingCaption(
         "Short Dash", alignment: .outerTrailing,
-        .colorStyle(.indigo),
-        .shortDashBorder
+        color: .indigo,
+        traits: .shortDashBorder
     )
 
     rectangle.floatingCaption(
         "Regular Dash", alignment: .outerTrailing,
-        .colorStyle(.indigo),
-        .dashBorder
+        color: .indigo,
+        traits: .dashBorder
     )
 
     DashedDivider()
 
     rectangle.floatingCaption(
         "Divider Dash", alignment: .outerTrailing,
-        .colorStyle(.indigo),
-        .dividerDashBorder(1)
+        color: .indigo,
+        traits: .dividerDashBorder(1)
     )
 
     rectangle.floatingCaption(
         "Divider Dash 2", alignment: .outerTrailing,
-        .colorStyle(.indigo),
-        .dividerDashBorder(2)
+        color: .indigo,
+        traits: .dividerDashBorder(2)
     )
 
     rectangle.floatingCaption(
         "Divider Dash 4", alignment: .outerTrailing,
-        .colorStyle(.indigo),
-        .dividerDashBorder(4)
+        color: .indigo,
+        traits: .dividerDashBorder(4)
     )
 
 }
@@ -697,7 +697,7 @@ private struct PreviewContent {
             .floatingCaption(
                 verbatim: alignment.multilineName,
                 alignment: alignment,
-                .rotation(rotation),
+                traits: .rotation(rotation),
                 .borderStyle(borderStyle),
                 .borderWidth(borderWidth)
             )
