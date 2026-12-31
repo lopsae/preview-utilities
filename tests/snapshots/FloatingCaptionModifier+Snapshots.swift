@@ -289,7 +289,7 @@ struct FloatingCaptionModifierSnapshots {
             .floatingCaption(color: .teal, traits: .height, .colorStyle(.orange))
         }
 
-        Snapshots.assertView("specific", spacing: 10) {
+        Snapshots.assertView("specific", size: [200, 240], spacing: 10) {
             TestViews.quinaryGrayRect(size: rectSize)
             .floatingCaption("No Override", color: .teal)
             TestViews.quinaryGrayRect(size: rectSize)
@@ -298,6 +298,8 @@ struct FloatingCaptionModifierSnapshots {
             .floatingCaption("Only Caption", color: .teal, traits: .captionStyle(.orange))
             TestViews.quinaryGrayRect(size: rectSize)
             .floatingCaption("Both Styles", color: .teal, traits: .captionStyle(.orange), .borderStyle(.yellow))
+            TestViews.quinaryGrayRect(size: rectSize)
+            .floatingCaption("Style Trait", color: .teal, traits: .style(.orange))
         }
     }
 
