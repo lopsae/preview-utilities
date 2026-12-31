@@ -229,7 +229,7 @@ struct FloatingCaptionModifierSnapshots {
             .border(.gray.quinary)
 
             TestViews.quinaryGraySquare(length: .zero)
-            .floatingCaption("Caption", alignment: .leading, traits: .colorStyle(.teal))
+            .floatingCaption("Caption", alignment: .leading, color: .teal)
             .padding(10)
             .border(.gray.quinary)
         }
@@ -238,21 +238,28 @@ struct FloatingCaptionModifierSnapshots {
         Snapshots.assertView("square") {
             VStack(items: [CGFloat(0.5), 1, 2, 4], spacing: 10) { length in
                 TestViews.quinaryGraySquare(length: length)
-                .floatingCaption("Caption", alignment: .outerTrailing, traits: .colorStyle(.teal))
+                .floatingCaption("Caption", alignment: .outerTrailing, color: .teal)
             }
         }
 
-        Snapshots.assertView("wide") {
-            VStack(items: [CGFloat(0.5), 1, 2, 4, 8], spacing: 20) { height in
+        Snapshots.assertView("wide", size: [200, 250], layout: .vStack, spacing: 30) {
+            ForEach(hashing: [.zero, 0.5, 1, 2, 4, 8]) { height in
                 TestViews.quinaryGrayRect(size: [120, height])
-                .floatingCaption(traits: .borderStyle(.teal))
+                .floatingCaption(
+                    alignment: .outerBottomTrailing,
+                    traits: .borderStyle(.teal), .height
+                )
             }
         }
 
-        Snapshots.assertView("tall", layout: .hStack, spacing: 20) {
-            ForEach(hashing: [CGFloat(0.5), 1, 2, 4, 8]) { width in
+        Snapshots.assertView("tall", size: [250, 200], layout: .hStack, spacing: 30) {
+            ForEach(hashing: [.zero, 0.5, 1, 2, 4, 8]) { width in
                 TestViews.quinaryGrayRect(size: [width, 120])
-                .floatingCaption(traits: .borderStyle(.teal))
+                .floatingCaption(
+                    alignment: .outerTrailingTop,
+                    traits: .borderStyle(.teal), .width,
+                    .rotation(.upward)
+                )
             }
         }
     }
