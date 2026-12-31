@@ -449,7 +449,7 @@ private struct PreviewContent {
 
 #Preview("Default", traits: .paddingSpacing, .headerFooter, PreviewContent.layout) {
     PreviewContent.single
-    .floatingCaption("All Horizontal", .alignment(.outerLeading))
+    .floatingCaption("All Horizontal", alignment: .outerLeading)
     .debugAlignmentGuide(horizontal: .leading)
     .debugAlignmentGuide(horizontal: .center)
     .debugAlignmentGuide(horizontal: .trailing)
@@ -457,7 +457,7 @@ private struct PreviewContent {
     DashedDivider()
 
     PreviewContent.multi
-    .floatingCaption("All Vertical", .alignment(.outerLeading))
+    .floatingCaption("All Vertical", alignment: .outerLeading)
     .debugAlignmentGuide(vertical: .top)
     .debugAlignmentGuide(vertical: .firstTextBaseline)
     .debugAlignmentGuide(vertical: .verticalCenter)
@@ -468,7 +468,7 @@ private struct PreviewContent {
 
 #Preview("Horizontal", traits: .spacing(50), .headerFooter, PreviewContent.layout) {
     PreviewContent.square
-    .floatingCaption("Fixed", .alignment(.outerLeading))
+    .floatingCaption("Fixed", alignment: .outerLeading)
     .edgeGraticule(spacing: 25)
     .debugAlignmentGuide(horizontal: .leading,  .fixedLength(50))
     .debugAlignmentGuide(horizontal: .center,   .fixedLength(50), .anchor(.firstTextBaseline))
@@ -477,7 +477,7 @@ private struct PreviewContent {
     DashedDivider()
 
     PreviewContent.single
-    .floatingCaption("Extended", .alignment(.outerLeading))
+    .floatingCaption("Extended", alignment: .outerLeading)
     .edgeGraticule(spacing: 20, .inset(.bottom, count: 2), .outset(.top, count: 2))
     .debugAlignmentGuide(horizontal: .leading,  .extendedLength(40),  .anchor(.bottom))
     .debugAlignmentGuide(horizontal: .center,   .extendedLength(-40), .anchor(.top))
@@ -486,7 +486,7 @@ private struct PreviewContent {
     DashedDivider()
 
     PreviewContent.square
-    .floatingCaption("Scaled", .alignment(.outerLeading))
+    .floatingCaption("Scaled", alignment: .outerLeading)
     .edgeGraticule(spacing: 20, .outset(.vertical, count: 2))
     .debugAlignmentGuide(horizontal: .leading,  .scaledLength(1.2), .anchor(.firstTextBaseline))
     .debugAlignmentGuide(horizontal: .center,   .scaledLength(0.6), )
@@ -496,7 +496,7 @@ private struct PreviewContent {
 
 #Preview("Vertical", traits: .spacing(30), .headerFooter, PreviewContent.layout) {
     PreviewContent.multi
-    .floatingCaption("Fixed", .alignment(.outerLeadingTop))
+    .floatingCaption("Fixed", alignment: .outerLeadingTop)
     .edgeGraticule(
         spacing: 20,
         .straddle(.horizontal, count: 2)
@@ -510,7 +510,7 @@ private struct PreviewContent {
     DashedDivider()
 
     PreviewContent.multi
-    .floatingCaption("Extended", .alignment(.outerLeadingTop))
+    .floatingCaption("Extended", alignment: .outerLeadingTop)
     .edgeGraticule(
         spacing: 20,
         .straddle(.horizontal, count: 2)
@@ -524,7 +524,7 @@ private struct PreviewContent {
     DashedDivider()
 
     PreviewContent.multi
-    .floatingCaption("Scaled", .alignment(.outerLeadingTop))
+    .floatingCaption("Scaled", alignment: .outerLeadingTop)
     .edgeGraticule(
         spacing: 24,
         .inset(.horizontal, count: 2),
@@ -540,7 +540,7 @@ private struct PreviewContent {
 
 #Preview("Offset", traits: .spacing(30), .headerFooter, PreviewContent.layout) {
     PreviewContent.single
-    .floatingCaption("Horizontal", .alignment(.outerLeading))
+    .floatingCaption("Horizontal", alignment: .outerLeading)
     .edgeGraticule(spacing: 20)
 
     .debugAlignmentGuide(horizontal: .leading, .style(.indigo.secondary))
@@ -554,7 +554,7 @@ private struct PreviewContent {
     DashedDivider()
 
     PreviewContent.single
-    .floatingCaption("Vertical", .alignment(.outerLeading))
+    .floatingCaption("Vertical", alignment: .outerLeading)
     .edgeGraticule(spacing: 20)
 
     .debugAlignmentGuide(vertical: .top, .style(.indigo.secondary))

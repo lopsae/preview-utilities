@@ -184,7 +184,7 @@ extension View {
 }
 
 
-// MARK: - PreviewContent
+// MARK: - Previews
 
 
 @MainActor
@@ -196,9 +196,7 @@ private struct PreviewContent {
 
 
 
-// MARK: - Previews
-
-
+// MARK: - Horizontal Inset/Outset
 #Preview("Horizontal Inset/Outset", traits: .fixedHeader, PreviewContent.layout) {
     @Previewable @State var padding: CGFloat = 16
 
@@ -237,7 +235,7 @@ private struct PreviewContent {
             .debugAlignmentGuide(horizontal: .trailing, guideMarker)
             .alignmentGuide(.leading, moveTo: .trailing, outsetBy: padding)
     }
-    .floatingCaption("Leading Aligned", .colorStyle(.mint), .alignment(.outerTopTrailing))
+    .floatingCaption("Leading Aligned", alignment: .outerTopTrailing, color: .mint)
 
     DashedDivider()
         .frame(height: 40)
@@ -268,7 +266,7 @@ private struct PreviewContent {
             .debugAlignmentGuide(horizontal: .leading, guideMarker)
             .alignmentGuide(.trailing, moveTo: .leading, outsetBy: padding)
     }
-    .floatingCaption("Trailing Aligned", .colorStyle(.mint), .alignment(.outerTopTrailing))
+    .floatingCaption("Trailing Aligned", alignment: .outerTopTrailing, color: .mint)
 }
 
 
@@ -277,7 +275,7 @@ private struct PreviewContent {
         Rectangle()
         .fill(.gray)
         .frame(width: 20, height: 50)
-        .floatingCaption("Offset", .alignment(.outerBottomLeading), .zeroPadding)
+        .floatingCaption("Offset", alignment: .outerBottomLeading, traits: .zeroPadding)
         // Negative value subtracts to the top alignment pushing it farther from the view,
         // view appears pushed inwardly, thus insetting the view.
         .alignmentGuide(.top, offsetBy: -40)
@@ -286,14 +284,14 @@ private struct PreviewContent {
         Rectangle()
         .fill(.gray)
         .frame(width: 20, height: 50)
-        .floatingCaption("Inset", .alignment(.outerBottomLeading), .zeroPadding)
+        .floatingCaption("Inset", alignment: .outerBottomLeading, traits: .zeroPadding)
         .alignmentGuide(.top, insetBy: 20)
         .debugAlignmentGuide(vertical: .top)
 
         Rectangle()
         .fill(.gray)
         .frame(width: 20, height: 50)
-        .floatingCaption("Inset to Center", .alignment(.outerBottomLeading), .zeroPadding)
+        .floatingCaption("Inset to Center", alignment: .outerBottomLeading, traits: .zeroPadding)
         .debugAlignmentGuide(vertical: .center, .style(.indigo.secondary))
         .alignmentGuide(.top, moveTo: .center, insetBy: 10)
         .debugAlignmentGuide(vertical: .top)
@@ -304,18 +302,18 @@ private struct PreviewContent {
         Rectangle()
         .fill(.gray)
         .frame(width: 20, height: 50)
-        .floatingCaption("Outset", .alignment(.outerBottomTrailing))
+        .floatingCaption("Outset", alignment: .outerBottomTrailing)
         .alignmentGuide(.top, outsetBy: 20)
         .debugAlignmentGuide(vertical: .top)
     }
-    .floatingCaption("Top Aligned HStack", .alignment(.outerTopTrailing), .colorStyle(.green))
+    .floatingCaption("Top Aligned HStack", alignment: .outerTopTrailing, color: .green)
     .padding()
 
     HStack(alignment: .bottom){
         Rectangle()
         .fill(.gray)
         .frame(width: 20, height: 50)
-        .floatingCaption("Offset", .alignment(.outerTopLeading), .zeroPadding)
+        .floatingCaption("Offset", alignment: .outerTopLeading, traits: .zeroPadding)
         // Positive value adds to the bottom alignment pushing it farther from the view,
         // view appears pushed inwardly, thus insetting the view.
         .alignmentGuide(.bottom, offsetBy: 40)
@@ -324,14 +322,14 @@ private struct PreviewContent {
         Rectangle()
         .fill(.gray)
         .frame(width: 20, height: 50)
-        .floatingCaption("Inset", .alignment(.outerTopLeading), .zeroPadding)
+        .floatingCaption("Inset", alignment: .outerTopLeading, traits: .zeroPadding)
         .alignmentGuide(.bottom, insetBy: 20)
         .debugAlignmentGuide(vertical: .bottom)
 
         Rectangle()
         .fill(.gray)
         .frame(width: 20, height: 50)
-        .floatingCaption("Inset to Center", .alignment(.outerTopLeading), .zeroPadding)
+        .floatingCaption("Inset to Center", alignment: .outerTopLeading, traits: .zeroPadding)
         .debugAlignmentGuide(vertical: .center, .style(.indigo.secondary))
         .alignmentGuide(.bottom, moveTo: .center, insetBy: 10)
         .debugAlignmentGuide(vertical: .bottom)
@@ -342,19 +340,19 @@ private struct PreviewContent {
         Rectangle()
         .fill(.gray)
         .frame(width: 20, height: 50)
-        .floatingCaption("Outset", .alignment(.outerTopTrailing))
+        .floatingCaption("Outset", alignment: .outerTopTrailing)
         .alignmentGuide(.bottom, outsetBy: 20)
         .debugAlignmentGuide(vertical: .bottom)
     }
-    .floatingCaption("Bottom Aligned HStack", .alignment(.outerTopTrailing), .colorStyle(.green))
+    .floatingCaption("Bottom Aligned HStack", alignment: .outerTopTrailing, color: .green)
     .padding()
 
     ZStack(alignment: .bottom) {
         CaptionedRectangle("Fixed\nContent", color: .gray, frame: [100, 100])
     } // ZStack
-    .floatingCaption("ZStack", .alignment(.outerTop), .colorStyle(.purple))
+    .floatingCaption("ZStack", alignment: .outerTop, color: .purple)
     .alignmentGuide(.bottom, outsetBy: 20)
     .debugAlignmentGuide(vertical: .bottom, .lineWidth(8))
     .frame(squareOf: 150, alignment: .bottom)
-    .floatingCaption("Bottom Aligned Frame", .alignment(.outerTop), .colorStyle(.teal))
+    .floatingCaption("Bottom Aligned Frame", alignment: .outerTop, color: .teal)
 }
