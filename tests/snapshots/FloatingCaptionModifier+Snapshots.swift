@@ -24,10 +24,8 @@ struct FloatingCaptionModifierSnapshots {
         Snapshots.assertView("default", spacing: 10, colorSchemes: .all) {
             TestViews.quinaryGrayRect(size: rectSize)
             .floatingCaption("Floating Caption")
-
             TestViews.quinaryGrayRect(size: rectSize)
             .floatingCaption("_Formatted_ `Caption`")
-
             TestViews.quinaryGrayRect(size: rectSize)
             .floatingCaption(verbatim: "_Verbatim_ Caption")
         }
@@ -35,20 +33,26 @@ struct FloatingCaptionModifierSnapshots {
         Snapshots.assertView("noCaptions", spacing: 10, colorSchemes: .all) {
             TestViews.quinaryGrayRect(size: rectSize)
             .floatingCaption()
-
             TestViews.quinaryGrayRect(size: rectSize)
             .floatingCaption(traits: .size)
-
             TestViews.quinaryGrayRect(size: rectSize)
             .floatingCaption(traits: .captionStyle(.orange), .borderStyle(.teal))
         }
 
         Snapshots.assertView("styles", spacing: 10, colorSchemes: .all) {
             TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("Styled Caption", traits: .captionStyle(.orange), .borderStyle(.teal))
-
+            .floatingCaption("Styled Border", traits: .borderStyle(.teal))
             TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("Color Caption", traits: .colorStyle(.teal))
+            .floatingCaption("Styled Caption", traits: .captionStyle(.orange))
+            TestViews.quinaryGrayRect(size: rectSize)
+            .floatingCaption("Styled Both", traits: .captionStyle(.orange), .borderStyle(.teal))
+        }
+
+        Snapshots.assertView("color", spacing: 10, colorSchemes: .all) {
+            TestViews.quinaryGrayRect(size: rectSize)
+            .floatingCaption("Color Param", color: .teal)
+            TestViews.quinaryGrayRect(size: rectSize)
+            .floatingCaption("Color Trait", traits: .colorStyle(.orange))
         }
     }
 
