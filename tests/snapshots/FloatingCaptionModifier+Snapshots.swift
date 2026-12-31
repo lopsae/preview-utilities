@@ -11,10 +11,6 @@ import SwiftUI
 import Testing
 
 
-// FIXME: Test color param.
-// FIXME: Test color in traits.
-// FIXME: Test color trait override.
-
 @MainActor
 @Suite(.snapshotTesting)
 struct FloatingCaptionModifierSnapshots {
@@ -275,7 +271,33 @@ struct FloatingCaptionModifierSnapshots {
             .floatingCaption(verbatim: "Verbatim", alignment: .outerTrailing, traits: .alignment(.leading))
 
             TestViews.quinaryGrayRect(size: rectSize)
-                .floatingCaption(alignment: .outerTrailing, traits: .height, .alignment(.leading))
+            .floatingCaption(alignment: .outerTrailing, traits: .height, .alignment(.leading))
+        }
+    }
+
+
+    @Test func colorOverride() {
+        let rectSize: CGSize = [120, 30]
+        Snapshots.assertView("default", spacing: 10) {
+            TestViews.quinaryGrayRect(size: rectSize)
+            .floatingCaption("No Override", color: .teal)
+            TestViews.quinaryGrayRect(size: rectSize)
+            .floatingCaption("LocalizedKey", color: .teal, traits: .colorStyle(.orange))
+            TestViews.quinaryGrayRect(size: rectSize)
+            .floatingCaption(verbatim: "Verbatim", color: .teal, traits: .colorStyle(.orange))
+            TestViews.quinaryGrayRect(size: rectSize)
+            .floatingCaption(color: .teal, traits: .height, .colorStyle(.orange))
+        }
+
+        Snapshots.assertView("specific", spacing: 10) {
+            TestViews.quinaryGrayRect(size: rectSize)
+            .floatingCaption("No Override", color: .teal)
+            TestViews.quinaryGrayRect(size: rectSize)
+            .floatingCaption("Only Border", color: .teal, traits: .borderStyle(.orange))
+            TestViews.quinaryGrayRect(size: rectSize)
+            .floatingCaption("Only Caption", color: .teal, traits: .captionStyle(.orange))
+            TestViews.quinaryGrayRect(size: rectSize)
+            .floatingCaption("Both Styles", color: .teal, traits: .captionStyle(.orange), .borderStyle(.yellow))
         }
     }
 
