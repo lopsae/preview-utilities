@@ -100,8 +100,9 @@ private struct PreviewContent {
     }
     .frame(squareOf: 100)
     .floatingCaption(
-        "ToLe GeoRead\nView Frame", alignment: .outerLeadingBottom,
-        .colorStyle(.purple), .rotation(.upward), .dividerDashBorder(2)
+        "ToLe GeoRead\nView Frame",
+        alignment: .outerLeadingBottom, color: .purple,
+        traits: .rotation(.upward), .dividerDashBorder(2)
     )
 
     GeometryReader(alignment: .bottomTrailing) { geometry in
@@ -110,8 +111,9 @@ private struct PreviewContent {
     }
     .frame(squareOf: 100)
     .floatingCaption(
-        "BoTr GeoRead\nView Frame", alignment: .outerLeadingBottom,
-        .colorStyle(.purple), .rotation(.upward), .dividerDashBorder(2)
+        "BoTr GeoRead\nView Frame",
+        alignment: .outerLeadingBottom, color: .purple,
+        traits: .rotation(.upward), .dividerDashBorder(2)
     )
 
     GeometryReader(alignment: .center) { geometry in
@@ -120,8 +122,9 @@ private struct PreviewContent {
     }
     .frame(squareOf: 100)
     .floatingCaption(
-        "Center GeoRead\nView Frame", alignment: .outerLeadingBottom,
-        .colorStyle(.purple), .rotation(.upward), .dividerDashBorder(2)
+        "Center GeoRead\nView Frame",
+        alignment: .outerLeadingBottom, color: .purple,
+        traits: .rotation(.upward), .dividerDashBorder(2)
     )
 }
 

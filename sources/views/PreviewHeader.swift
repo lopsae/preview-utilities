@@ -116,20 +116,26 @@ private struct PreviewContent {
     PreviewHeader(enableTopPadding: PreviewContent.platformEnableTopPadding, flexibleHeight: false)
         .floatingCaption(
             "Platform padding: **`\(PreviewContent.platformEnableTopPadding.description)`**",
-            .alignment(.inner(.bottomLeading)),
-            .padding(22))
+            alignment: .bottomLeading,
+            traits: .padding(22))
         .debugGeometry(.bordersWidth(2))
 
     VisibleSpacer()
 
     PreviewHeader(enableTopPadding: false, flexibleHeight: false)
-        .floatingCaption("**Disabled** padding", .alignment(.inner(.bottomLeading)), .padding(22))
+        .floatingCaption(
+            "**Disabled** padding",
+            alignment: .bottomLeading,
+            traits: .padding(22))
         .debugGeometry(.bordersWidth(2))
 
     VisibleSpacer()
 
     PreviewHeader(enableTopPadding: true, flexibleHeight: false)
-        .floatingCaption("**Enabled** padding", .alignment(.inner(.bottomLeading)), .padding(22))
+        .floatingCaption(
+            "**Enabled** padding",
+            alignment: .bottomLeading,
+            traits: .padding(22))
         .debugGeometry(.bordersWidth(2))
 
     VisibleSpacer()

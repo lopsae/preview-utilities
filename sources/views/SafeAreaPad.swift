@@ -272,7 +272,7 @@ private struct PreviewContent {
         ConcentricBackground(fill: .orange.tertiary, padding: 8)
         .ignoresSafeArea()
     }
-    .floatingCaption("SizingView", .alignment(.outerBottomTrailing), .colorStyle(.orange))
+    .floatingCaption("SizingView", alignment: .outerBottomTrailing, color: .orange)
 
     VisibleSpacer()
 
@@ -281,7 +281,7 @@ private struct PreviewContent {
         ConcentricBackground(fill: .orange.tertiary, padding: 8)
         .ignoresSafeArea()
     }
-    .floatingCaption("SizingView", .alignment(.outerBottomTrailing), .colorStyle(.orange))
+    .floatingCaption("SizingView", alignment: .outerBottomTrailing, color: .orange)
 
     VisibleSpacer()
 
@@ -290,5 +290,5 @@ private struct PreviewContent {
         ConcentricBackground(fill: .orange.tertiary, padding: 8)
         .ignoresSafeArea()
     }
-    .floatingCaption("SizingView", .alignment(.outerTopTrailing), .colorStyle(.orange))
+    .floatingCaption("SizingView", alignment: .outerTopTrailing, color: .orange)
 }

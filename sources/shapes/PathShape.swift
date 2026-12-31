@@ -95,7 +95,7 @@ extension View {
     }
     .stroke(.orange, lineWidth: 2)
     .frame(squareOf: 100)
-    .floatingCaption("Path Provider", alignment: .outerBottomTrailing, .colorStyle(.yellow))
+    .floatingCaption("Path Provider", alignment: .outerBottomTrailing, color: .yellow)
 
     DashedDivider()
 
@@ -104,7 +104,7 @@ extension View {
     }
     .stroke(.orange, lineWidth: 2)
     .frame(squareOf: 100)
-    .floatingCaption("Path Mutator", alignment: .outerBottomTrailing, .colorStyle(.yellow))
+    .floatingCaption("Path Mutator", alignment: .outerBottomTrailing, color: .yellow)
 
     DashedDivider()
 
@@ -116,5 +116,5 @@ extension View {
         Paths.arrow(tip: rect.centerPoint, towards: .leading, size: .square(of: 40))
         .add(to: &path)
     }
-    .floatingCaption("overlayPath", alignment: .outerBottomTrailing, .colorStyle(.yellow))
+    .floatingCaption("overlayPath", alignment: .outerBottomTrailing, color: .yellow)
 }

@@ -127,13 +127,19 @@ private struct PreviewContent {
     VisibleSpacer()
 
     PreviewFooter(enableBottomPadding: true, flexibleHeight: false)
-    .floatingCaption("**Enabled** padding", .alignment(.inner(.topLeading)), .padding(25))
+    .floatingCaption(
+        "**Enabled** padding",
+        alignment: .topLeading,
+        traits: .padding(25))
     .debugGeometry(.bordersWidth(2))
 
     VisibleSpacer()
 
     PreviewFooter(enableBottomPadding: false, flexibleHeight: false)
-    .floatingCaption("**Disabled** padding", .alignment(.inner(.topLeading)), .padding(25))
+    .floatingCaption(
+        "**Disabled** padding",
+        alignment: .topLeading,
+        traits: .padding(25))
     .debugGeometry(.bordersWidth(2))
 
     VisibleSpacer()
@@ -141,8 +147,8 @@ private struct PreviewContent {
     PreviewFooter(enableBottomPadding: PreviewContent.platformEnableBottomPadding, flexibleHeight: false)
     .floatingCaption(
         "Platform padding: **`\(PreviewContent.platformEnableBottomPadding.description)`**",
-        .alignment(.inner(.topLeading)),
-        .padding(25))
+        alignment: .topLeading,
+        traits: .padding(25))
     .debugGeometry(.bordersWidth(2))
 }
 
