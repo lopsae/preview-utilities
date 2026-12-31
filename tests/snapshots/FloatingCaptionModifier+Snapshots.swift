@@ -69,11 +69,12 @@ struct FloatingCaptionModifierSnapshots {
         Snapshots.assertView("defaultBorder") {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
+                let borderStyle: AnyShapeStyle = .if(alignment == .bottomTrailing, then: .teal, else: .clear)
                 ClearRectangle()
                 .floatingCaption(
                     verbatim: alignment.abbreviatedName,
                     alignment: alignment,
-                    traits: .borderStyle(.teal)
+                    traits: .borderStyle(borderStyle)
                 )
             }
         }
@@ -81,11 +82,12 @@ struct FloatingCaptionModifierSnapshots {
         Snapshots.assertView("hairlineBorder") {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
+                let borderStyle: AnyShapeStyle = .if(alignment == .bottomTrailing, then: .teal, else: .clear)
                 ClearRectangle()
                 .floatingCaption(
                     verbatim: alignment.abbreviatedName,
                     alignment: alignment,
-                    traits: .borderStyle(.teal),
+                    traits: .borderStyle(borderStyle),
                     .borderWidth(1)
                 )
             }
@@ -94,11 +96,12 @@ struct FloatingCaptionModifierSnapshots {
         Snapshots.assertView("thickBorder") {
             TestViews.quinaryGraySquare()
             .overlayFloatingAlignments { alignment in
+                let borderStyle: AnyShapeStyle = .if(alignment == .bottomTrailing, then: .teal, else: .clear)
                 ClearRectangle()
                 .floatingCaption(
                     verbatim: alignment.abbreviatedName,
                     alignment: alignment,
-                    traits: .borderStyle(.teal),
+                    traits: .borderStyle(borderStyle),
                     .borderWidth(10)
                 )
             }
@@ -184,26 +187,26 @@ struct FloatingCaptionModifierSnapshots {
 
     @Test func geometry() {
         let rectSize: CGSize = [120, 40]
-        Snapshots.assertView("all", spacing: 10) {
-            TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("Caption", traits: .size)
-
-            TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("Caption", traits: .width)
-
-            TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("Caption", traits: .height)
+        let traits: [FloatingCaptionModifier.Trait] = [.size, .width, .height]
+        Snapshots.assertView("all") {
+            VStack(traits.enumerated(), id: \.offset, spacing: 10) { offset, trait in
+                TestViews.quinaryGrayRect(size: rectSize)
+                .floatingCaption("Caption", traits: trait)
+            }
         }
 
-        Snapshots.assertView("aligned", spacing: 10) {
-            TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("Caption", alignment: .leading, traits: .size)
+        Snapshots.assertView("withAlignment") {
+            VStack(traits.enumerated(), id: \.offset, spacing: 10) { offset, trait in
+                TestViews.quinaryGrayRect(size: rectSize)
+                .floatingCaption("Caption", alignment: .leading, traits: trait)
+            }
+        }
 
-            TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("Caption", alignment: .leading, traits: .width)
-
-            TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("Caption", alignment: .leading, traits: .height)
+        Snapshots.assertView("withColor") {
+            VStack(traits.enumerated(), id: \.offset, spacing: 10) { offset, trait in
+                TestViews.quinaryGrayRect(size: rectSize)
+                .floatingCaption("Caption", color: .teal, traits: trait)
+            }
         }
     }
 
