@@ -363,17 +363,18 @@ private struct PreviewContent {
     .font(.title)
     .textRenderer(HighlightTextRenderer.dashedCapsule(debugRuns:.all))
     .frame(width: fixedWidth)
-    .floatingCaption("Title Font", .colorStyle(.orange), .alignment(.outerBottomTrailing))
+    .floatingCaption("Title Font", alignment: .outerBottomTrailing, color: .orange)
     .padding(.bottom)
 
     Text("Layout  \(capsuleImage)\(capsuleText)  Body")
         .textRenderer(HighlightTextRenderer.dashedCapsule())
     .frame(width: fixedWidth)
-    .floatingCaption("Body Font", .colorStyle(.orange), .alignment(.outerBottomTrailing))
+    .floatingCaption("Body Font", alignment: .outerBottomTrailing, color: .orange)
     .padding(.bottom)
 }
 
 
+// MARK: Interpolation
 #Preview("Interpolation", traits: .fixedHeaderFooter, PreviewContent.layout) {
     @Previewable @State var fixedWidth: Double = 400
 
@@ -384,7 +385,7 @@ private struct PreviewContent {
     Text("Interpolation \(highlight: "ladybug", label: "Ladybug Image") after interpolation.")
     .textRenderer(HighlightTextRenderer.dashedCapsule(style: .teal))
     .frame(width: fixedWidth)
-    .floatingCaption("Non-Breaking", .colorStyle(.orange), .alignment(.outerBottomTrailing))
+    .floatingCaption("Non-Breaking", alignment: .outerBottomTrailing, color: .orange)
     .padding(.bottom)
 
     DashedDivider()
@@ -392,7 +393,7 @@ private struct PreviewContent {
     Text("Interpolation \(highlight: "ladybug", label: "Multiple breaking words", breaking: true) after.")
         .textRenderer(HighlightTextRenderer.dashedCapsule(style: .teal))
     .frame(width: fixedWidth)
-    .floatingCaption("Breaking", .colorStyle(.orange), .alignment(.outerBottomTrailing))
+    .floatingCaption("Breaking", alignment: .outerBottomTrailing, color: .orange)
     .padding(.bottom)
 
     DashedDivider()
@@ -400,7 +401,7 @@ private struct PreviewContent {
     Text("\(highlight: "rectangle.portrait.and.arrow.right", label: "Starting") interpolation at ends \(highlight: "arrowtriangle.left.square", label: "Ending").")
     .textRenderer(HighlightTextRenderer.dashedCapsule(style: .teal))
     .frame(width: fixedWidth)
-    .floatingCaption("Start and End", .colorStyle(.orange), .alignment(.outerBottomTrailing))
+    .floatingCaption("Start and End", alignment: .outerBottomTrailing, color: .orange)
     .padding(.bottom)
 
     DashedDivider()
@@ -409,7 +410,7 @@ private struct PreviewContent {
     .font(.title)
     .textRenderer(HighlightTextRenderer.dashedCapsule(style: .teal))
     .frame(width: fixedWidth)
-    .floatingCaption("Title", .colorStyle(.orange), .alignment(.outerBottomTrailing))
+    .floatingCaption("Title", alignment: .outerBottomTrailing, color: .orange)
     .padding(.bottom)
 
     DashedDivider()
@@ -419,6 +420,7 @@ private struct PreviewContent {
 }
 
 
+// MARK: Styling
 #Preview("Styling", traits: .fixedHeaderFooter, PreviewContent.layout) {
     @Previewable @State var fixedWidth: Double = 400
 
@@ -429,7 +431,7 @@ private struct PreviewContent {
     Text("No style \(highlight: "ladybug", label: "Styled Highlight", style: .orange).")
     .textRenderer(HighlightTextRenderer.dashedCapsule(style: .teal))
     .frame(width: fixedWidth)
-    .floatingCaption("Styled Highlight", .colorStyle(.orange), .alignment(.outerBottomTrailing))
+    .floatingCaption("Styled Highlight", alignment: .outerBottomTrailing, color: .orange)
     .padding(.vertical)
 
     DashedDivider()
@@ -438,7 +440,7 @@ private struct PreviewContent {
     .foregroundStyle(.orange)
     .textRenderer(HighlightTextRenderer.dashedCapsule(style: .teal))
     .frame(width: fixedWidth)
-    .floatingCaption("Start and End", .colorStyle(.orange), .alignment(.outerBottomTrailing))
+    .floatingCaption("Start and End", alignment: .outerBottomTrailing, color: .orange)
     .padding(.vertical)
 
     DashedDivider()

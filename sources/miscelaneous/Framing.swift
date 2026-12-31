@@ -184,19 +184,19 @@ extension View {
         .fill(.yellow)
         .frame(framing: .width(40))
         .frame(width: 100, height: 100)
-        .floatingCaption("Fixed Width", alignment: .outerBottomTrailing, .colorStyle(.brown))
+        .floatingCaption("Fixed Width", alignment: .outerBottomTrailing, color: .brown)
 
         Rectangle()
         .fill(.yellow)
         .frame(framing: .height(40))
         .frame(width: 100, height: 100)
-        .floatingCaption("Fixed Height", alignment: .outerBottomTrailing, .colorStyle(.brown))
+        .floatingCaption("Fixed Height", alignment: .outerBottomTrailing, color: .brown)
 
         Rectangle()
         .fill(.yellow)
         .frame(framing: .unconstrained)
         .frame(width: 100, height: 100)
-        .floatingCaption("Unconstrained", alignment: .outerBottomTrailing, .colorStyle(.brown))
+        .floatingCaption("Unconstrained", alignment: .outerBottomTrailing, color: .brown)
     }
 
     HStack {
@@ -204,19 +204,19 @@ extension View {
         .border(.yellow.secondary)
         .frame(framing: .width(40))
         .frame(width: 100, height: 100)
-        .floatingCaption("Fixed Width", alignment: .outerBottomTrailing, .colorStyle(.brown))
+        .floatingCaption("Fixed Width", alignment: .outerBottomTrailing, color: .brown)
 
         Text(Strings.sphinxOfBlackQuartz.capitalized)
         .border(.yellow.secondary)
         .frame(framing: .height(40))
         .frame(width: 100, height: 100)
-        .floatingCaption("Fixed Height", alignment: .outerBottomTrailing, .colorStyle(.brown))
+        .floatingCaption("Fixed Height", alignment: .outerBottomTrailing, color: .brown)
 
         Text(Strings.sphinxOfBlackQuartz.capitalized)
         .border(.yellow.secondary)
         .frame(framing: .unconstrained)
         .frame(width: 100, height: 100)
-        .floatingCaption("Unconstrained", alignment: .outerBottomTrailing, .colorStyle(.brown))
+        .floatingCaption("Unconstrained", alignment: .outerBottomTrailing, color: .brown)
     }
 
     Text("Sphinx of Black Quartz")
@@ -224,19 +224,19 @@ extension View {
     .frame(framing: .expandingWidth)
     .border(.orange)
     .frame(width: 300, height: 100)
-    .floatingCaption("Expanding Width", alignment: .outerBottomTrailing, .colorStyle(.brown))
+    .floatingCaption("Expanding Width", alignment: .outerBottomTrailing, color: .brown)
 
     Text("Sphinx of Black Quartz")
     .border(.yellow.secondary)
     .frame(framing: .expandingHeight)
     .border(.orange)
     .frame(width: 300, height: 100)
-    .floatingCaption("Expanding Height", alignment: .outerBottomTrailing, .colorStyle(.brown))
+    .floatingCaption("Expanding Height", alignment: .outerBottomTrailing, color: .brown)
 
     Text("Sphinx of Black Quartz")
     .border(.yellow.secondary)
     .frame(framing: .expanding)
     .border(.orange)
     .frame(width: 300, height: 100)
-    .floatingCaption("Expanding Size", alignment: .outerBottomTrailing, .colorStyle(.brown))
+    .floatingCaption("Expanding Size", alignment: .outerBottomTrailing, color: .brown)
 }

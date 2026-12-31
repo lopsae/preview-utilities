@@ -94,7 +94,7 @@ struct RoundedPositionLayout: Layout {
     .background {
         Rectangle()
         .stroke(.gray.tertiary, style: .dividerDash())
-        .floatingCaption("Normal", alignment: .topTrailing, .captionStyle(.gray))
+        .floatingCaption("Normal", alignment: .topTrailing, traits: .captionStyle(.gray))
 
     }
 
@@ -105,7 +105,7 @@ struct RoundedPositionLayout: Layout {
     .background {
         Rectangle()
         .stroke(.gray.tertiary, style: .dividerDash())
-        .floatingCaption("Layout", alignment: .topTrailing, .captionStyle(.mint))
+        .floatingCaption("Layout", alignment: .topTrailing, traits: .captionStyle(.mint))
     }
 
 
@@ -113,25 +113,25 @@ struct RoundedPositionLayout: Layout {
 }
 
 
+// MARK: Sizes
 #Preview("Sizes", traits: .spacing(100)) {
     RoundedPositionLayout {
         FilledRectangle(.gray.tertiary)
-        .floatingCaption("Expanding Subview", alignment: .outerBottomTrailing, .colorStyle(.gray), .size)
+        .floatingCaption("Expanding Subview", alignment: .outerBottomTrailing, color: .gray, traits: .size)
     }
     .frame(squareOf: 100)
-    .floatingCaption("Fixed Layout", alignment: .outerTopLeading, .colorStyle(.mint), .size)
+    .floatingCaption("Fixed Layout", alignment: .outerTopLeading, color: .mint, traits: .size)
 
 
     RoundedPositionLayout {
         FilledRectangle(.gray.tertiary, size: .square(of: 100))
-        .floatingCaption("Fixed Subview", alignment: .outerBottomTrailing, .colorStyle(.gray), .size)
+        .floatingCaption("Fixed Subview", alignment: .outerBottomTrailing, color: .gray, traits: .size)
     }
-    .floatingCaption("Unconstrained Layout", alignment: .outerTopLeading, .colorStyle(.mint), .size)
+    .floatingCaption("Unconstrained Layout", alignment: .outerTopLeading, color: .mint, traits: .size)
 }
 
 
 // MARK: OddRaddi
-
 #Preview("OddRadii", traits: .paddingSpacing, .headerFooter) {
     @Previewable @State var offset: CGFloat = 2.5
 
@@ -162,7 +162,7 @@ struct RoundedPositionLayout: Layout {
     .background {
         Rectangle()
         .stroke(.gray.tertiary, style: .dividerDash())
-        .floatingCaption("Normal", alignment: .bottomTrailing, .captionStyle(.gray))
+        .floatingCaption("Normal", alignment: .bottomTrailing, traits: .captionStyle(.gray))
     }
 
     RoundedPositionLayout { containedView }
@@ -171,7 +171,7 @@ struct RoundedPositionLayout: Layout {
     .background {
         Rectangle()
         .stroke(.gray.tertiary, style: .dividerDash())
-        .floatingCaption("RoundedPositionLayout", alignment: .bottomTrailing, .captionStyle(.mint))
+        .floatingCaption("RoundedPositionLayout", alignment: .bottomTrailing, traits: .captionStyle(.mint))
     }
 
 }
