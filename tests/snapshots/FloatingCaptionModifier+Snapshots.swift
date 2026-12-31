@@ -11,6 +11,10 @@ import SwiftUI
 import Testing
 
 
+// FIXME: Test color param.
+// FIXME: Test color in traits.
+// FIXME: Test color trait override.
+
 @MainActor
 @Suite(.snapshotTesting)
 struct FloatingCaptionModifierSnapshots {
@@ -33,18 +37,18 @@ struct FloatingCaptionModifierSnapshots {
             .floatingCaption()
 
             TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption(.size)
+            .floatingCaption(traits: .size)
 
             TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption(.captionStyle(.orange), .borderStyle(.teal))
+            .floatingCaption(traits: .captionStyle(.orange), .borderStyle(.teal))
         }
 
         Snapshots.assertView("styles", spacing: 10, colorSchemes: .all) {
             TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("Styled Caption", .captionStyle(.orange), .borderStyle(.teal))
+            .floatingCaption("Styled Caption", traits: .captionStyle(.orange), .borderStyle(.teal))
 
             TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("Color Caption", .colorStyle(.teal))
+            .floatingCaption("Color Caption", traits: .colorStyle(.teal))
         }
     }
 
@@ -65,7 +69,7 @@ struct FloatingCaptionModifierSnapshots {
                 .floatingCaption(
                     verbatim: alignment.abbreviatedName,
                     alignment: alignment,
-                    .borderStyle(.teal)
+                    traits: .borderStyle(.teal)
                 )
             }
         }
@@ -77,7 +81,7 @@ struct FloatingCaptionModifierSnapshots {
                 .floatingCaption(
                     verbatim: alignment.abbreviatedName,
                     alignment: alignment,
-                    .borderStyle(.teal),
+                    traits: .borderStyle(.teal),
                     .borderWidth(1)
                 )
             }
@@ -90,7 +94,7 @@ struct FloatingCaptionModifierSnapshots {
                 .floatingCaption(
                     verbatim: alignment.abbreviatedName,
                     alignment: alignment,
-                    .borderStyle(.teal),
+                    traits: .borderStyle(.teal),
                     .borderWidth(10)
                 )
             }
@@ -110,7 +114,7 @@ struct FloatingCaptionModifierSnapshots {
                     .frame(squareOf: 180)
                     .floatingCaption(
                         verbatim: alignment.multilineName, alignment: alignment,
-                        .rotation(rotation), .borderStyle(border)
+                        traits: .rotation(rotation), .borderStyle(border)
                     )
                 }
             }
@@ -125,7 +129,7 @@ struct FloatingCaptionModifierSnapshots {
                     .frame(squareOf: 180)
                     .floatingCaption(
                         verbatim: alignment.multilineName, alignment: alignment,
-                        .rotation(rotation), .borderStyle(border), .borderWidth(8)
+                        traits: .rotation(rotation), .borderStyle(border), .borderWidth(8)
                     )
                 }
             }
@@ -143,7 +147,7 @@ struct FloatingCaptionModifierSnapshots {
                     alignment: alignment,
                     // TODO: actually sets the padding to default padding. In the future default
                     // padding should be a fixed value: 2.
-                    .padding(nil)
+                    traits: .padding(nil)
                 )
             }
         }
@@ -155,7 +159,7 @@ struct FloatingCaptionModifierSnapshots {
                 .floatingCaption(
                     verbatim: alignment.abbreviatedName,
                     alignment: alignment,
-                    .padding(.zero)
+                    traits: .padding(.zero)
                 )
             }
         }
@@ -167,7 +171,7 @@ struct FloatingCaptionModifierSnapshots {
                 .floatingCaption(
                     verbatim: alignment.abbreviatedName,
                     alignment: alignment,
-                    .padding(10)
+                    traits: .padding(10)
                 )
             }
         }
@@ -178,24 +182,24 @@ struct FloatingCaptionModifierSnapshots {
         let rectSize: CGSize = [120, 40]
         Snapshots.assertView("all", spacing: 10) {
             TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("Caption", .size)
+            .floatingCaption("Caption", traits: .size)
 
             TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("Caption", .width)
+            .floatingCaption("Caption", traits: .width)
 
             TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("Caption", .height)
+            .floatingCaption("Caption", traits: .height)
         }
 
         Snapshots.assertView("aligned", spacing: 10) {
             TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("Caption", alignment: .leading, .size)
+            .floatingCaption("Caption", alignment: .leading, traits: .size)
 
             TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("Caption", alignment: .leading, .width)
+            .floatingCaption("Caption", alignment: .leading, traits: .width)
 
             TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("Caption", alignment: .leading, .height)
+            .floatingCaption("Caption", alignment: .leading, traits: .height)
         }
     }
 
@@ -218,7 +222,7 @@ struct FloatingCaptionModifierSnapshots {
             .border(.gray.quinary)
 
             TestViews.quinaryGraySquare(length: .zero)
-            .floatingCaption("Caption", alignment: .leading, .colorStyle(.teal))
+            .floatingCaption("Caption", alignment: .leading, traits: .colorStyle(.teal))
             .padding(10)
             .border(.gray.quinary)
         }
@@ -227,21 +231,21 @@ struct FloatingCaptionModifierSnapshots {
         Snapshots.assertView("square") {
             VStack(items: [CGFloat(0.5), 1, 2, 4], spacing: 10) { length in
                 TestViews.quinaryGraySquare(length: length)
-                .floatingCaption("Caption", alignment: .outerTrailing, .colorStyle(.teal))
+                .floatingCaption("Caption", alignment: .outerTrailing, traits: .colorStyle(.teal))
             }
         }
 
         Snapshots.assertView("wide") {
             VStack(items: [CGFloat(0.5), 1, 2, 4, 8], spacing: 20) { height in
                 TestViews.quinaryGrayRect(size: [120, height])
-                .floatingCaption(.borderStyle(.teal))
+                .floatingCaption(traits: .borderStyle(.teal))
             }
         }
 
         Snapshots.assertView("tall", layout: .hStack, spacing: 20) {
             ForEach(hashing: [CGFloat(0.5), 1, 2, 4, 8]) { width in
                 TestViews.quinaryGrayRect(size: [width, 120])
-                .floatingCaption(.borderStyle(.teal))
+                .floatingCaption(traits: .borderStyle(.teal))
             }
         }
     }
@@ -251,13 +255,13 @@ struct FloatingCaptionModifierSnapshots {
         let rectSize: CGSize = [120, 40]
         Snapshots.assertView("default", spacing: 10) {
             TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption("LocalizedKey", alignment: .outerTrailing, .alignment(.leading))
+            .floatingCaption("LocalizedKey", alignment: .outerTrailing, traits: .alignment(.leading))
 
             TestViews.quinaryGrayRect(size: rectSize)
-            .floatingCaption(verbatim: "Verbatim", alignment: .outerTrailing, .alignment(.leading))
+            .floatingCaption(verbatim: "Verbatim", alignment: .outerTrailing, traits: .alignment(.leading))
 
             TestViews.quinaryGrayRect(size: rectSize)
-                .floatingCaption(alignment: .outerTrailing, .height, .alignment(.leading))
+                .floatingCaption(alignment: .outerTrailing, traits: .height, .alignment(.leading))
         }
     }
 
@@ -267,12 +271,12 @@ struct FloatingCaptionModifierSnapshots {
             TestViews.quinaryGrayRect
             .floatingCaption(
                 "`dashBorder`", alignment: .leading,
-                .borderStyle(.secondary), .dashBorder
+                traits: .borderStyle(.secondary), .dashBorder
             )
             TestViews.quinaryGrayRect
             .floatingCaption(
                 "`shortDashBorder`", alignment: .leading,
-                .borderStyle(.secondary), .shortDashBorder
+                traits: .borderStyle(.secondary), .shortDashBorder
             )
         }
 
@@ -281,7 +285,7 @@ struct FloatingCaptionModifierSnapshots {
                 TestViews.quinaryGrayRect
                 .floatingCaption(
                     "`dividerDash \(borderWidth.description)`", alignment: .leading,
-                    .borderStyle(.secondary),
+                    traits: .borderStyle(.secondary),
                     .dividerDashBorder(borderWidth)
                 )
             }
