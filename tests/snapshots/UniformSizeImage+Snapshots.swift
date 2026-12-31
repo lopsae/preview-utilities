@@ -35,10 +35,10 @@ struct UniformSizeImageSnapshots {
         Snapshots.assertView("check") {
             VStack.expandingWidth(alignment: .leading, spacing: 20) {
                 Image(systemName: "circle")
-                .floatingCaption("Image", alignment: .outerTrailing, .colorStyle(.teal), .size)
+                .floatingCaption("Image", alignment: .outerTrailing, color: .teal, traits: .size)
 
                 UniformSizeSymbol(systemName: "circle")
-                .floatingCaption("UniformSizeSymbol", alignment: .outerTrailing, .colorStyle(.teal), .size)
+                .floatingCaption("UniformSizeSymbol", alignment: .outerTrailing, color: .teal, traits: .size)
             }
             .padding(.horizontal, 20)
         }
@@ -49,7 +49,7 @@ struct UniformSizeImageSnapshots {
         Snapshots.assertView("fonts") {
             VStack.expandingWidth(alignment: .leading, spacing: 20) {
                 UniformSizeSymbol(systemName: "circle")
-                .floatingCaption("Default", alignment: .outerTrailing, .colorStyle(.teal), .size)
+                .floatingCaption("Default", alignment: .outerTrailing, color: .teal, traits: .size)
 
                 let fonts: KeyValuePairs<String, Font> = [
                     "Caption": .caption,
@@ -59,7 +59,7 @@ struct UniformSizeImageSnapshots {
                 ForEach(fonts, id: \.key) { key, font in
                     UniformSizeSymbol(systemName: "circle")
                     .font(font)
-                    .floatingCaption(verbatim: key, alignment: .outerTrailing, .colorStyle(.teal), .size)
+                    .floatingCaption(verbatim: key, alignment: .outerTrailing, color: .teal, traits: .size)
                 }
             }
             .padding(.horizontal, 20)
@@ -68,7 +68,7 @@ struct UniformSizeImageSnapshots {
         Snapshots.assertView("imageScales") {
             VStack.expandingWidth(alignment: .leading, spacing: 20) {
                 UniformSizeSymbol(systemName: "circle")
-                .floatingCaption("Default", alignment: .outerTrailing, .colorStyle(.teal), .size)
+                .floatingCaption("Default", alignment: .outerTrailing, color: .teal, traits: .size)
 
                 let scales: KeyValuePairs<String, Image.Scale> = [
                     "Small":  .small,
@@ -78,7 +78,7 @@ struct UniformSizeImageSnapshots {
                 ForEach(scales, id: \.key) { key, scale in
                     UniformSizeSymbol(systemName: "circle")
                     .imageScale(scale)
-                    .floatingCaption(verbatim: key, alignment: .outerTrailing, .colorStyle(.teal), .size)
+                    .floatingCaption(verbatim: key, alignment: .outerTrailing, color: .teal, traits: .size)
                 }
             }
             .padding(.horizontal, 20)
