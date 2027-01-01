@@ -33,12 +33,12 @@ struct IllustrationsForSnippetIllustrations {
                     Button("Bordered Button", systemImage: "ladybug", action: {})
                     .buttonStyle(.bordered)
                     .padding(8)
-                    .floatingCaption("Bordered", .colorStyle(.green), .alignment(.outerTrailing))
+                    .floatingCaption("Bordered", alignment: .outerTrailing, color: .green)
 
                     Button("Glass Button", systemImage: "ladybug", action: {})
                     .buttonStyle(.glassProminent)
                     .padding(8)
-                    .floatingCaption("Glass", .colorStyle(.green), .alignment(.outerTrailing))
+                    .floatingCaption("Glass", alignment: .outerTrailing, color: .green)
                 }
             }
         }
