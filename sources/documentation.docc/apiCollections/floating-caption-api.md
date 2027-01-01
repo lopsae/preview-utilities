@@ -6,7 +6,7 @@
 
 Add a floating caption, border, and size information to any view, without impacting its layout.
 
-Apply the ``FloatingCaptionModifier`` using ``SwiftUICore/View/floatingCaption(_:alignment:_:)`` or 
+Apply the ``FloatingCaptionModifier`` using ``SwiftUICore/View/floatingCaption(_:alignment:color:traits:)`` or 
 any [sibling function](doc:floating-caption-api#View-Extensions) to overlay a floating caption, and 
 optionally draw a border over the owner view. The modifier can be configured by passing [`Trait`](doc:FloatingCaptionModifier/Trait)
 instances:
@@ -36,6 +36,13 @@ Circle()
 
 
 ### View Extensions
+
++ ``SwiftUICore/View/floatingCaption(_:alignment:color:traits:)``
++ ``SwiftUICore/View/floatingCaption(verbatim:alignment:color:traits:)``
++ ``SwiftUICore/View/floatingCaption(alignment:color:traits:)``
+
+
+### Deprecated
 
 + ``SwiftUICore/View/floatingCaption(_:alignment:_:)``
 + ``SwiftUICore/View/floatingCaption(verbatim:alignment:_:)``
