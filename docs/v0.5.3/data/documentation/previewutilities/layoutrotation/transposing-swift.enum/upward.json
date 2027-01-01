@@ -1,0 +1,212 @@
+{
+  "abstract" : [
+    {
+      "text" : "Transposes and rotates content by a quarter turn, counter-clockwise.",
+      "type" : "text"
+    }
+  ],
+  "hierarchy" : {
+    "paths" : [
+      [
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities",
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/LayoutRotation",
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/LayoutRotation\/Transposing-swift.enum"
+      ]
+    ]
+  },
+  "identifier" : {
+    "interfaceLanguage" : "swift",
+    "url" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/LayoutRotation\/Transposing-swift.enum\/upward"
+  },
+  "kind" : "symbol",
+  "metadata" : {
+    "externalID" : "s:16PreviewUtilities14LayoutRotationO11TransposingO6upwardyA2EmF",
+    "fragments" : [
+      {
+        "kind" : "keyword",
+        "text" : "case"
+      },
+      {
+        "kind" : "text",
+        "text" : " "
+      },
+      {
+        "kind" : "identifier",
+        "text" : "upward"
+      }
+    ],
+    "modules" : [
+      {
+        "name" : "PreviewUtilities"
+      }
+    ],
+    "role" : "symbol",
+    "roleHeading" : "Case",
+    "symbolKind" : "case",
+    "title" : "LayoutRotation.Transposing.upward"
+  },
+  "primaryContentSections" : [
+    {
+      "declarations" : [
+        {
+          "languages" : [
+            "swift"
+          ],
+          "platforms" : [
+            "iOS",
+            "iPadOS",
+            "Mac Catalyst"
+          ],
+          "tokens" : [
+            {
+              "kind" : "keyword",
+              "text" : "case"
+            },
+            {
+              "kind" : "text",
+              "text" : " "
+            },
+            {
+              "kind" : "identifier",
+              "text" : "upward"
+            }
+          ]
+        }
+      ],
+      "kind" : "declarations"
+    }
+  ],
+  "schemaVersion" : {
+    "major" : 0,
+    "minor" : 3,
+    "patch" : 0
+  },
+  "sections" : [
+
+  ],
+  "variants" : [
+    {
+      "paths" : [
+        "\/documentation\/previewutilities\/layoutrotation\/transposing-swift.enum\/upward"
+      ],
+      "traits" : [
+        {
+          "interfaceLanguage" : "swift"
+        }
+      ]
+    }
+  ]
+, 
+"references": {
+"doc://PreviewUtilities/documentation/PreviewUtilities": {
+  "abstract" : [
+    {
+      "text" : "Utilities for SwiftUI previews.",
+      "type" : "text"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities",
+  "kind" : "symbol",
+  "role" : "collection",
+  "title" : "PreviewUtilities",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/LayoutRotation": {
+  "abstract" : [
+    {
+      "text" : "Rotations for which content can be transposed and rotated.",
+      "type" : "text"
+    }
+  ],
+  "fragments" : [
+    {
+      "kind" : "keyword",
+      "text" : "enum"
+    },
+    {
+      "kind" : "text",
+      "text" : " "
+    },
+    {
+      "kind" : "identifier",
+      "text" : "LayoutRotation"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/LayoutRotation",
+  "kind" : "symbol",
+  "navigatorTitle" : [
+    {
+      "kind" : "identifier",
+      "text" : "LayoutRotation"
+    }
+  ],
+  "role" : "symbol",
+  "title" : "LayoutRotation",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/layoutrotation"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/LayoutRotation/Transposing-swift.enum": {
+  "abstract" : [
+    {
+      "text" : "Layout rotations for which content is transposed.",
+      "type" : "text"
+    }
+  ],
+  "fragments" : [
+    {
+      "kind" : "keyword",
+      "text" : "enum"
+    },
+    {
+      "kind" : "text",
+      "text" : " "
+    },
+    {
+      "kind" : "identifier",
+      "text" : "Transposing"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/LayoutRotation\/Transposing-swift.enum",
+  "kind" : "symbol",
+  "navigatorTitle" : [
+    {
+      "kind" : "identifier",
+      "text" : "Transposing"
+    }
+  ],
+  "role" : "symbol",
+  "title" : "LayoutRotation.Transposing",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/layoutrotation\/transposing-swift.enum"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/LayoutRotation/Transposing-swift.enum/upward": {
+  "abstract" : [
+    {
+      "text" : "Transposes and rotates content by a quarter turn, counter-clockwise.",
+      "type" : "text"
+    }
+  ],
+  "fragments" : [
+    {
+      "kind" : "keyword",
+      "text" : "case"
+    },
+    {
+      "kind" : "text",
+      "text" : " "
+    },
+    {
+      "kind" : "identifier",
+      "text" : "upward"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/LayoutRotation\/Transposing-swift.enum\/upward",
+  "kind" : "symbol",
+  "role" : "symbol",
+  "title" : "LayoutRotation.Transposing.upward",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/layoutrotation\/transposing-swift.enum\/upward"
+}
+}
+}

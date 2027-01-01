@@ -1,0 +1,413 @@
+{
+  "abstract" : [
+    {
+      "text" : "Layout rotations for which content is transposed.",
+      "type" : "text"
+    }
+  ],
+  "hierarchy" : {
+    "paths" : [
+      [
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities",
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/LayoutRotation"
+      ]
+    ]
+  },
+  "identifier" : {
+    "interfaceLanguage" : "swift",
+    "url" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/LayoutRotation\/Transposing-swift.enum"
+  },
+  "kind" : "symbol",
+  "metadata" : {
+    "extendedModule" : "PreviewUtilities",
+    "externalID" : "s:16PreviewUtilities14LayoutRotationO11TransposingO",
+    "fragments" : [
+      {
+        "kind" : "keyword",
+        "text" : "enum"
+      },
+      {
+        "kind" : "text",
+        "text" : " "
+      },
+      {
+        "kind" : "identifier",
+        "text" : "Transposing"
+      }
+    ],
+    "modules" : [
+      {
+        "name" : "PreviewUtilities"
+      }
+    ],
+    "navigatorTitle" : [
+      {
+        "kind" : "identifier",
+        "text" : "Transposing"
+      }
+    ],
+    "role" : "symbol",
+    "roleHeading" : "Enumeration",
+    "symbolKind" : "enum",
+    "title" : "LayoutRotation.Transposing"
+  },
+  "primaryContentSections" : [
+    {
+      "declarations" : [
+        {
+          "languages" : [
+            "swift"
+          ],
+          "platforms" : [
+            "iOS",
+            "iPadOS",
+            "Mac Catalyst"
+          ],
+          "tokens" : [
+            {
+              "kind" : "attribute",
+              "text" : "nonisolated"
+            },
+            {
+              "kind" : "text",
+              "text" : " "
+            },
+            {
+              "kind" : "keyword",
+              "text" : "enum"
+            },
+            {
+              "kind" : "text",
+              "text" : " "
+            },
+            {
+              "kind" : "identifier",
+              "text" : "Transposing"
+            }
+          ]
+        }
+      ],
+      "kind" : "declarations"
+    }
+  ],
+  "relationshipsSections" : [
+    {
+      "identifiers" : [
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/SelfIdentifiable",
+        "doc:\/\/PreviewUtilities\/s12CaseIterableP",
+        "doc:\/\/PreviewUtilities\/SQ",
+        "doc:\/\/PreviewUtilities\/SH",
+        "doc:\/\/PreviewUtilities\/s12IdentifiableP",
+        "doc:\/\/PreviewUtilities\/SY",
+        "doc:\/\/PreviewUtilities\/s8SendableP",
+        "doc:\/\/PreviewUtilities\/s16SendableMetatypeP"
+      ],
+      "kind" : "relationships",
+      "title" : "Conforms To",
+      "type" : "conformsTo"
+    }
+  ],
+  "schemaVersion" : {
+    "major" : 0,
+    "minor" : 3,
+    "patch" : 0
+  },
+  "sections" : [
+
+  ],
+  "topicSections" : [
+    {
+      "anchor" : "Enumeration-Cases",
+      "generated" : true,
+      "identifiers" : [
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/LayoutRotation\/Transposing-swift.enum\/downward",
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/LayoutRotation\/Transposing-swift.enum\/upward"
+      ],
+      "title" : "Enumeration Cases"
+    },
+    {
+      "anchor" : "Initializers",
+      "generated" : true,
+      "identifiers" : [
+        "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/LayoutRotation\/Transposing-swift.enum\/init(rawValue:)"
+      ],
+      "title" : "Initializers"
+    }
+  ],
+  "variants" : [
+    {
+      "paths" : [
+        "\/documentation\/previewutilities\/layoutrotation\/transposing-swift.enum"
+      ],
+      "traits" : [
+        {
+          "interfaceLanguage" : "swift"
+        }
+      ]
+    }
+  ]
+, 
+"references": {
+"doc://PreviewUtilities/SH": {
+  "identifier" : "doc:\/\/PreviewUtilities\/SH",
+  "title" : "Swift.Hashable",
+  "type" : "unresolvable"
+},
+"doc://PreviewUtilities/SQ": {
+  "identifier" : "doc:\/\/PreviewUtilities\/SQ",
+  "title" : "Swift.Equatable",
+  "type" : "unresolvable"
+},
+"doc://PreviewUtilities/SY": {
+  "identifier" : "doc:\/\/PreviewUtilities\/SY",
+  "title" : "Swift.RawRepresentable",
+  "type" : "unresolvable"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities": {
+  "abstract" : [
+    {
+      "text" : "Utilities for SwiftUI previews.",
+      "type" : "text"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities",
+  "kind" : "symbol",
+  "role" : "collection",
+  "title" : "PreviewUtilities",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/LayoutRotation": {
+  "abstract" : [
+    {
+      "text" : "Rotations for which content can be transposed and rotated.",
+      "type" : "text"
+    }
+  ],
+  "fragments" : [
+    {
+      "kind" : "keyword",
+      "text" : "enum"
+    },
+    {
+      "kind" : "text",
+      "text" : " "
+    },
+    {
+      "kind" : "identifier",
+      "text" : "LayoutRotation"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/LayoutRotation",
+  "kind" : "symbol",
+  "navigatorTitle" : [
+    {
+      "kind" : "identifier",
+      "text" : "LayoutRotation"
+    }
+  ],
+  "role" : "symbol",
+  "title" : "LayoutRotation",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/layoutrotation"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/LayoutRotation/Transposing-swift.enum": {
+  "abstract" : [
+    {
+      "text" : "Layout rotations for which content is transposed.",
+      "type" : "text"
+    }
+  ],
+  "fragments" : [
+    {
+      "kind" : "keyword",
+      "text" : "enum"
+    },
+    {
+      "kind" : "text",
+      "text" : " "
+    },
+    {
+      "kind" : "identifier",
+      "text" : "Transposing"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/LayoutRotation\/Transposing-swift.enum",
+  "kind" : "symbol",
+  "navigatorTitle" : [
+    {
+      "kind" : "identifier",
+      "text" : "Transposing"
+    }
+  ],
+  "role" : "symbol",
+  "title" : "LayoutRotation.Transposing",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/layoutrotation\/transposing-swift.enum"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/LayoutRotation/Transposing-swift.enum/downward": {
+  "abstract" : [
+    {
+      "text" : "Transposes and rotates content by a quarter turn, clockwise.",
+      "type" : "text"
+    }
+  ],
+  "fragments" : [
+    {
+      "kind" : "keyword",
+      "text" : "case"
+    },
+    {
+      "kind" : "text",
+      "text" : " "
+    },
+    {
+      "kind" : "identifier",
+      "text" : "downward"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/LayoutRotation\/Transposing-swift.enum\/downward",
+  "kind" : "symbol",
+  "role" : "symbol",
+  "title" : "LayoutRotation.Transposing.downward",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/layoutrotation\/transposing-swift.enum\/downward"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/LayoutRotation/Transposing-swift.enum/init(rawValue:)": {
+  "abstract" : [
+
+  ],
+  "fragments" : [
+    {
+      "kind" : "identifier",
+      "text" : "init"
+    },
+    {
+      "kind" : "text",
+      "text" : "?("
+    },
+    {
+      "kind" : "externalParam",
+      "text" : "rawValue"
+    },
+    {
+      "kind" : "text",
+      "text" : ": "
+    },
+    {
+      "kind" : "typeIdentifier",
+      "preciseIdentifier" : "s:SS",
+      "text" : "String"
+    },
+    {
+      "kind" : "text",
+      "text" : ")"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/LayoutRotation\/Transposing-swift.enum\/init(rawValue:)",
+  "kind" : "symbol",
+  "role" : "symbol",
+  "title" : "init(rawValue:)",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/layoutrotation\/transposing-swift.enum\/init(rawvalue:)"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/LayoutRotation/Transposing-swift.enum/upward": {
+  "abstract" : [
+    {
+      "text" : "Transposes and rotates content by a quarter turn, counter-clockwise.",
+      "type" : "text"
+    }
+  ],
+  "fragments" : [
+    {
+      "kind" : "keyword",
+      "text" : "case"
+    },
+    {
+      "kind" : "text",
+      "text" : " "
+    },
+    {
+      "kind" : "identifier",
+      "text" : "upward"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/LayoutRotation\/Transposing-swift.enum\/upward",
+  "kind" : "symbol",
+  "role" : "symbol",
+  "title" : "LayoutRotation.Transposing.upward",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/layoutrotation\/transposing-swift.enum\/upward"
+},
+"doc://PreviewUtilities/documentation/PreviewUtilities/SelfIdentifiable": {
+  "abstract" : [
+    {
+      "text" : "Experimental protocol that provides a default implementation of ",
+      "type" : "text"
+    },
+    {
+      "code" : "Identifiable",
+      "type" : "codeVoice"
+    },
+    {
+      "text" : " by returning",
+      "type" : "text"
+    },
+    {
+      "text" : " ",
+      "type" : "text"
+    },
+    {
+      "text" : "itself.",
+      "type" : "text"
+    }
+  ],
+  "fragments" : [
+    {
+      "kind" : "keyword",
+      "text" : "protocol"
+    },
+    {
+      "kind" : "text",
+      "text" : " "
+    },
+    {
+      "kind" : "identifier",
+      "text" : "SelfIdentifiable"
+    }
+  ],
+  "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/SelfIdentifiable",
+  "kind" : "symbol",
+  "navigatorTitle" : [
+    {
+      "kind" : "identifier",
+      "text" : "SelfIdentifiable"
+    }
+  ],
+  "role" : "symbol",
+  "title" : "SelfIdentifiable",
+  "type" : "topic",
+  "url" : "\/documentation\/previewutilities\/selfidentifiable"
+},
+"doc://PreviewUtilities/s12CaseIterableP": {
+  "identifier" : "doc:\/\/PreviewUtilities\/s12CaseIterableP",
+  "title" : "Swift.CaseIterable",
+  "type" : "unresolvable"
+},
+"doc://PreviewUtilities/s12IdentifiableP": {
+  "identifier" : "doc:\/\/PreviewUtilities\/s12IdentifiableP",
+  "title" : "Swift.Identifiable",
+  "type" : "unresolvable"
+},
+"doc://PreviewUtilities/s16SendableMetatypeP": {
+  "identifier" : "doc:\/\/PreviewUtilities\/s16SendableMetatypeP",
+  "title" : "Swift.SendableMetatype",
+  "type" : "unresolvable"
+},
+"doc://PreviewUtilities/s8SendableP": {
+  "identifier" : "doc:\/\/PreviewUtilities\/s8SendableP",
+  "title" : "Swift.Sendable",
+  "type" : "unresolvable"
+}
+}
+}
