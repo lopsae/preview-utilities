@@ -101,8 +101,8 @@ struct IllustrationsForFloatingCaption {
                 .floatingCaption(
                     "A `Circle` Shape",             // caption localized string
                     alignment: .outerLeadingBottom, // the caption alignment
-                    .height,                        // prints the height of the owner view
-                    .colorStyle(.indigo),           // sets the caption and border color
+                    color: .indigo,                 // sets the caption and border color
+                    traits: .height,                // displays the height of the owner view
                     .borderWidth(4)                 // sets the border width
                 )
             }
