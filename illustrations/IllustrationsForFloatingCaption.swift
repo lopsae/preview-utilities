@@ -53,9 +53,9 @@ struct IllustrationsForFloatingCaption {
                 .floatingCaption(
                     "A **Purple** square\nwith border",
                     alignment: .outerTrailingTop,
+                    traits: .height,               // displays the height of the owner view
                     .borderStyle(.blue.secondary), // draws a border over the owner view
-                    .borderWidth(2),               // sets the width of the border
-                    .height                        // prints the height of the owner view
+                    .borderWidth(2)                // sets the width of the border
                 )
             }
         }
