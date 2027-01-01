@@ -321,19 +321,19 @@ extension FloatingCaptionModifier {
         /// Configures the caption with the default border style.
         ///
         /// The default is `HierarchicalShapeStyle/quaternary`.
-        public static let border: Self = .borderStyle(.quaternary)
+        public static let border: Trait = .borderStyle(.quaternary)
 
         /// Prints the width and height of the owner view along the text caption.
-        public static let size: Self = .traits([.width, .height])
+        public static let size: Trait = .traits([.width, .height])
 
         /// Pads to zero the caption from the aligned edge.
-        public static let zeroPadding:   Self = .padding(.zero)
+        public static let zeroPadding: Trait = .padding(.zero)
 
         /// Pads the caption from the aligned edge to the default system padding.
-        public static let systemPadding: Self = .padding(nil)
+        public static let systemPadding: Trait = .padding(nil)
 
         /// Sets the shape style for the text caption and border.
-        public static func style(_ style: some ShapeStyle) -> Self {
+        public static func style(_ style: some ShapeStyle) -> Trait {
             .traits([.captionStyle(style), .borderStyle(style)])
         }
 
@@ -341,20 +341,20 @@ extension FloatingCaptionModifier {
         ///
         /// Sets the caption to the given color, and the border to its `secondary` hierarchical
         /// level.
-        public static func colorStyle(_ color: Color) -> Self {
+        public static func colorStyle(_ color: Color) -> Trait {
             .traits([.captionStyle(color), .borderStyle(color.secondary)])
         }
 
         /// Sets a short dashed stroke style for the border.
-        public static var shortDashBorder: Self { .strokeStyle(.dashed(dashRatio: 2, spaceRatio: 2)) }
+        public static let shortDashBorder: Trait = .strokeStyle(.dashed(dashRatio: 2, spaceRatio: 2))
 
         /// Sets a dashed stroke style for the border.
-        public static var dashBorder: Self { .strokeStyle(.dashed(dashRatio: 8, spaceRatio: 8)) }
+        public static let dashBorder: Trait = .strokeStyle(.dashed(dashRatio: 8, spaceRatio: 8))
 
         /// Sets a dashed stroke style for the border similar to the `DashedDivider` stroke.
         ///
         /// - Parameter width: The width of the stroke.
-        public static func dividerDashBorder(_ width: CGFloat) -> Self {
+        public static func dividerDashBorder(_ width: CGFloat) -> Trait {
             .strokeStyle(.dividerDash(width: width))
         }
 
