@@ -75,19 +75,20 @@ private struct PreviewContent {
 }
 
 
-// FIXME: Use rotated captions.
 #Preview("Sizes", traits: .paddingSpacing, .fixedHeaderFooter, PreviewContent.layout) {
-    VStack(items: [1, 10, 20]) { lineWidth in
+    VStack(items: [1, 10, 20], spacing: 32) { lineWidth in
         DashedDivider(lineWidth: lineWidth)
-        .floatingCaption(color: .brown, traits: .height)
+        .floatingCaption(alignment: .outerTop, color: .brown, traits: .height)
     }
 
     DashedDivider()
 
-    // TODO: Could use vertical floatingCaption when implemented.
-    HStack([(1, FloatingAlignment.top), (10, .center), (20, .bottom)], id: \.0, spacing: 32) { lineWidth, alignment in
+    HStack([(1, .outerLeadingTop), (10, .outerLeading), (20, .outerLeadingBottom)], id: \.0, spacing: 32) { lineWidth, alignment in
         DashedDivider(axis: .vertical, lineWidth: lineWidth)
-        .floatingCaption(alignment: alignment, color: .brown, traits: .width)
+        .floatingCaption(
+            alignment: alignment, color: .brown,
+            traits: .width, .rotation(.upward)
+        )
     }
 
     DashedDivider()
