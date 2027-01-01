@@ -21,7 +21,7 @@ public import SwiftUI
 /// All content added by this modifier is layered in an overlay of the owner view; the original
 /// layout is never modified.
 ///
-/// Apply this modifier using ``SwiftUICore/View/floatingCaption(_:alignment:_:)``:
+/// Apply this modifier using ``SwiftUICore/View/floatingCaption(_:alignment:color:traits:)``:
 /// ```swift
 /// VStack {
 ///     RoundedRectangle(cornerRadius: 8)
@@ -41,7 +41,7 @@ public import SwiftUI
 ///
 /// ### Text and Alignment
 ///
-/// The caption can be configured by passing ``Trait`` instances to ``SwiftUICore/View/floatingCaption(_:alignment:_:)``,
+/// The caption can be configured by passing ``Trait`` instances to ``SwiftUICore/View/floatingCaption(_:alignment:color:traits:)``,
 /// the `alignment` parameter determines the position of the caption, and the `traits` allow further
 /// customization.
 ///
@@ -66,11 +66,9 @@ public import SwiftUI
 ///
 /// ### Borders and Styles
 ///
-/// The foreground style of the caption text can be modified with the [`captionStyle(_:)`](doc:FloatingCaptionModifier/Trait/captionStyle(_:))
-/// trait.
-///
-/// Additionally an inset border can be drawn around the owner view using the [`borderStyle(_:)`](doc:FloatingCaptionModifier/Trait/borderStyle(_:))
-/// trait:
+/// An inset border can be drawn around the owner view using the [`border`](doc:FloatingCaptionModifier/Trait/border)
+/// trait for a default style, or the [`borderStyle(_:)`](doc:FloatingCaptionModifier/Trait/borderStyle(_:))
+/// trait to provide the style for the border:
 /// ```swift
 /// Circle()
 /// .fill(.tertiary)
@@ -85,6 +83,14 @@ public import SwiftUI
 /// ```
 /// ![Floating caption with example style and border.](floating-caption-style-and-border)
 ///
+/// The foreground style of the caption text can be modified with the [`captionStyle(_:)`](doc:FloatingCaptionModifier/Trait/captionStyle(_:))
+/// trait.
+///
+/// Both caption and border style can be set to the same style using the [`style(_:)`](doc:FloatingCaptionModifier/Trait/style(_:))
+/// or to matching color styles with the `color` parameter of ``SwiftUICore/View/floatingCaption(_:alignment:color:traits:)``
+/// or any [sibling function](doc:floating-caption-api#View-Extensions).
+///
+/// FIXME: Add illustration of color param.
 ///
 /// ## Topics
 ///
@@ -186,7 +192,7 @@ extension FloatingCaptionModifier {
 
     /// Customizations that can be applied to a `FloatingCaptionModifier`.
     ///  
-    /// Traits are passed to ``SwiftUICore/View/floatingCaption(alignment:_:)`` or any [sibling function](doc:floating-caption-api#View-Extensions)
+    /// Traits are passed to ``SwiftUICore/View/floatingCaption(_:alignment:color:traits:)`` or any [sibling function](doc:floating-caption-api#View-Extensions)
     /// to configure a floating caption overlay. All passed traits are applied in order: if multiple
     /// traits modify the same configuration, usually the last overwrites any former.
     ///
@@ -239,6 +245,7 @@ extension FloatingCaptionModifier {
         /// Sets the border line width.
         case borderWidth(CGFloat)
 
+        // FIXME: Add to topics docs.
         /// Sets the stroke style for the border.
         ///
         /// This trait always takes precedence over ``borderWidth(_:)``.
@@ -247,6 +254,7 @@ extension FloatingCaptionModifier {
         /// Aligns the caption to the given floating alignment.
         case alignment(FloatingAlignment)
 
+        // FIXME: Add to topics docs.
         /// Rotates the caption to the given rotation.
         case rotation(LayoutRotation)
 
@@ -324,6 +332,7 @@ extension FloatingCaptionModifier {
             .traits([.captionStyle(color), .borderStyle(color.secondary)])
         }
 
+        // FIXME: Add strokes to topics docs.
         /// Sets a short dashed stroke style for the border.
         public static var shortDashBorder: Self { .strokeStyle(.dashed(dashRatio: 2, spaceRatio: 2)) }
 
