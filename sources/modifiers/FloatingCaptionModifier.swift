@@ -213,6 +213,7 @@ extension FloatingCaptionModifier {
     /// + ``zeroPadding``
     /// + ``systemPadding``
     /// + ``alignment(_:)``
+    /// + ``rotation(_:)``
     ///
     /// ### Style Traits
     /// + ``captionStyle(_:)``
@@ -221,6 +222,10 @@ extension FloatingCaptionModifier {
     /// + ``style(_:)``
     /// + ``borderWidth(_:)``
     /// + ``border``
+    /// + ``strokeStyle(_:)``
+    /// + ``shortDashBorder``
+    /// + ``dashBorder``
+    /// + ``dividerDashBorder(_:)``
     ///
     /// ### Geometry Traits
     /// + ``size``
@@ -255,7 +260,6 @@ extension FloatingCaptionModifier {
         /// Sets the border line width.
         case borderWidth(CGFloat)
 
-        // FIXME: Add to topics docs.
         /// Sets the stroke style for the border.
         ///
         /// This trait always takes precedence over ``borderWidth(_:)``.
@@ -264,7 +268,6 @@ extension FloatingCaptionModifier {
         /// Aligns the caption to the given floating alignment.
         case alignment(FloatingAlignment)
 
-        // FIXME: Add to topics docs.
         /// Rotates the caption to the given rotation.
         case rotation(LayoutRotation)
 
@@ -342,7 +345,6 @@ extension FloatingCaptionModifier {
             .traits([.captionStyle(color), .borderStyle(color.secondary)])
         }
 
-        // FIXME: Add strokes to topics docs.
         /// Sets a short dashed stroke style for the border.
         public static var shortDashBorder: Self { .strokeStyle(.dashed(dashRatio: 2, spaceRatio: 2)) }
 
