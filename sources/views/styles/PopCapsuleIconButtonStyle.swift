@@ -117,11 +117,11 @@ struct PopCapsuleIconButtonStyle: ButtonStyle {
     Button("Pop Capsule", systemImage: "checkmark") { }
     .buttonStyle(PopCapsuleIconButtonStyle(style: .green))
     .labelStyle(.iconOnly)
-    .floatingCaption(alignment: .outerTrailing, .padding(8), .height)
+    .floatingCaption(alignment: .outerTrailing, traits: .padding(8), .height)
 
     Toggle("Toggle", isOn: $toggle)
     .toggleStyle(.onlySwitch)
-    .floatingCaption(alignment: .outerTrailing, .padding(8), .height)
+    .floatingCaption(alignment: .outerTrailing, traits: .padding(8), .height)
 }
 
 

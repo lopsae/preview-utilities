@@ -120,13 +120,13 @@ extension ButtonStyle where Self == PopCapsuleButtonStyle {
 
     Button("Comparison", systemImage: "circle") { }
     .buttonStyle(.borderedProminent)
-    .floatingCaption("Bordered Prominent", alignment: .outerBottomTrailing, .size)
+    .floatingCaption("Bordered Prominent", alignment: .outerBottomTrailing, traits: .size)
     .padding(.bottom, 40)
 
     Button("Comparison", systemImage: "circle") { }
     .buttonStyle(.popCapsule)
     .labelStyle(.uniformIcon)
-    .floatingCaption("PopCapsule Button", alignment: .outerBottomTrailing, .size)
+    .floatingCaption("PopCapsule Button", alignment: .outerBottomTrailing, traits: .size)
     .padding(.bottom, 40)
 }
 

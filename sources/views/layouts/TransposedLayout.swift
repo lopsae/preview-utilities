@@ -382,7 +382,10 @@ private struct PreviewContent {
     ForEach(LayoutRotation.allCases) { rotation in
         Text("Sphinx of\nBlack Quartz")
         .rotateLayout(rotation)
-        .floatingCaption(verbatim: rotation.displayName.capitalized, alignment: .outerBottomTrailing, .colorStyle(.cyan))
+        .floatingCaption(
+            verbatim: rotation.displayName.capitalized,
+            alignment: .outerBottomTrailing, color: .cyan
+        )
     }
     .font(.title)
 }
@@ -404,7 +407,10 @@ private struct PreviewContent {
             Image(systemName: "tortoise.fill")
             Text("Sphinx of\nBlack Quartz")
             .rotateLayout(rotation)
-            .floatingCaption(verbatim: rotation.displayName.capitalized, alignment: .outerTrailingUnder, .colorStyle(.cyan))
+            .floatingCaption(
+                verbatim: rotation.displayName.capitalized,
+                alignment: .outerTrailingUnder, color: .cyan
+            )
             Image(systemName: "hare.fill")
         }
         Image(systemName: "mountain.2")

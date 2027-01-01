@@ -107,8 +107,9 @@ private struct PreviewContent {
             .fill(.yellow)
             .frame(height: heightBinding.wrappedValue)
             .floatingCaption(
-                "Content", .colorStyle(.yellow),
-                .alignment(.topTrailing), .height)
+                "Content", alignment: .topTrailing, color: .yellow,
+                traits: .height
+            )
     }
 
 }

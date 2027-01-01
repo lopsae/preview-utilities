@@ -110,11 +110,11 @@ private struct PreviewContent {
         boundsValueFormat: .arithmeticRoundedInteger)
     .padding()
 
-    HStack(spacing: 0) {
+    HStack(spacing: .zero) {
         Rectangle()
             .fill(.mint.tertiary)
             .frame(width: fixedWidth, height: 150)
-            .floatingCaption("Fixed Content", .border, .width)
+            .floatingCaption("Fixed Content", traits: .border, .width)
         VisibleSpacer(axis: .horizontal)
     }
     .padding(.horizontal)

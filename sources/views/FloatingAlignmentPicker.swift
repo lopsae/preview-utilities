@@ -61,6 +61,6 @@ struct FloatingAlignmentPicker: View {
     .floatingCaption(
         "`FloatingAlignmentPicker`",
         alignment: .outerBottom,
-        .colorStyle(.yellow)
+        color: .yellow
     )
 }

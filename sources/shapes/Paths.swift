@@ -119,6 +119,9 @@ extension Paths {
         }
         .stroke(color, lineWidth: 2)
         .frame(size: [100, 40])
-        .floatingCaption(verbatim: String(describing: edge), alignment: .outerTrailingBottom, .colorStyle(color))
+        .floatingCaption(
+            verbatim: String(describing: edge),
+            alignment: .outerTrailingBottom, color: color
+        )
     }
 }
