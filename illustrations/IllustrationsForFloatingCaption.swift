@@ -80,6 +80,23 @@ struct IllustrationsForFloatingCaption {
     }
 
 
+    @Test func colorParameter() throws {
+        try storage.renderAndStore("floating-caption-color-parameter") {
+            DocumentationIllustration(sizing: .regular) {
+                Capsule()
+                .fill(.tertiary)
+                .frame(width: 160, height: 60)
+                .floatingCaption(
+                    "A `Capsule` Shape",
+                    alignment: .outerBottomLeading,
+                    color: .indigo,
+                    traits: .width, .borderWidth(4)
+                )
+            }
+        }
+    }
+
+
     @Test func simpleTraits() throws {
         try storage.renderAndStore("floating-caption-simple-traits") {
             DocumentationIllustration(sizing: .regular) {

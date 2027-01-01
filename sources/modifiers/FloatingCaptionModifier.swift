@@ -89,8 +89,18 @@ public import SwiftUI
 /// Both caption and border style can be set to the same style using the [`style(_:)`](doc:FloatingCaptionModifier/Trait/style(_:))
 /// or to matching color styles with the `color` parameter of ``SwiftUICore/View/floatingCaption(_:alignment:color:traits:)``
 /// or any [sibling function](doc:floating-caption-api#View-Extensions).
-///
-/// FIXME: Add illustration of color param.
+/// ```swift
+/// Capsule()
+/// .fill(.tertiary)
+/// .frame(width: 160, height: 60)
+/// .floatingCaption(
+///     "A `Capsule` Shape",
+///     alignment: .outerBottomLeading,
+///     color: .indigo,
+///     traits: .width, .borderWidth(4)
+/// )
+/// ```
+/// ![Floating caption with matching color style for caption and border.](floating-caption-color-parameter)
 ///
 /// ## Topics
 ///
