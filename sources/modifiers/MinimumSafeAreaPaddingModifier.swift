@@ -133,23 +133,24 @@ extension View {
             "Top Content Height",
             value: $topContentHeight,
             in: 200...1000,
-            currentValueFormat: .arithmeticRoundedInteger,
-            boundsValueFormat: .fractionLength(2))
+            currentValueFormat: .twoFractionals,
+            boundsValueFormat: .arithmeticRoundedInteger)
         Slider.captioned(
             "Add'l SafeArea",
             value: $addlSafeArea,
             in: 0...100,
-            currentValueFormat: .arithmeticRoundedInteger,
-            boundsValueFormat: .fractionLength(2))
+            currentValueFormat: .twoFractionals,
+            boundsValueFormat: .arithmeticRoundedInteger)
         Toggle("Use device safe area", isOn: $useDeviceSafeArea)
     }
     .padding()
 
-    Divider()
+    DashedDivider()
 
-    Rectangle().fill(.green.tertiary)
-        .frame(width: 120, height: topContentHeight)
-        .floatingCaption("Top Content", .height, .border)
+    CaptionedRectangle(
+        "Top Content", color: .green,
+        frame: [120, topContentHeight],
+        traits: .displayHeight)
 
     VisibleSpacer()
 
@@ -163,9 +164,10 @@ extension View {
     .debugGeometry(.safeAreaInsets, .alignment(.outerTopTrailing))
     .padding(.horizontal)
     .safeAreaInset(edge: .bottom, spacing: .zero) {
-        Rectangle().fill(.red.tertiary)
-            .frame(width: 150, height: addlSafeArea)
-            .floatingCaption("Add'l SafeArea", .height, .border)
+        CaptionedRectangle(
+            "Add'l SafeArea", color: .red,
+            frame: [150, addlSafeArea],
+            traits: .displayHeight)
     }
 
     if !useDeviceSafeArea {

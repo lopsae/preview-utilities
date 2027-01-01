@@ -194,10 +194,11 @@ private struct PreviewContent {
 #Preview("Eg: with sized content", traits: .fixedLayout(width: 400, height: 300)) {
     Text("In macOS, if root content defines its own size,\nit will override the `fixedLayout` preview trait.")
 
-    Rectangle()
-        .fill(.red.tertiary)
-        .frame(squareOf: 100)
-        .floatingCaption("Fixed Size", .height)
+    CaptionedRectangle(
+        "Fixed Size",
+        color: .red, frame: [150, 100],
+        traits: .displayHeight
+    )
 }
 
 
@@ -205,9 +206,9 @@ private struct PreviewContent {
     Text("In macOS, at **top most frame** can keep the window size.")
         .padding(.top)
 
-    Rectangle()
-        .fill(.red.tertiary)
-        .frame(squareOf: 100)
-        .floatingCaption("Fixed Size", .height)
-        .frame(width: 400, height: 300)
+    CaptionedRectangle(
+        "Fixed Size",
+        color: .red, frame: [150, 100],
+        traits: .displayHeight
+    )
 }

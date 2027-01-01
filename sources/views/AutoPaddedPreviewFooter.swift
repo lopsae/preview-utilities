@@ -135,13 +135,15 @@ private struct PreviewContent {
             boundsValueFormat: .arithmeticRoundedInteger)
     }
 
-    Divider()
+    DashedDivider()
 
-    Rectangle().fill(.red.tertiary)
-        .frame(width: 200, height: fixedHeight)
-        .floatingCaption("Fixed Content Height", .height, .border)
+    CaptionedRectangle(
+        "Fixed Content", color: .red,
+        frame: [200, fixedHeight],
+        traits: .displayHeight
+    )
 
-    Divider()
+    DashedDivider()
 
     AutoPaddedPreviewFooter(flexibleHeight: isFlexible)
         .preview_printsUpdates(true)
@@ -177,10 +179,11 @@ private struct PreviewContent {
     AutoPaddedPreviewFooter(flexibleHeight: isFlexible)
     .preview_printsUpdates(true)
     .safeAreaInset(edge: .bottom, spacing: .zero) {
-        Rectangle()
-            .fill(.green.quaternary)
-            .frame(width: 200, height: bottomSafeAreaInset)
-            .floatingCaption("Bottom SafeArea", .height, .border)
+        CaptionedRectangle(
+            "Bottom SafeArea", color: .green,
+            frame: [200, bottomSafeAreaInset],
+            traits: .displayHeight
+        )
     }
 
     if !useDeviceSafeArea {
