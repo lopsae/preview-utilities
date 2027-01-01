@@ -286,7 +286,12 @@
     },
     {
       "kind" : "text",
-      "text" : ": `Self`"
+      "text" : ": "
+    },
+    {
+      "kind" : "typeIdentifier",
+      "preciseIdentifier" : "s:16PreviewUtilities23FloatingCaptionModifierV5TraitO",
+      "text" : "Trait"
     }
   ],
   "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/FloatingCaptionModifier\/Trait\/border",
@@ -478,15 +483,6 @@
     },
     {
       "kind" : "typeIdentifier",
-      "preciseIdentifier" : "s:16PreviewUtilities23FloatingCaptionModifierV",
-      "text" : "FloatingCaptionModifier"
-    },
-    {
-      "kind" : "text",
-      "text" : "."
-    },
-    {
-      "kind" : "typeIdentifier",
       "preciseIdentifier" : "s:16PreviewUtilities23FloatingCaptionModifierV5TraitO",
       "text" : "Trait"
     }
@@ -516,7 +512,7 @@
     },
     {
       "kind" : "keyword",
-      "text" : "var"
+      "text" : "let"
     },
     {
       "kind" : "text",
@@ -528,7 +524,12 @@
     },
     {
       "kind" : "text",
-      "text" : ": `Self`"
+      "text" : ": "
+    },
+    {
+      "kind" : "typeIdentifier",
+      "preciseIdentifier" : "s:16PreviewUtilities23FloatingCaptionModifierV5TraitO",
+      "text" : "Trait"
     }
   ],
   "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/FloatingCaptionModifier\/Trait\/dashBorder",
@@ -589,15 +590,6 @@
     },
     {
       "kind" : "typeIdentifier",
-      "preciseIdentifier" : "s:16PreviewUtilities23FloatingCaptionModifierV",
-      "text" : "FloatingCaptionModifier"
-    },
-    {
-      "kind" : "text",
-      "text" : "."
-    },
-    {
-      "kind" : "typeIdentifier",
       "preciseIdentifier" : "s:16PreviewUtilities23FloatingCaptionModifierV5TraitO",
       "text" : "Trait"
     }
@@ -627,7 +619,7 @@
     },
     {
       "kind" : "keyword",
-      "text" : "var"
+      "text" : "let"
     },
     {
       "kind" : "text",
@@ -639,7 +631,12 @@
     },
     {
       "kind" : "text",
-      "text" : ": `Self`"
+      "text" : ": "
+    },
+    {
+      "kind" : "typeIdentifier",
+      "preciseIdentifier" : "s:16PreviewUtilities23FloatingCaptionModifierV5TraitO",
+      "text" : "Trait"
     }
   ],
   "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/FloatingCaptionModifier\/Trait\/shortDashBorder",
@@ -738,15 +735,6 @@
     {
       "kind" : "text",
       "text" : ") -> "
-    },
-    {
-      "kind" : "typeIdentifier",
-      "preciseIdentifier" : "s:16PreviewUtilities23FloatingCaptionModifierV",
-      "text" : "FloatingCaptionModifier"
-    },
-    {
-      "kind" : "text",
-      "text" : "."
     },
     {
       "kind" : "typeIdentifier",

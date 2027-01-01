@@ -44,7 +44,12 @@
       },
       {
         "kind" : "text",
-        "text" : ": `Self`"
+        "text" : ": "
+      },
+      {
+        "kind" : "typeIdentifier",
+        "preciseIdentifier" : "s:16PreviewUtilities23FloatingCaptionModifierV5TraitO",
+        "text" : "Trait"
       }
     ],
     "modules" : [
@@ -105,7 +110,13 @@
             },
             {
               "kind" : "text",
-              "text" : ": `Self`"
+              "text" : ": "
+            },
+            {
+              "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/FloatingCaptionModifier\/Trait",
+              "kind" : "typeIdentifier",
+              "preciseIdentifier" : "s:16PreviewUtilities23FloatingCaptionModifierV5TraitO",
+              "text" : "Trait"
             }
           ]
         }
@@ -399,7 +410,12 @@
     },
     {
       "kind" : "text",
-      "text" : ": `Self`"
+      "text" : ": "
+    },
+    {
+      "kind" : "typeIdentifier",
+      "preciseIdentifier" : "s:16PreviewUtilities23FloatingCaptionModifierV5TraitO",
+      "text" : "Trait"
     }
   ],
   "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/FloatingCaptionModifier\/Trait\/systemPadding",
@@ -439,7 +455,12 @@
     },
     {
       "kind" : "text",
-      "text" : ": `Self`"
+      "text" : ": "
+    },
+    {
+      "kind" : "typeIdentifier",
+      "preciseIdentifier" : "s:16PreviewUtilities23FloatingCaptionModifierV5TraitO",
+      "text" : "Trait"
     }
   ],
   "identifier" : "doc:\/\/PreviewUtilities\/documentation\/PreviewUtilities\/FloatingCaptionModifier\/Trait\/zeroPadding",

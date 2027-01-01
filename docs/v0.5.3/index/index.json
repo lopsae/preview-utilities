@@ -2931,12 +2931,12 @@
                       },
                       {
                         "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/zeropadding",
-                        "title" : "static let zeroPadding: `Self`",
+                        "title" : "static let zeroPadding: Trait",
                         "type" : "property"
                       },
                       {
                         "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/systempadding",
-                        "title" : "static let systemPadding: `Self`",
+                        "title" : "static let systemPadding: Trait",
                         "type" : "property"
                       },
                       {
@@ -2965,12 +2965,12 @@
                       },
                       {
                         "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/colorstyle(_:)",
-                        "title" : "static func colorStyle(Color) -> FloatingCaptionModifier.Trait",
+                        "title" : "static func colorStyle(Color) -> Trait",
                         "type" : "method"
                       },
                       {
                         "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/style(_:)",
-                        "title" : "static func style(some ShapeStyle) -> FloatingCaptionModifier.Trait",
+                        "title" : "static func style(some ShapeStyle) -> Trait",
                         "type" : "method"
                       },
                       {
@@ -2980,7 +2980,7 @@
                       },
                       {
                         "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/border",
-                        "title" : "static let border: `Self`",
+                        "title" : "static let border: Trait",
                         "type" : "property"
                       },
                       {
@@ -2990,17 +2990,17 @@
                       },
                       {
                         "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/shortdashborder",
-                        "title" : "static var shortDashBorder: `Self`",
+                        "title" : "static let shortDashBorder: Trait",
                         "type" : "property"
                       },
                       {
                         "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/dashborder",
-                        "title" : "static var dashBorder: `Self`",
+                        "title" : "static let dashBorder: Trait",
                         "type" : "property"
                       },
                       {
                         "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/dividerdashborder(_:)",
-                        "title" : "static func dividerDashBorder(CGFloat) -> FloatingCaptionModifier.Trait",
+                        "title" : "static func dividerDashBorder(CGFloat) -> Trait",
                         "type" : "method"
                       },
                       {
@@ -3009,7 +3009,7 @@
                       },
                       {
                         "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/size",
-                        "title" : "static let size: `Self`",
+                        "title" : "static let size: Trait",
                         "type" : "property"
                       },
                       {
@@ -3063,12 +3063,12 @@
                   },
                   {
                     "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/zeropadding",
-                    "title" : "static let zeroPadding: `Self`",
+                    "title" : "static let zeroPadding: Trait",
                     "type" : "property"
                   },
                   {
                     "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/systempadding",
-                    "title" : "static let systemPadding: `Self`",
+                    "title" : "static let systemPadding: Trait",
                     "type" : "property"
                   },
                   {
@@ -3097,12 +3097,12 @@
                   },
                   {
                     "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/colorstyle(_:)",
-                    "title" : "static func colorStyle(Color) -> FloatingCaptionModifier.Trait",
+                    "title" : "static func colorStyle(Color) -> Trait",
                     "type" : "method"
                   },
                   {
                     "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/style(_:)",
-                    "title" : "static func style(some ShapeStyle) -> FloatingCaptionModifier.Trait",
+                    "title" : "static func style(some ShapeStyle) -> Trait",
                     "type" : "method"
                   },
                   {
@@ -3112,7 +3112,7 @@
                   },
                   {
                     "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/border",
-                    "title" : "static let border: `Self`",
+                    "title" : "static let border: Trait",
                     "type" : "property"
                   },
                   {
@@ -3122,17 +3122,17 @@
                   },
                   {
                     "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/shortdashborder",
-                    "title" : "static var shortDashBorder: `Self`",
+                    "title" : "static let shortDashBorder: Trait",
                     "type" : "property"
                   },
                   {
                     "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/dashborder",
-                    "title" : "static var dashBorder: `Self`",
+                    "title" : "static let dashBorder: Trait",
                     "type" : "property"
                   },
                   {
                     "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/dividerdashborder(_:)",
-                    "title" : "static func dividerDashBorder(CGFloat) -> FloatingCaptionModifier.Trait",
+                    "title" : "static func dividerDashBorder(CGFloat) -> Trait",
                     "type" : "method"
                   },
                   {
@@ -3141,7 +3141,7 @@
                   },
                   {
                     "path" : "\/documentation\/previewutilities\/floatingcaptionmodifier\/trait\/size",
-                    "title" : "static let size: `Self`",
+                    "title" : "static let size: Trait",
                     "type" : "property"
                   },
                   {
