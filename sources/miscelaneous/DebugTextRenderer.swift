@@ -121,7 +121,10 @@ private struct PreviewContent {
     Text(Strings.sphinxOfBlackQuartz)
     .textRenderer(DebugTextRenderer())
     .frame(width: fixedWidth)
-    .floatingCaption("All", .colorStyle(.orange), .alignment(.outerBottomTrailing))
+    .floatingCaption(
+        "All", alignment: .outerBottomTrailing, color: .orange,
+        traits: .dashBorder
+    )
     .padding(.bottom)
 
     DashedDivider()
@@ -129,6 +132,9 @@ private struct PreviewContent {
     Text(Strings.sphinxOfBlackQuartz)
         .textRenderer(DebugTextRenderer(configuration: .onlyRect))
     .frame(width: fixedWidth)
-    .floatingCaption("Rects", .colorStyle(.orange), .alignment(.outerBottomTrailing))
+    .floatingCaption(
+        "Rects", alignment: .outerBottomTrailing, color: .orange,
+        traits: .dashBorder
+    )
     .padding(.bottom)
 }

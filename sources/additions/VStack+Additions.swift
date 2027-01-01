@@ -49,10 +49,10 @@ private struct PreviewContent {
     }
 
     VStack.expandingWidth(alignment: .leading) { content }
-    .floatingCaption("VStack.expandingWidth", alignment: .topTrailing, .colorStyle(.orange))
+    .floatingCaption("VStack.expandingWidth", alignment: .topTrailing, color: .orange)
 
     DashedDivider()
 
     VStack(alignment: .leading) { content }
-    .floatingCaption("VStack", alignment: .topTrailing, .colorStyle(.orange))
+    .floatingCaption("VStack", alignment: .topTrailing, color: .orange)
 }

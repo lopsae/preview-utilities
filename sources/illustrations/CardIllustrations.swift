@@ -77,8 +77,8 @@ struct CardIllustrations {
             .floatingCaption(
                 "Floating Caption",
                 alignment: .outerBottomTrailing,
-                .colorStyle(.purple),
-                .borderWidth(4)
+                color: .purple,
+                traits: .borderWidth(4)
             )
         }
     }

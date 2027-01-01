@@ -213,7 +213,7 @@ private struct PreviewContent {
             traits: .displaySize, .alignment(.topLeading))
         Text("Text with\nmultiple\nlines")
     }
-    .floatingCaption("VStack", alignment: .outerBottomTrailing, .colorStyle(.indigo))
+    .floatingCaption("VStack", alignment: .outerBottomTrailing, color: .indigo)
 
     DashedDivider()
         .padding(.vertical)
@@ -232,7 +232,7 @@ private struct PreviewContent {
             traits: .displaySize, .alignment(.top))
         Text("Text with\nmultiple\nlines")
     }
-    .floatingCaption("HStack", alignment: .outerBottomTrailing, .colorStyle(.purple))
+    .floatingCaption("HStack", alignment: .outerBottomTrailing, color: .purple)
 
     VisibleSpacer()
 }
