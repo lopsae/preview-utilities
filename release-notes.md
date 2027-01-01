@@ -15,14 +15,16 @@ In Development
     + Added support for rotated caption with trait `CaptionedRectangleTrait.rotation(:_)`.
     + Deprecated previous initializers.
     + Renamed geometry traits to `displayWidth`, `displayHeight`, and `displaySize`.
-+ Updated `FloatingCaptionModifier`:
++ Updated `FloatingCaptionModifier` api:
     + Added `Trait.strokeStyle(_:)`.
     + Added support for stroke styles with `Trait.shortDashBorder`, `dashBorder`, and `dividerDashBorder(_:)`.
     + Added support for rotated caption with `Trait.rotation(:_)`.
+    + Updated `View/floatingCaption` with a `color` parameter.
+    + Deprecated `View/floatingCaption` functions with an unlabeled `traits` parameter
+    + Added matching `View/floatingCaption` overloads with a labeled `traits` parameter.
 + Renamed `View/scaledLayout(_:)` to `scaleLayout(_:)`.
 + Renamed `StrokeStyle/dashed(width:dash:space:cap:)` to `dashed(width:dashRatio:spaceRatio:cap:)`.
 + Deprecated `View/maxWidthFrame(alignment:)`, `View/maxHeightFrame(alignment:)`, `View/maxHeightFrame(width:alignment:)`, and `View/maxSizeFrame(alignment:)`.
-+ Deprecated `View/floatingCaption` functions with an unlabeled `trait` parameter, and added labeled `trait` overloads.
 
 
 
