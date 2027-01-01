@@ -86,7 +86,7 @@ struct IllustrationsForFloatingCaption {
                 RoundedRectangle(cornerRadius: 8)
                 .fill(.purple.gradient)
                 .frame(width: 80, height: 80)
-                .floatingCaption("A Square Rectangle", alignment: .outerLeading, .height)
+                .floatingCaption("A Square Rectangle", alignment: .outerLeading, traits: .height)
             }
         }
     }
