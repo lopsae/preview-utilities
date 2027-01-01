@@ -76,9 +76,9 @@ public import SwiftUI
 /// .floatingCaption(
 ///     "A `Circle` Shape",
 ///     alignment: .outerLeadingBottom,
+///     traits: .borderWidth(4),
 ///     .captionStyle(.purple),
-///     .borderStyle(.indigo.tertiary),
-///     .borderWidth(4)
+///     .borderStyle(.indigo.tertiary)
 /// )
 /// ```
 /// ![Floating caption with example style and border.](floating-caption-style-and-border)

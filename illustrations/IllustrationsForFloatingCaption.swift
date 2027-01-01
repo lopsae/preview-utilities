@@ -71,9 +71,9 @@ struct IllustrationsForFloatingCaption {
                 .floatingCaption(
                     "A `Circle` Shape",
                     alignment: .outerLeadingBottom,
+                    traits: .borderWidth(4),
                     .captionStyle(.purple),
-                    .borderStyle(.indigo.tertiary),
-                    .borderWidth(4)
+                    .borderStyle(.indigo.tertiary)
                 )
             }
         }
